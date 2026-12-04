@@ -55,5 +55,5 @@
     "1991",
     "decompilation"
   ],
-  "notes": "v1.3.4: Windows 10/11 x64, a Windows 7 build, and macOS 13 or later (Apple silicon and Intel). Rules, AI, map generator and save files are the original's; additions only change what you see and hear: scalable window, DOS/Amiga/Atari ST/PC-98/SNES graphics and sounds from your own copies of those editions, MT-32 music, OS native windows, save states. This repository holds the documentation and releases; the host code is to be published later, the recovered C of civ.exe is not published."
+  "notes": "v1.3.5: Windows 10/11 x64, a Windows 7 build, and macOS 13 or later (Apple silicon and Intel). Rules, AI, map generator and save files are the original's; additions only change what you see and hear: scalable window, DOS/Amiga/Atari ST/PC-98/SNES graphics and sounds from your own copies of those editions, MT-32 music, OS native windows, save states. This repository holds the documentation and releases; the host code is to be published later, the recovered C of civ.exe is not published."
 }

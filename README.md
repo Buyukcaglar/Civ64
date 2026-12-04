@@ -109,7 +109,7 @@ The Windows program is below; **on a Mac**, see [Quick start on macOS](#quick-st
 
 **First run**
 
-1. Download `Civ64-1.3.4-Windows.zip` (on Windows 7: `Civ64-1.3.4-Win7.zip`) from the
+1. Download `Civ64-1.3.5-Windows.zip` (on Windows 7: `Civ64-1.3.5-Win7.zip`) from the
    [latest release](https://github.com/Buyukcaglar/Civ64/releases/latest) and unpack it into a folder of its
    own. It holds `civ64.exe` (`Civ64-Win7.exe`), `units.ini`, `README-units.txt` and `recomplauncher.json`;
    `units.ini` and `README-units.txt` are the optional unit rules (below), and `units.ini` as shipped holds
@@ -129,7 +129,7 @@ copies (a few MB per edition). You can also put the archives into `GameData` you
 ([the file table](docs/USER-GUIDE.md#3-where-civ64-finds-the-game)). Cancel in a file dialog ends the
 choice with nothing changed.
 
-**Upgrading from 1.3, 1.3.1, 1.3.2 or 1.3.3.** Replace `civ64.exe` with the one in the ZIP file; your settings, `GameData` and
+**Upgrading from 1.3, 1.3.1, 1.3.2, 1.3.3 or 1.3.4.** Replace `civ64.exe` with the one in the ZIP file; your settings, `GameData` and
 `Save` folders stay. Copy `units.ini` beside it only if you want to change unit stats.
 
 **Upgrading from 1.2.5 or earlier.** Replace `civ64.exe`; your settings stay. A game or DOS location you
@@ -188,7 +188,7 @@ and `civdata0.rsc`.
   Full screen, scaling, the filter, the picture shape and CRT scanlines are settings on the game's page; they
   are passed on the command line, so civ64's own saved settings are left alone unless you pick one. On
   Windows your saves are in the `Save` folder beside the program, which the page's Saves button opens.
-  On a Mac it installs `Civ64-1.3.4-macOS.zip` and starts `Civ64.app` the same way; there the game writes its
+  On a Mac it installs `Civ64-1.3.5-macOS.zip` and starts `Civ64.app` the same way; there the game writes its
   saved games (and the `States` folder of the Save States) into the game folder you picked, so pick a copy you
   can write to, not the CD. A scaling, filter or full screen choice made on the page stays in civ64's settings
   on the Mac.
@@ -203,21 +203,21 @@ The files of the DOS, Amiga and other editions are still added in the program it
 
 ### Quick start on macOS
 
-The macOS application `Civ64.app` is at version **1.3.4**, as the Windows program:
+The macOS application `Civ64.app` is at version **1.3.5**, as the Windows program:
 the Options dialog, every graphics style, the editions' sounds, the window styles, the 1:1 popup sizes, the filters, Save States,
 `units.ini`, graphics mods and the mod kit, as on Windows. Only the **OS native** window style is not in it.
 
 **Requirements:** macOS 13 Ventura or later, Apple silicon or Intel; your own copy of Civilization for
 Windows (the same release as above) and, optionally, of the other editions.
 
-1. Download `Civ64-1.3.4-macOS.dmg` from the
+1. Download `Civ64-1.3.5-macOS.dmg` from the
    [latest release](https://github.com/Buyukcaglar/Civ64/releases/latest), open it and drag `Civ64.app`
    to Applications. civ64 is signed with the developer's Developer ID and notarized by Apple.
 2. Start it. At the first start it asks only for the Windows game (its folder, `civ.exe` or a ZIP) and copies
    the files it needs into `~/Library/Application Support/civ64/GameData`. Optionally add `vgasys.fon` from a
    Windows PC (`C:\Windows\Fonts`) to the game's folder for the exact Windows 3.1 font in the game's dialogs.
 3. Everything else is on **civ64 > Options…** (Command+,), copied into the same `GameData` folder.
-   Upgrading from 1.3, 1.3.1, 1.3.2 or 1.3.3: drag the new `Civ64.app` over the old one; your settings, `GameData` and saves
+   Upgrading from 1.3, 1.3.1, 1.3.2, 1.3.3 or 1.3.4: drag the new `Civ64.app` over the old one; your settings, `GameData` and saves
    stay. Upgrading from 1.2.5: your settings stay, and the files 1.2.5 used are copied in at the first start.
 
 On a Mac, Option is Alt. civ64's commands are in the **civ64** menu of the macOS menu bar, the game's
@@ -245,6 +245,14 @@ the other editions of the game for the same running game: the DOS version's pict
 menus and screens (with its VGA, EGA or PC-98 driver), the Amiga, Atari ST and SNES editions' own screens,
 and graphics mods. Save files keep the original format: civ64 loads saves of the original game, and the
 original game loads civ64's saves.
+
+### New in version 1.3.5
+
+* **A crash after a computer player began a spaceship is fixed.** A player reported "General protection fault
+  (kind 3) at 77F0:0000 ... invalid selector" after China, second in the space race, began building its spaceship.
+  The original game frees the spaceship window when its screen closes but keeps its handle, and uses it again
+  when a computer player adds a spaceship part; Windows 3.1 let that pass, civ64 stopped the game. civ64 now
+  forgets the handle when the spaceship screen closes. Nothing else in the game changes.
 
 ### New in version 1.3.4
 
@@ -403,7 +411,7 @@ evidence and caveats: [docs/recovery-coverage.md](docs/recovery-coverage.md).
 
 | | |
 |---|---|
-| **Here now** | This README, the [User Guide](docs/USER-GUIDE.md) and the complete project documentation in [docs/](docs/README.md): the design, the fidelity register, the feature list, the DOS-profile tables, the phase and unit records, the reviews, the audits, the measured test results and the screenshots. Since 2026-11-26 also the files two launchers read ([Playing through a launcher](#playing-through-a-launcher)): `recomplauncher.json` for RecompLauncher, which every Windows release ZIP also holds, and `launcher/` and `.github/workflows/installer.yml` for sp00nznet's recomp-launcher. The program itself is attached to each release as `civ64.exe` (since v1.2.4 also `Civ64-Win7.exe`, the build for Windows 7), and since v1.2.2 also the macOS application (`Civ64-1.3.4-macOS.dmg` in v1.3.4, `Civ64-1.3.3-macOS.dmg` in v1.3.3, `Civ64-1.3.2-macOS.dmg` in v1.3.2, `Civ64-1.3.1-macOS.dmg` in v1.3.1, `Civ64-1.3-macOS.dmg` in v1.3, `Civ64-1.2.5-macOS.dmg` in v1.2.5, `Civ64-1.2.4-macOS.dmg` in v1.2.4, `Civ64-1.2.3-macOS.dmg` in v1.2.3, `Civ64-1.2.2-macOS.dmg` in v1.2.2): the [latest release](https://github.com/Buyukcaglar/Civ64/releases/latest) is [v1.3.4](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.4) (`Civ64-1.3.4-Windows.zip`, `Civ64-1.3.4-Win7.zip` and the macOS application 1.3.4); the earlier ones are [v1.3.3](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.3) (`Civ64-1.3.3-Windows.zip`, `Civ64-1.3.3-Win7.zip` and the macOS application 1.3.3), [v1.3.2](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.2) (`Civ64-1.3.2-Windows.zip`, `Civ64-1.3.2-Win7.zip` and the macOS application 1.3.2), [v1.3.1](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.1) (from this version the Windows programs are in ZIP files, each with `units.ini` and `README-units.txt`; with the macOS application 1.3.1), [v1.3](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3) (with the macOS application 1.3), [v1.2.5](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.5) (with the macOS application 1.2.5), [v1.2.4](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.4) (with the macOS application 1.2.4), [v1.2.3](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.3) (with the macOS application 1.2.3), [v1.2.2](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.2) (with the macOS application), [v1.2.1](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.1), [v1.2](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2), [v1.1](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.1) and [v1.0](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.0). |
+| **Here now** | This README, the [User Guide](docs/USER-GUIDE.md) and the complete project documentation in [docs/](docs/README.md): the design, the fidelity register, the feature list, the DOS-profile tables, the phase and unit records, the reviews, the audits, the measured test results and the screenshots. Since 2026-11-26 also the files two launchers read ([Playing through a launcher](#playing-through-a-launcher)): `recomplauncher.json` for RecompLauncher, which every Windows release ZIP also holds, and `launcher/` and `.github/workflows/installer.yml` for sp00nznet's recomp-launcher. The program itself is attached to each release as `civ64.exe` (since v1.2.4 also `Civ64-Win7.exe`, the build for Windows 7), and since v1.2.2 also the macOS application (`Civ64-1.3.5-macOS.dmg` in v1.3.5, `Civ64-1.3.4-macOS.dmg` in v1.3.4, `Civ64-1.3.3-macOS.dmg` in v1.3.3, `Civ64-1.3.2-macOS.dmg` in v1.3.2, `Civ64-1.3.1-macOS.dmg` in v1.3.1, `Civ64-1.3-macOS.dmg` in v1.3, `Civ64-1.2.5-macOS.dmg` in v1.2.5, `Civ64-1.2.4-macOS.dmg` in v1.2.4, `Civ64-1.2.3-macOS.dmg` in v1.2.3, `Civ64-1.2.2-macOS.dmg` in v1.2.2): the [latest release](https://github.com/Buyukcaglar/Civ64/releases/latest) is [v1.3.5](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.5) (`Civ64-1.3.5-Windows.zip`, `Civ64-1.3.5-Win7.zip` and the macOS application 1.3.5); the earlier ones are [v1.3.4](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.4) (`Civ64-1.3.4-Windows.zip`, `Civ64-1.3.4-Win7.zip` and the macOS application 1.3.4), [v1.3.3](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.3) (`Civ64-1.3.3-Windows.zip`, `Civ64-1.3.3-Win7.zip` and the macOS application 1.3.3), [v1.3.2](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.2) (`Civ64-1.3.2-Windows.zip`, `Civ64-1.3.2-Win7.zip` and the macOS application 1.3.2), [v1.3.1](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.1) (from this version the Windows programs are in ZIP files, each with `units.ini` and `README-units.txt`; with the macOS application 1.3.1), [v1.3](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3) (with the macOS application 1.3), [v1.2.5](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.5) (with the macOS application 1.2.5), [v1.2.4](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.4) (with the macOS application 1.2.4), [v1.2.3](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.3) (with the macOS application 1.2.3), [v1.2.2](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.2) (with the macOS application), [v1.2.1](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.1), [v1.2](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2), [v1.1](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.1) and [v1.0](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.0). |
 | **Later** | The independently written code of civ64: the Windows 3.1 emulation layer and the Windows host, the run-time library replacement, the presentation (scaling, map zoom, the graphics profiles), the tests and the build scripts. It will be published here as the last task of the project. On its own it does not build a playable game. |
 | **Not published** | The recovered C of `civ.exe` and the game core translated from it, the disassembly listings, the original game's string inventory, every file of the original games, and any graphics mod or graphics pack. |
 
