@@ -109,7 +109,7 @@ The Windows program is below; **on a Mac**, see [Quick start on macOS](#quick-st
 
 **First run**
 
-1. Download `Civ64-1.3.5-Windows.zip` (on Windows 7: `Civ64-1.3.5-Win7.zip`) from the
+1. Download `Civ64-1.3.6-Windows.zip` (on Windows 7: `Civ64-1.3.6-Win7.zip`) from the
    [latest release](https://github.com/Buyukcaglar/Civ64/releases/latest) and unpack it into a folder of its
    own. It holds `civ64.exe` (`Civ64-Win7.exe`), `units.ini`, `README-units.txt` and `recomplauncher.json`;
    `units.ini` and `README-units.txt` are the optional unit rules (below), and `units.ini` as shipped holds
@@ -129,7 +129,7 @@ copies (a few MB per edition). You can also put the archives into `GameData` you
 ([the file table](docs/USER-GUIDE.md#3-where-civ64-finds-the-game)). Cancel in a file dialog ends the
 choice with nothing changed.
 
-**Upgrading from 1.3, 1.3.1, 1.3.2, 1.3.3 or 1.3.4.** Replace `civ64.exe` with the one in the ZIP file; your settings, `GameData` and
+**Upgrading from 1.3 or a later version.** Replace `civ64.exe` with the one in the ZIP file; your settings, `GameData` and
 `Save` folders stay. Copy `units.ini` beside it only if you want to change unit stats.
 
 **Upgrading from 1.2.5 or earlier.** Replace `civ64.exe`; your settings stay. A game or DOS location you
@@ -166,7 +166,7 @@ All of these are remembered between runs; the [User Guide](docs/USER-GUIDE.md) h
 |---|---|
 | Ctrl+Shift+Backspace | Switch to the next graphics style whose files are loaded |
 | Alt+Enter | Full screen on or off |
-| Ctrl+Shift+Plus, Ctrl+Shift+Minus | Map zoom one step in or out (half, three quarters, normal, one and a half, double size) |
+| Ctrl+Shift+Plus, Ctrl+Shift+Minus | Map zoom one step in or out (fifteen sizes from half to double) |
 | Ctrl+Shift+0 or Ctrl+Shift+Home | Normal map zoom |
 | Mouse wheel over the map | Map zoom around the pointer |
 | Click the icon at the left of the title bar, or right-click the title bar | The window menu: Full screen, Options…, Add screen to mod kit, Zoom out, Normal zoom, Zoom in, About, Close; the game pauses while it is open |
@@ -203,7 +203,7 @@ The files of the DOS, Amiga and other editions are still added in the program it
 
 ### Quick start on macOS
 
-The macOS application `Civ64.app` is at version **1.3.5**, as the Windows program:
+The macOS application `Civ64.app` is at version **1.3.5**; the Windows program 1.3.6 differs only in the finer map zoom:
 the Options dialog, every graphics style, the editions' sounds, the window styles, the 1:1 popup sizes, the filters, Save States,
 `units.ini`, graphics mods and the mod kit, as on Windows. Only the **OS native** window style is not in it.
 
@@ -240,11 +240,20 @@ the screens are the original's, its bugs included.
 
 Additions only change what you see and hear, never what happens in the game: a resizable window and full
 screen, scaling with sharp or smooth pixels, a game screen that grows with the window, 1:1 pixels in
-gameplay, a five-level map zoom, light and dark title bars, windowless play, and the graphics and sounds of
+gameplay, a map zoom in fifteen steps, light and dark title bars, windowless play, and the graphics and sounds of
 the other editions of the game for the same running game: the DOS version's pictures, palettes, fonts,
 menus and screens (with its VGA, EGA or PC-98 driver), the Amiga, Atari ST and SNES editions' own screens,
 and graphics mods. Save files keep the original format: civ64 loads saves of the original game, and the
 original game loads civ64's saves.
+
+### New in version 1.3.6
+
+* **Finer map zoom (Windows):** fifteen sizes from half to double instead of five, in every graphics style. At the
+  sizes between, the screen pixels on a map pixel's edge are mixed from the map pixels they cover, so no row or
+  column is left out or doubled. The keys, the mouse wheel and the window menu work as before, one size at a time;
+  your remembered zoom keeps its size. `--zoom` now takes `-7` to `+7`
+  ([User Guide, section 8](docs/USER-GUIDE.md#8-the-map-zoom)).
+* The macOS application stays at 1.3.5 for now, with the five earlier sizes.
 
 ### New in version 1.3.5
 

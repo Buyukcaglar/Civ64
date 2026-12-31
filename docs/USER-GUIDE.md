@@ -1,12 +1,12 @@
 # Sid Meier's Civilization 64bit: User Guide
 
-This guide is for players of **Sid Meier's Civilization 64bit** ("civ64") version 1.3.5: `civ64.exe` for
+This guide is for players of **Sid Meier's Civilization 64bit** ("civ64") version 1.3.6: `civ64.exe` for
 Windows (`Civ64-Win7.exe` on Windows 7). civ64 runs the original *Sid Meier's Civilization for Windows* (the
 16-bit Windows 3.1 release of 1992) as a native 64-bit program, on your own copy of the game's files, and
 can show the same running game with the graphics of *Civilization for DOS* and of the Amiga, Atari ST,
 PC-98 and SNES editions, and play their music and sound effects, at any moment.
 
-Sections 1 to 14 describe the Windows program 1.3.5. The macOS application `Civ64.app` is at version 1.3.5 too, with
+Sections 1 to 14 describe the Windows program 1.3.6. The macOS application `Civ64.app` is at version 1.3.5 too, with
 the same Options dialog, graphics styles, sounds, mods, filters, Save States, `units.ini`, numeric keypad and lower CPU
 use; **on a Mac, also read
 [section 15](#15-civ64-for-macos)**: it gives the Mac's download, folders, menus and keys, and its differences.
@@ -68,10 +68,10 @@ files it needs into its `GameData` folder (section 2) and reads them from there 
 
 ## 2. Installation
 
-1. Download `Civ64-1.3.5-Windows.zip` from the
+1. Download `Civ64-1.3.6-Windows.zip` from the
    [latest release](https://github.com/Buyukcaglar/Civ64/releases/latest) and unpack it into a folder of its
    own that you can write to, for example `C:\Games\civ64` (not under `C:\Program Files`). On Windows 7,
-   download `Civ64-1.3.5-Win7.zip` instead (section 1). Since 1.3.1 the download is a ZIP file: it holds
+   download `Civ64-1.3.6-Win7.zip` instead (section 1). Since 1.3.1 the download is a ZIP file: it holds
    `civ64.exe` (or `Civ64-Win7.exe`), `units.ini` and `README-units.txt`, the optional unit rules of
    section 9; `units.ini` as shipped holds the original values, and civ64 runs the same without it.
 2. Run `civ64.exe`. At the first start it asks one question only, and only when it has no Windows game
@@ -524,9 +524,13 @@ and show the original game's art.
 
 ## 8. The map zoom
 
-The map zoom shows the main map window at **half size** (level -2), **three quarters** (-1),
-**normal** (0), **one and a half** (+1) or **double size** (+2), in every graphics style. Only the main
-map is zoomed; the small World Map, the Status window and the reports are not. The zoom only changes
+The map zoom shows the main map window at one of fifteen sizes, from **half size** (level -7) over
+**normal** (0) to **double size** (+7), in every graphics style. Since 1.3.6 the steps are finer: 1/2, 9/16,
+5/8, 11/16, 3/4, 13/16, 29/32, 1, 35/32, 39/32, 43/32, 3/2, 53/32, 29/16 and 2 times the normal size. Where a
+map pixel is not a whole number of screen pixels, the screen pixels on its edges are mixed from the map pixels
+they cover, so nothing is left out or doubled (not with a Modern-style pack, whose pictures are scaled anyway,
+nor with Scale2x / Scale3x). The macOS application 1.3.5 still has the earlier five levels, -2 to +2: half,
+three quarters, normal, one and a half, double. Only the main map is zoomed; the small World Map, the Status window and the reports are not. The zoom only changes
 what you see: the game's own view and input stay the same.
 
 | Way | What it does |
@@ -535,19 +539,19 @@ what you see: the game's own view and input stay the same.
 | **Ctrl+Shift+0** or **Ctrl+Shift+Home** | Back to normal. |
 | The mouse wheel over the map | One level per notch, forward zooms in; the point under the pointer stays under it (when the Options dialog's **Use mouse wheel to zoom in/out** is checked, the default). |
 | The window menu's **Zoom out**, **Normal zoom** and **Zoom in** | One level each time (as the keys), zooming about the map's centre. |
-| `--zoom -2`, `-1`, `0`, `+1` or `+2` on the command line | The level for this run. |
+| `--zoom -7` to `+7` on the command line (`0`: normal) | The level for this run. |
 
 The plain `=`, `-`, `0` and Home keys still reach the game.
 
-* **Zoomed in (one and a half, double)** the picture follows your active unit, and it centres on the
+* **Zoomed in** the picture follows your active unit, and it centres on the
   square the game centres on (C, the next unit, a click on the small map, the scroll keys). A level in is
   refused while the map window is too small to show 3 x 3 squares at that size.
-* **Zoomed out (three quarters, half)** you see the game's whole view surrounded by the rest of the world, drawn from
+* **Zoomed out** you see the game's whole view surrounded by the rest of the world, drawn from
   the game's state with the game's own map rules. A **left click** on a surrounding square centres the
   game's map there, as a click on the small map would.
 * The small World Map's rectangle outlines the area the map window shows at every level.
 
-civ64 remembers the level and the wheel setting.
+civ64 remembers the level and the wheel setting. The level an earlier version remembered keeps its size.
 
 ## 9. Playing the game
 
@@ -663,7 +667,8 @@ remembered by an earlier version is removed once it has been copied there; the `
 lines of earlier versions are no longer read): the window's place and size (`window=left,top,right,bottom` in
 screen pixels), full screen, the scaling and filter choices, the 4:3 choices (`aspect_4_3`,
 `aspect_play_4_3`), the graphics style (`graphics`), the sound source (`audio_source`), the map zoom level
-(`map_zoom=-2` to `2`) and the wheel setting (`wheel_zoom`), the screen size the window layout was saved
+(`map_zoom_step=-7` to `7`; versions before 1.3.6 wrote `map_zoom=-2` to `2`, which is still read when
+`map_zoom_step` is missing) and the wheel setting (`wheel_zoom`), the screen size the window layout was saved
 on (`layout_screen`), windowless play (`windowless`), the play style, CRT scanlines (`crt_scanlines`), 1:1
 (`one_to_one`) with the popup and World Map and Status sizes (`popup_scale`, `tool_scale`), the OS native
 menu (`native_game_menu`), the places of the Amiga and Atari ST panels as OS native windows
@@ -677,7 +682,7 @@ key, INI file or environment variable; only the Windows file dialog keeps its ow
 ```
 civ64.exe [--data <dir|zip>] [--dos-data <dir|zip|none>] [--amiga-data <dir|zip|none>]
           [--atari-data <dir|zip|none>] [--graphics windows|dos|dos-ega|dos-pc98|amiga|atarist|snes]
-          [--zoom default|-2|-1|0|+1|+2] [--fullscreen] [--window <W>x<H>]
+          [--zoom default|-7..+7] [--fullscreen] [--window <W>x<H>]
           [--scale auto|1..8] [--scale-mode integer|fit] [--filter nearest|sharp|smooth|scalenx]
           [--aspect square|4:3|gameplay|both] [--windowless 0|1] [--crt 0|1]
           [--music-sfx <dir|zip|none>] [--timing classic|host]
@@ -689,7 +694,7 @@ civ64.exe [--data <dir|zip>] [--dos-data <dir|zip|none>] [--amiga-data <dir|zip|
 | `--dos-data <dir\|zip\|none>` | The DOS game's folder or ZIP for this run, read where it is (not copied); `none`: not used. |
 | `--amiga-data <dir\|zip\|none>`, `--atari-data <dir\|zip\|none>` | The Amiga or Atari ST files' folder or ZIP for this run, read where it is (not copied); `none`: not used. |
 | `--graphics windows\|dos\|dos-ega\|dos-pc98\|amiga\|atarist\|snes` | The style to start in (not remembered): `dos` the DOS VGA graphics, `dos-ega` DOS EGA, `dos-pc98` PC-98. `dos` or `snes` without usable files stops civ64 with a message. |
-| `--zoom default\|-2\|-1\|0\|+1\|+2` | The map zoom level for this run (`-2` half, `+2` double size). |
+| `--zoom default\|-7..+7` | The map zoom level for this run (`-7` half, `+7` double size). Before 1.3.6 the levels were `-2` to `+2`. |
 | `--fullscreen` | Start in full screen. |
 | `--window <W>x<H>` | The window's first client size (at least 640x480), centred. |
 | `--scale auto\|1..8` | The window's first size as a multiple of 640x480; `auto` (the default) uses the remembered size or the largest multiple that fits. |
