@@ -1291,6 +1291,55 @@ static void test_custom(void)
     pdos_setup_reset();
 }
 
+/* the help screen on the PC-98 driver's 640 x 400 page: every pixel back after it */
+static void test_custom_help98(void)
+{
+    static uint8_t shot[640u * 400u];
+    static PdosTlSession ses;
+    PdosSurf *s;
+    PdosCore c;
+    uint64_t t = 1000000u;
+    int changed = 0;
+    int y;
+    int same = 1;
+    pdos_compose_reset();
+    pdos_setup_reset();
+    pdos_mach_set_p98(pdos_mn(), 1);
+    pdos_tl_session_init(&ses);
+    pdos_custom_set_query(on_cquery);
+    pdos_custom_reset(&ses);
+    memset(&c, 0, sizeof c);
+    c.scene = PDOS_CS_CUSTOM;
+    c.dlg_custom = 0x0400u;
+    memset(&g_cc, 0, sizeof g_cc);
+    g_cc_ok = 1;
+    pdos_custom_enter(t);
+    pdos_custom_sync(&c, t, 1);
+    pdos_custom_open(&c, t);
+    t = run_fade(t);
+    s = &pdos_mn()->page[0];
+    CHECK(pdos_custom_phase() == PDOS_CU_ASK && s->w == 640 && s->h == 400, "PC-98 Customize: question 1 on 640 x 400");
+    for (y = 0; y < 400; y++) {
+        memcpy(shot + (size_t)y * 640u, s->px + (size_t)y * (size_t)s->stride, 640u);
+    }
+    help_event(OBS_DLG_CREATE, 0x0410u, ++t);
+    pdos_custom_sync(&c, ++t, 1);
+    CHECK(pdos_custom_phase() == PDOS_CU_HELP, "PC-98 Customize: the help screen");
+    for (y = 200; y < 400; y++) {
+        changed |= memcmp(shot + (size_t)y * 640u, s->px + (size_t)y * (size_t)s->stride, 640u) != 0;
+    }
+    help_event(OBS_WND_DESTROY, 0x0410u, ++t);
+    pdos_custom_sync(&c, ++t, 1);
+    for (y = 0; y < 400; y++) {
+        same &= memcmp(shot + (size_t)y * 640u, s->px + (size_t)y * (size_t)s->stride, 640u) == 0;
+    }
+    CHECK(changed && same, "PC-98 Customize: the help covers the page's lower half and the whole page comes back");
+    pdos_custom_set_query(NULL);
+    pdos_custom_reset(&ses);
+    pdos_setup_reset();
+    pdos_mach_set_p98(pdos_mn(), 0);
+}
+
 /* ---- the shadow owner "setup" -------------------------------------------------------------------------------- */
 static int q_dc(uint16_t hdc, uint8_t *kind, uint16_t *key)
 {
@@ -1749,6 +1798,7 @@ int main(int argc, char **argv)
     live0 = hh_live_allocs;
     test_flow();
     test_custom();
+    test_custom_help98();
     test_fame();                        /* extension D5f */
     test_fame98();                      /* OPT-GFX-PC98-06 */
     test_owner();

@@ -1,12 +1,12 @@
 # Sid Meier's Civilization 64bit: User Guide
 
-This guide is for players of **Sid Meier's Civilization 64bit** ("civ64") version 1.3.6: `civ64.exe` for
+This guide is for players of **Sid Meier's Civilization 64bit** ("civ64") version 1.3.7: `civ64.exe` for
 Windows (`Civ64-Win7.exe` on Windows 7). civ64 runs the original *Sid Meier's Civilization for Windows* (the
 16-bit Windows 3.1 release of 1992) as a native 64-bit program, on your own copy of the game's files, and
 can show the same running game with the graphics of *Civilization for DOS* and of the Amiga, Atari ST,
 PC-98 and SNES editions, and play their music and sound effects, at any moment.
 
-Sections 1 to 14 describe the Windows program 1.3.6. The macOS application `Civ64.app` is at version 1.3.5 too, with
+Sections 1 to 14 describe the Windows program 1.3.7. The macOS application `Civ64.app` is at version 1.3.5, with
 the same Options dialog, graphics styles, sounds, mods, filters, Save States, `units.ini`, numeric keypad and lower CPU
 use; **on a Mac, also read
 [section 15](#15-civ64-for-macos)**: it gives the Mac's download, folders, menus and keys, and its differences.
@@ -68,10 +68,10 @@ files it needs into its `GameData` folder (section 2) and reads them from there 
 
 ## 2. Installation
 
-1. Download `Civ64-1.3.6-Windows.zip` from the
+1. Download `Civ64-1.3.7-Windows.zip` from the
    [latest release](https://github.com/Buyukcaglar/Civ64/releases/latest) and unpack it into a folder of its
    own that you can write to, for example `C:\Games\civ64` (not under `C:\Program Files`). On Windows 7,
-   download `Civ64-1.3.6-Win7.zip` instead (section 1). Since 1.3.1 the download is a ZIP file: it holds
+   download `Civ64-1.3.7-Win7.zip` instead (section 1). Since 1.3.1 the download is a ZIP file: it holds
    `civ64.exe` (or `Civ64-Win7.exe`), `units.ini` and `README-units.txt`, the optional unit rules of
    section 9; `units.ini` as shipped holds the original values, and civ64 runs the same without it.
 2. Run `civ64.exe`. At the first start it asks one question only, and only when it has no Windows game

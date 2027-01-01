@@ -916,7 +916,11 @@ static void test_p98_rules(void)
               cz[2].x == 112 && cz[3].cell == 4 && cz[3].x == 152 && cz[4].cell == 7 && cz[4].x == 200,
           "PC-98 citizens: from 30h, pitch 24, gaps 16, 16 and 24 (1000:1384)");
     n = pdos_cv98_citizens(12, 0, 0, 0, 0u, cz, 40);
-    CHECK(n == 12 && cz[1].x - cz[0].x == 21 && cz[0].x == 48, "PC-98 citizens of 12: pitch 256 / 12 (width 100h)");
+    CHECK(n == 12 && cz[1].x - cz[0].x == 24 && cz[0].x == 48, "PC-98 citizens of 12: pitch 24 (13F8..1405: 12 * size)");
+    n = pdos_cv98_citizens(21, 0, 0, 0, 0u, cz, 40);
+    CHECK(n == 21 && cz[1].x - cz[0].x == 24, "PC-98 citizens of 21: pitch 24");
+    n = pdos_cv98_citizens(22, 0, 0, 0, 0u, cz, 40);
+    CHECK(n == 22 && cz[1].x - cz[0].x == 11, "PC-98 citizens of 22: pitch 256 / 22 (width 100h)");
     pdos_cv98_found_figure(0x50, 2, &x, &y, &cel);
     CHECK(x == 120 && y == 266 && cel == 2, "PC-98 founding figure 2: (x + 40, 266), cel (x + 2) & 3");
     pdos_cv98_found_figure(0x51, 3, &x, &y, &cel);

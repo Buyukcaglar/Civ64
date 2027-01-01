@@ -29,6 +29,10 @@ IMM = {
     "QUIZ98_CORRECT": ("p98ovl16", 0, 0x010A),
     "QUIZ98_QUESTION": ("p98ovl16", 0, 0x0172),
     "QUIZ98_MENU_X": ("p98ovl16", 0, 0x04E8),
+    "QUIZ98_LINE_H": ("p98ovl16", 0, 0x01A6),                # from its one question line down: the picture, the answers
+    "QUIZ98_CELL_DY": ("p98ovl16", 0, 0x01AF),
+    "QUIZ98_CELL_H": ("p98ovl16", 0, 0x01B7),
+    "QUIZ98_MENU_DY": ("p98ovl16", 0, 0x029C),
 }
 DATA = [("g_icon_name", "root", 0x2B01, 0x2300, 12)]         # the cells' pictures' name
 TEXT = r(0x0182, 0x002A, 0x005C, 0x00B3, 0x00EF)

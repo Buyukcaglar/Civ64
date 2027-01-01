@@ -208,7 +208,7 @@ More of them, run in the same way:
 
 | Command, in `source\port` | Checks | Built from this source with every edition (2027-01-01) |
 |---|---|---|
-| `test.cmd --section unit Checked` | every unit test program | all pass but one check: `test_pdos_cityview` expects the spacing that the released 1.3.6 gives the citizens of PC-98 cities of size 11 to 21; the code made from the PC-98 program spaces them as that program does |
+| `test.cmd --section unit Checked` | every unit test program | all pass |
 | `test.cmd --section harness_stub Checked` | the emulation layer without the game | passes |
 | `test.cmd --section d3a_obs_lint Checked` | rules for the presentation code | passes |
 | `python -B tests\harness\scenarios.py Checked` | every feature of the game, scripted | passes, 108 of 108 rows |
@@ -265,9 +265,8 @@ What differs is scratch data on the emulated stack and the emulated registers.
 
 **The presentation files** come from [`editions.py`](source/port/recomp/editions.py). For each one, `recomp/editions/` has a
 description of which routines to take from which program, and the code of civ64 around them (`*.glue.c`). Each file was
-compared with the one in the released program, over tens of thousands of random states. They differ where the released
-program has small errors, for example a wrong colour of a lone road on the PC-98 map, and they are somewhat slower:
-scrolling a full map took 26 ms of processor time a step instead of 18.
+compared with the one in the released program, over tens of thousands of random states. The differences that came from
+errors of the released 1.3.6 are corrected in 1.3.7. The files made here are somewhat slower: scrolling a full map took 26 ms of processor time a step instead of 18.
 
 If you want to change the game's rules, `patches.py` is the place: C statements that run before the
 instruction at a given address. For unit statistics you need no build at all: see `units.ini` in the

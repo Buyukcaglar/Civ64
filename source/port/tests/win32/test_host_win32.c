@@ -645,8 +645,8 @@ static void test_window_s2(const char *outdir)
               "system menu: Close last (UX1), About... above it under a separator, the zoom items under a separator, "
               "the Save States' two submenus (FORUM-63) under a separator, Options... between separators, then Full screen; "
               "no Stretch item");
-        CHECK(wcscmp(hw_about_title(), L"About Sid Meier's Civilization 64bit v1.3.6") == 0,
-              "the About box's title is the user's (LP; v1.3.6 since ZF)");
+        CHECK(wcscmp(hw_about_title(), L"About Sid Meier's Civilization 64bit v1.3.7") == 0,
+              "the About box's title is the user's (LP; v1.3.7 since FIX137)");
         CHECK(wcscmp(hw_about_url(), L"https://github.com/Buyukcaglar/Civ64") == 0,
               "PAU1: the About box's link is the user's Civ64 repository");
         {
@@ -3248,8 +3248,8 @@ static void test_lp(const char *outdir)
               wcscmp(civ64_cfg_get(&b, "scale_mode"), L"fit") == 0,
           "settings: an invalid wheel_zoom in the file is ignored, the other keys are read");
     (void)remove(file);
-    /* civ64.exe, beside this program: VERSIONINFO 1.3.6 (WL3 1.2, PAU1 1.2.1, V122 1.2.2, DV 1.2.3, ZS 1.2.4, ONE 1.2.5, MODERN-60 1.3, FORUM-63 1.3.1,
-     * FORUM-67 1.3.2, PERF-68 1.3.3, FB-134 1.3.4, F366 1.3.5, ZF 1.3.6) and civ64's own
+    /* civ64.exe, beside this program: VERSIONINFO 1.3.7 (WL3 1.2, PAU1 1.2.1, V122 1.2.2, DV 1.2.3, ZS 1.2.4, ONE 1.2.5, MODERN-60 1.3, FORUM-63 1.3.1,
+     * FORUM-67 1.3.2, PERF-68 1.3.3, FB-134 1.3.4, F366 1.3.5, ZF 1.3.6, FIX137 1.3.7) and civ64's own
      * names (GetFileVersionInfoW) */
     n = GetModuleFileNameW(NULL, path, MAX_PATH);
     slash = n > 0u && n < MAX_PATH ? wcsrchr(path, L'\\') : NULL;
@@ -3267,14 +3267,14 @@ static void test_lp(const char *outdir)
             fi = (const VS_FIXEDFILEINFO *)p;
         }
         CHECK(fi != NULL && fi->dwSignature == 0xFEEF04BDu && fi->dwFileVersionMS == 0x00010003u &&
-                  fi->dwFileVersionLS == 0x00060000u && fi->dwProductVersionMS == 0x00010003u &&
-                  fi->dwProductVersionLS == 0x00060000u && fi->dwFileType == VFT_APP &&
+                  fi->dwFileVersionLS == 0x00070000u && fi->dwProductVersionMS == 0x00010003u &&
+                  fi->dwProductVersionLS == 0x00070000u && fi->dwFileType == VFT_APP &&
                   fi->dwFileOS == VOS_NT_WINDOWS32,
-              "civ64.exe: FILEVERSION and PRODUCTVERSION 1,3,6,0, an application for Windows NT");
+              "civ64.exe: FILEVERSION and PRODUCTVERSION 1,3,7,0, an application for Windows NT");
         s = ver_str(vdata, L"FileVersion");
-        CHECK(s != NULL && wcscmp(s, L"1.3.6") == 0, "civ64.exe: FileVersion \"1.3.6\"");
+        CHECK(s != NULL && wcscmp(s, L"1.3.7") == 0, "civ64.exe: FileVersion \"1.3.7\"");
         s = ver_str(vdata, L"ProductVersion");
-        CHECK(s != NULL && wcscmp(s, L"1.3.6") == 0, "civ64.exe: ProductVersion \"1.3.6\"");
+        CHECK(s != NULL && wcscmp(s, L"1.3.7") == 0, "civ64.exe: ProductVersion \"1.3.7\"");
         s = ver_str(vdata, L"ProductName");
         CHECK(s != NULL && wcscmp(s, L"Sid Meier's Civilization 64bit") == 0,
               "civ64.exe: ProductName \"Sid Meier's Civilization 64bit\"");

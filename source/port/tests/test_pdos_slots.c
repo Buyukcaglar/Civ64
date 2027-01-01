@@ -540,7 +540,7 @@ static void test_load(void)
     CHECK(r == PDOS_SLOTS_CANCEL, "load: a release off the rows cancels");
     (void)pdos_slots_open();
     r = in_key(PDOS_SLOTS_IN_ESCAPE, 0u, name);
-    CHECK(r == PDOS_SLOTS_CANCEL, "load: Escape cancels");
+    CHECK(r == PDOS_SLOTS_CANCEL && b->sel == -1, "load: Escape cancels, the bar off");
     (void)pdos_slots_open();
     r = in_key(PDOS_SLOTS_IN_ALT_H, 0u, name);
     CHECK(r == PDOS_SLOTS_CHOSEN && strcmp(name, "NEW.SAV") == 0, "load: Alt+H chooses (%s)", name);
@@ -621,7 +621,7 @@ static void test_save(void)
     (void)pdos_slots_open();
     CHECK(b->sel == 1, "save: shown again on the same file");
     r = in_key(PDOS_SLOTS_IN_ESCAPE, 0u, name);
-    CHECK(r == PDOS_SLOTS_CANCEL, "save: Escape cancels");
+    CHECK(r == PDOS_SLOTS_CANCEL && b->sel == -1, "save: Escape cancels, the bar off");
     probe(OBS_P_ShowSaveFileDialog, OBS_EXIT, 0x1198017Du);
     probe(OBS_P_ShowSaveFileDialog, OBS_ENTER, 0x1198017Du);
     (void)pdos_slots_open();

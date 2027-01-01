@@ -1037,9 +1037,11 @@ def check_includes(log):
             profile = base == "pdos_profile.c" and m and m[1] in ALLOWED_PROFILE_INCLUDES
             observer = base in OBSERVER_FILES and m and m[1] in ALLOWED_OBSERVER_INCLUDES
             assets = base == "pdos_assets.c" and m and m[1] in ALLOWED_ASSETS_INCLUDES
+            built = base in ("pdos_assets.c", "pdos_p98st.c") and m and m[1] == '"pbuilt.h"'   # the build's editions
             compose = base == "pdos_compose.c" and m and m[1] in ALLOWED_COMPOSE_INCLUDES   # PERF-68
             if m and m[1] not in ALLOWED_INCLUDES and not re.fullmatch(r'"pdos_\w+\.h"', m[1]) and \
-                    not profile and not observer and not assets and not compose:
+                    not profile and not observer and not assets and not compose and \
+                    not built:
                 bad.append("%d %s" % (n, m[1]))
             if re.match(r"\s*#\s*if.*CIV_CHECKED", line):
                 bad.append("%d CIV_CHECKED" % n)

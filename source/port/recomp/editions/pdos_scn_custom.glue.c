@@ -70,7 +70,7 @@ typedef struct Custom {
     int16_t sel[PDOS_CUSTOM_QUESTIONS];  /* the core's selections as last read, -1 unread */
     uint8_t unread;                  /* the core's state found unread in this view (noted once) */
     Box bx[PDOS_CUSTOM_QUESTIONS];
-    uint8_t save[PDOS_SCR_W * PDOS_SCR_H];   /* R:0866:25B6's copy of the screen */
+    uint8_t save[4 * PDOS_SCR_W * PDOS_SCR_H];   /* R:0866:25B6's copy of the screen (the PC-98's 640 x 400) */
     uint16_t topic;                  /* the help's topic, a string of DGROUP */
     uint16_t back;                   /* where the program goes on behind the help */
     uint8_t text[PDOS_CUSTOM_BUF];       /* DGROUP:BA06 as the help screen drew it */
@@ -406,8 +406,9 @@ static void save_screen(PdosMach *m)
 {
     PdosSurf *s = &m->page[0];
     int32_t r;
-    for (r = 0; r < PDOS_SCR_H && r < s->h; r++) {
-        memcpy(g.save + (size_t)r * PDOS_SCR_W, s->px + (size_t)r * (size_t)s->stride, PDOS_SCR_W);
+    size_t w = (size_t)(s->w < 2 * PDOS_SCR_W ? s->w : 2 * PDOS_SCR_W);
+    for (r = 0; r < 2 * PDOS_SCR_H && r < s->h; r++) {
+        memcpy(g.save + (size_t)r * w, s->px + (size_t)r * (size_t)s->stride, w);
     }
 }
 
@@ -415,10 +416,11 @@ static void restore_screen(PdosMach *m)
 {
     PdosSurf *s = &m->page[0];
     int32_t r;
-    for (r = 0; r < PDOS_SCR_H && r < s->h; r++) {
-        memcpy(s->px + (size_t)r * (size_t)s->stride, g.save + (size_t)r * PDOS_SCR_W, PDOS_SCR_W);
+    size_t w = (size_t)(s->w < 2 * PDOS_SCR_W ? s->w : 2 * PDOS_SCR_W);
+    for (r = 0; r < 2 * PDOS_SCR_H && r < s->h; r++) {
+        memcpy(s->px + (size_t)r * (size_t)s->stride, g.save + (size_t)r * w, w);
     }
-    pdos_surf_dirty(s, 0, 0, PDOS_SCR_W, PDOS_SCR_H);
+    pdos_surf_dirty(s, 0, 0, s->w, s->h);
 }
 
 typedef struct HelpRun {

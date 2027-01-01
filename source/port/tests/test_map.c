@@ -3046,6 +3046,19 @@ static void dos_squares_p98(void)
               "(2016:06C0, 07F1; %s)", g_dmsg);
     }
 
+    /* a lone road and a lone railroad: the dot in D:1AE2[6] = 3 and D:1AE2[0] = 0 of the map's palette */
+    {
+        int rail;
+        for (rail = 0; rail < 2; rail++) {
+            snap_reset(2);
+            put_known(23, 17, rail ? 0x18 : 8);
+            d_begin(0u);
+            pmap_dos_square(&g_src, 23, 17, &g_ds, 64, 32, &all);
+            CHECK(d_px(64 + 14, 32 + 14) == PDOS_P98_MAP_DAC + (rail ? 0u : 3u),
+                  "dos PC-98: a lone %s's dot (1016:0963..097F)", rail ? "railroad" : "road");
+        }
+    }
+
     /* an isolated river (no river or ocean neighbour): its entry 16 + 0 is drawn (7EF4 = 7ED4: the base again) */
     snap_reset(2);
     put_terrain(30, 30, 11);

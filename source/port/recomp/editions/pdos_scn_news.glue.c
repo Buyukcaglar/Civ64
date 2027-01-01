@@ -321,6 +321,7 @@ static uint8_t g_box_words98;
 #define DISC_TWO (-0x12)                    /* the discovery's picture and cell, */
 #define DISC_CELL (-0x44)
 #define QUIZ_BG_AT (-2)                     /* the quiz's ground, line, cell and the answers' line */
+#define QUIZ_LINES_H 16                         /* g.y0 is the line under the two question lines, 8 each */
 #define QUIZ_LINE_AT (-0x48)
 #define QUIZ_CELL_AT (-0x56)
 #define QUIZ_ANSWERS_AT (-0x4E)
@@ -348,6 +349,7 @@ typedef struct NewsRc {
     int file;
     int16_t a[8];                           /* the arguments of the call the run ended with */
     int menu_x;                             /* -1 the program's own */
+    int menu_y;                             /* with menu_x: the PC-98's */
 } NewsRc;
 
 static const TextAt *text_at(const NewsRc *q, uint16_t at)
@@ -520,11 +522,12 @@ static int news_calls(ScRc *r, DosCpu *c, int kind, uint32_t v)
     case 0x00000BFAu:
         if (q->menu_x >= 0 && at == 0x0431u) {
             set_arg(c, 1u, (uint16_t)q->menu_x);
+            set_arg(c, 2u, (uint16_t)q->menu_y);
         }
         return SC_OTHER;
     case 0x1D050018u:                               /* the answers' box(text, x, y) */
         q->a[0] = (int16_t)(q->menu_x >= 0 ? q->menu_x : (int16_t)a[1]);
-        q->a[1] = (int16_t)a[2];
+        q->a[1] = (int16_t)(q->menu_x >= 0 ? (q->menu_y | 1) : (int16_t)a[2]);
         return DOSC_WAIT;
     case 0x145908C6u:                               /* the capital's name, the date, the slogan: the core's */
     case 0x194C0998u:
@@ -1745,6 +1748,7 @@ static void quiz_answers(PdosPort *p, int16_t *x, int16_t *y)
     news_rc(&q);
     if (quiz98()) {
         q.menu_x = QUIZ98_MENU_X / 2;
+        q.menu_y = g.y0 - QUIZ_LINES_H + (QUIZ98_LINE_H + QUIZ98_MENU_DY) / 2;
     }
     if (!news_open(&rc, &q, pdos_mn(), p, 0)) {
         return;
@@ -1868,7 +1872,12 @@ static void quiz_cell(const ObsProbe *p)
     const uint8_t *tab = g_q.tab(PDOS_T_ICONPG_ADVANCE, &tl);
     const PdosPic *pic = NULL;
     int cell = pdos_news_cell(tab, tl, arg16(p, 0u) - PIC_ADVANCE0);
-    if (cell_place(cell, PLACE_QUIZ, 0, g.y0, &c)) {
+    int ok = cell_place(cell, PLACE_QUIZ, 0, g.y0, &c);
+    if (ok && quiz98()) {                            /* its question is one line: the picture higher, and lower in height */
+        c.h = (int16_t)(c.h > QUIZ98_CELL_H / 2 ? QUIZ98_CELL_H / 2 : c.h);
+        c.dy = (int16_t)(g.y0 - QUIZ_LINES_H + (QUIZ98_LINE_H + QUIZ98_CELL_DY) / 2 - c.h / 2);
+    }
+    if (ok) {
         pic = g_q.pic(c.file);
     }
     if (pic == NULL) {

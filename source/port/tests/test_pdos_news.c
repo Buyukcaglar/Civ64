@@ -1147,7 +1147,11 @@ static void test_quiz98(void)
     pin(OBS_P_GR_PicRead, RA_QUIZ_PIC);
     p0->px[(size_t)(2 * (y0 + 33)) * (size_t)p0->stride + 2u * 121u] = 1u;
     p0->px[(size_t)(2 * (y0 + 33)) * (size_t)p0->stride + 2u * 101u] = 1u;
+    p0->px[(size_t)(2 * (y0 + 28)) * (size_t)p0->stride + 2u * 121u] = 1u;
+    p0->px[(size_t)(2 * (y0 + 92)) * (size_t)p0->stride + 2u * 121u] = 1u;
     pin(OBS_P_MenuZ, RA_QUIZ_MENU);
+    CHECK(px98(p0, 121, y0 + 28) == PDOS_QUIZ_BG98 && px98(p0, 121, y0 + 92) == 1u,
+          "PC-98 quiz: the answers' fill from the question's line + 38h, 80h high (OVL16 1000:01A6, 029C, 04D8)");
     CHECK(px98(p0, 121, y0 + 33) == PDOS_QUIZ_BG98 && px98(p0, 101, y0 + 33) == 1u &&
               pdos_news_words98() == (int)PDOS_P98W_QUIZ,
           "PC-98 quiz: the answers' fill at x F0h PC-98 pixels (OVL16 1000:04E8), not DOS's 64h; the quiz's words");

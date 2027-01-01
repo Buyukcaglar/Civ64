@@ -5530,8 +5530,8 @@ static INT_PTR CALLBACK about_proc(HWND dlg, UINT msg, WPARAM w, LPARAM l)
  * 1.2.4 since ZS, the user's request of 2026-10-24; 1.2.5 since ONE, the user's request of 2026-10-25;
  * 1.3 since MODERN-60, the user's request of 2026-11-14; 1.3.1 since FORUM-63, 2026-11-17; 1.3.2 since FORUM-67,
  * 2026-11-24; 1.3.3 since PERF-68 and KEYPAD-NAV, 2026-11-25; 1.3.4 since FB-134, 2026-11-25; 1.3.5 since F366, 2026-12-04;
- * 1.3.6 since ZF, 2026-12-31) */
-static const wchar_t g_about_title[] = L"About " HOST_CAPTIONW L" v1.3.6";
+ * 1.3.6 since ZF, 2026-12-31; 1.3.7 since FIX137, 2027-01-01) */
+static const wchar_t g_about_title[] = L"About " HOST_CAPTIONW L" v1.3.7";
 
 const wchar_t *hw_about_title(void)
 {

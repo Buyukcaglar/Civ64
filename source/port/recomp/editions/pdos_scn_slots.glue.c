@@ -808,6 +808,9 @@ int pdos_slots_input(const PdosSlotsIn *in, char name[13])
     case PDOS_SLOTS_IN_HOTKEY:
         row = in->kind == PDOS_SLOTS_IN_HOTKEY ? key_row(0x03FDu, in->key, &done) : key_row(0x01EBu, keys[in->kind], &done);
         if (done) {
+            if (in->kind == PDOS_SLOTS_IN_ESCAPE) {
+                select_row(row);                                  /* none: the program takes the bar off before the end */
+            }
             return choose(row, name);
         }
         select_row(row);
