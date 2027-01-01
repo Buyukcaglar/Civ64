@@ -1,0 +1,9 @@
+# ext_g1.py amendment list: RUN FIELD SHA256 NFRAMES only=N,N,... rest=SHA256 REASON...
+# The baseline (ext-g1-baseline.txt) is never recorded again.  Each line replaces one field (frames
+# or events, never state) of one baseline run with the output of a base-track change the user
+# decided; the reason names it.  only= lists the frames whose lines the change alters; rest= is the
+# field's hash without those lines, from the pre-change run game/p47r2-old-menus (equal to the
+# baseline in all three fields; `ext_g1.py rest`), which check verifies on the current output.
+# check prints the amended runs and still fails on every other difference.
+game/p4-menus frames b294e2120dae1fe68aadb2633316952361d5bd17d5930f771ea07c7746ef799c 1844 only=938,985,1007,1028,1050,1072 rest=eacb8b36d4467dbf4fab4e8339e6a276c4f8c5030b1701f1288590d809d1fb33 P47-R2, user decision 2026-10-11: the Civilopedia list's border (and its horizontal bar where the items exceed one page) stays visible after the opening paints: stable frames 938 985 1007 1028 1050 1072 (Civilopedia 601..606 openings; bar in 938 Complete, 985 Advances, 1007 City Improvements); every other frame, the frame count and the state unchanged
+game/p4-menus events c041d8a391054fbdc32b680f3b1bed92144ce6919932139b5c3a642f4bd34544 1844 only=938,985,1007,1028,1050,1072 rest=76e7d8c6ee50219c72e41915ec6f9acd434800dd4e132fdb3af1c31708b4b45a P47-R2, user decision 2026-10-11: the sha256 of the stable-frame lines of frames 938 985 1007 1028 1050 1072 (the Civilopedia list's border and bar, as in the frames line); no event added, removed or reordered

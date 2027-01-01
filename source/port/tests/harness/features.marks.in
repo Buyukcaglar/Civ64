@@ -1,0 +1,48 @@
+# features.marks.in - feature marks (tests/harness/mkmarks.py writes features.marks from it):
+# NAME FUNCTION (the translated function's first statement marker) or NAME SSSS:OOOO.
+# Sources: claude/src (recovered C) and claude/docs/subsystems, as cited in FEATURES.md.
+
+# title menu branches (BeginWorldCreation 1108:01BC switch on g_mainMenuChoice)
+new-game         1108:01F5
+earth            1108:0219
+customize        1108:0237
+load-game        LoadGameFromFileDialog
+hall-of-fame     ShowHallOfFame
+quit             ShutdownGame
+# after the Birth loop (11E0:01DD): reached when the movie ends or is skipped
+birth-end        11E0:01DD
+birth            BirthMovieCallback
+
+# screens (functions that always show something; dialogs that a function opens only on some
+# paths are matched by their dialog events in features.map instead)
+city-screen      ShowCityScreen
+city-view        ShowCityView
+newspaper        ShowNewspaper
+spaceship        ShowSpaceshipOfChosenNation
+spaceship-screen OpenSpaceshipScreen
+replay           RunReplayMenu
+replay-play      PlayReplay
+palace           OpenPalaceView
+palace-improve   RunPalaceImprovement
+end-game         RunEndGameSequence
+conqueror        ShowConquerorEnding
+arrival          ShowSpaceshipArrival
+destroyed        ShowCivilizationDestroyed
+power-graph      ShowPowerGraph
+rating           ShowCivilizationRatingRanking
+fame-save        SaveHallOfFame
+fame-load        LoadHallOfFame
+about            ShowAboutBox
+civilopedia      ShowCivilopediaSection
+civilopedia-page ShowPediaEntry
+civilopedia-one  ShowCivilopediaEntry
+find-city        ShowFindCityDialog
+unit-stack       ShowUnitStackDialog
+quiz             RunCivilizationQuiz
+city-status      ShowCityStatus
+military         ShowMilitaryReport
+intelligence     ShowIntelligenceAdvisor
+wonders          ShowWondersOfTheWorld
+world-map        ShowWorldMap
+demographics     ShowDemographicsReport
+palette-cycle    CyclePaletteColors

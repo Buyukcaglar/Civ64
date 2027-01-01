@@ -1,0 +1,43 @@
+Sid Meier's Civilization 64bit (civ64) for macOS - version 1.3.5
+==================================================================
+
+civ64 is a native 64-bit port of the 1991 Windows version of Sid Meier's Civilization.
+It contains no part of the original game: you need your own copy of Civilization for
+Windows (its civ.exe and data files). Civilization for DOS is optional (the DOS graphics).
+
+Install
+-------
+1. Drag Civ64.app to the Applications folder (or any folder of yours).
+2. At the first start civ64 asks only for Civilization for Windows: choose the game's
+   folder, its civ.exe, or a ZIP file of it. civ64 checks the files it needs and copies
+   them into ~/Library/Application Support/civ64/GameData as Civ-Windows.zip, and uses
+   them from there; the files are unpacked for the game into
+   ~/Library/Application Support/civ64/CivWin, where your saved games are kept.
+   The other editions (DOS, Amiga, Atari ST, PC-98, SNES) and custom music are optional;
+   their files are copied the same way into GameData (Civ-DOS.zip, Civ-Amiga.zip,
+   Civ-AtariST.zip, Civ-PC98.zip, Civ-SNES.zip, CustomMusicSfx.zip) when you choose them
+   later. Files chosen in version 1.2.5 are copied into GameData at the first start of 1.3.
+3. Optional: copy vgasys.fon (C:\Windows\Fonts\vgasys.fon on a Windows PC) into the game's
+   folder for the exact Windows 3.1 system font in the game's dialogs.
+
+Optional: units.ini (on this disk image) changes the attack, defense, moves and cost of
+any unit for new games. Copy it next to Civ64.app or into
+~/Library/Application Support/civ64 and edit it; README-units.txt explains the format.
+Without it civ64 plays with the original rules.
+
+civ64 is signed with the developer's Developer ID and notarized by Apple.
+
+Keys
+----
+Alt is the Option key. Alt+Enter: full screen. Ctrl+Shift+Backspace: switch between the
+Windows and DOS graphics. The game's menus are in the window (as in Windows 3.1) and in the
+macOS menu bar; civ64's own settings are in the "civ64" menu.
+Save States (five quick-save slots, in the "civ64" menu): Control+Command+1..5 saves,
+Control+Option+Command+1..5 loads (also Ctrl+F1..F5 and Ctrl+Shift+F1..F5 where macOS
+leaves those keys to the game). They are ordinary saved games, kept in
+~/Library/Application Support/civ64/CivWin/States.
+
+More: https://github.com/Buyukcaglar/Civ64 (the user guide is in its docs folder).
+
+Sid Meier's Civilization is a trademark of its owners. civ64 is not affiliated with or
+endorsed by them. MIT License for civ64's own code; see About in the civ64 menu.

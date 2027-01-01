@@ -1,0 +1,35 @@
+# ext_timeline.py model goldens (ext-d1-draft-C.md C-9, C.15.3 `start` and `birth`): the DOS
+# profile's presented N frame hash at t0 + pdos_frame_us(k) of the DOS intro (`golden`) and of
+# DOS Birth (`bgolden`), harness frame_sha form.  Label: DOS listing (model).  Recorded by
+# extensions D4b2b2 (the intro) and D4b3 (Birth); hashes only.  Extension BS3 (`bsgolden`): the
+# Windows profile's view of the Birth synchronisation at t0 + pdos_frame_us(k) of DOS Birth, label
+# Windows data + DOS listing (model).  Extension D5cR: bgolden frame 12000 (the T4 difficulty page) without
+# D5c's grey Go Back row (the user's direction of 2026-10-16: no added Go Back row).
+# Extension D5P: golden frame 4766 (the title box at the hand-over) with the five DOS items only (the user's
+# direction of 2026-10-16 about 13:56: no Quit in the DOS title menu).
+# Extension D5P (d): bgolden frame 20 (Birth's first marker over the screen left by the title) with the title
+# box the core's choice at 22 s drew over the pan (C.6.6) in the title font 1, not the credits' font 5.
+golden frame 54 sha256 220ed64ac41c86290c4ce49416ea269d0a9dbf75ddba8134994b715f6bc07610
+golden frame 1952 sha256 95ad0dae91e4d117ced92e65c265a1c1307826ed2d9d06e034b03614cfc07e19
+golden frame 4040 sha256 a32bd7865a6cf2076e0a0a2528baf9ab0cd8f6fa9138ee597523970bb0e80a18
+golden frame 4120 sha256 e535cf8fc9457725b38d08dc49b61676af59caf0c4da32095fe22a3e20d28b1c
+golden frame 4620 sha256 ebc3fe23e54a888fa2c4b0b4daaa9c96d75e1d11348adeeef9b0e3105ea583aa
+golden frame 4766 sha256 5d23af2a2f588f85660fa121e34515258f93c4dcd4bcf8dfa3656c4007f56cc5
+bgolden frame 20 sha256 6a6784195a234d4e97178b07bb4357333a1f7998cbd0f8b3329181e916f7c163
+bgolden frame 69 sha256 a74dd7dc3811e826f08f7a03e03a2a13fd6f319817efd11a2f119ef6e4c0287c
+bgolden frame 117 sha256 808c6060230ab43087844d8b69c500cee84fddc3632b71cf75d11b3961112c2c
+bgolden frame 1500 sha256 a586edfb11590948a82ad54b3d0064420552a41a9ab25de160005aad3066d257
+bgolden frame 4000 sha256 c6d8179a781a5f2b997986029e795f07e3a65f5bf2eaf5b3ae93c68421b2d4f7
+bgolden frame 7000 sha256 594ba4a9ba5affd52343a5d14b5f5dc7d9584d3f8283765769783ab768aa218f
+bgolden frame 10000 sha256 11affd64cc294ee432a283695f4a6659d24851fe91cafced4c091d1474cf4ba8
+bgolden frame 12000 sha256 dd778d0badadf8c1fa8655b982aee859564beac5d59df8476329624dce0d0202
+bsgolden frame 20 sha256 f63dedf712ece50148fe520a27dc0e2d977355f88f73dc4e86b68d3c25d77b15
+bsgolden frame 69 sha256 f63dedf712ece50148fe520a27dc0e2d977355f88f73dc4e86b68d3c25d77b15
+bsgolden frame 93 sha256 01630e33a19f26855a556c06a8d06ccec04bd90a22915feae09c9c94bf310e13
+bsgolden frame 200 sha256 de33cdd331c244029300230b9caba7792e7cf4c5294cd5835ec141675d912ac5
+bsgolden frame 1500 sha256 a1420176c6c1b196f8499dfdfa266da07d2776f047ee8591210c45154dea9511
+bsgolden frame 4000 sha256 21d4d8ad55c2c12317271bc6e72543a0b50b47063bafbb8ce39c6e9a91333ee1
+bsgolden frame 7000 sha256 f72484d19141ef4a366fe13c217c8dd73a9748a3133cb8f92913d84eb43ceea4
+bsgolden frame 10000 sha256 acc4923d5b251bb260d6d8c7ba462a581e648a57750325e33f20607465e1e252
+bsgolden frame 10480 sha256 42aede36b1de6afaaf121d084c694ec2d351435bc3b83c9e2ee56521b0525dce
+bsgolden frame 12000 sha256 f63dedf712ece50148fe520a27dc0e2d977355f88f73dc4e86b68d3c25d77b15

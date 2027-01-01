@@ -331,6 +331,7 @@ made for the public copy and recorded file by file in an audit:
   parent project's excluded paths (`verify/BRIEF-d0.md`), the forum post drafts, and every file that
   holds code, listings or original bytes.
 * **Links** to files that are not published (the recovered C, the core, the tools, the build tree)
+  (the port's own source followed on 2027-01-01, in `source/`; see [BUILDING.md](../BUILDING.md))
   were turned into plain text naming the file.
 * **Code passages.** No document carries code: 53 fenced C blocks (52 design sketches of civ64's own
   presentation interfaces in the five D1 design drafts, and one short passage in a unit record)

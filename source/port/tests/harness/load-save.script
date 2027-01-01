@@ -1,0 +1,55 @@
+# Scenario S2 (phase 3b): at the title menu choose "Load a Saved Game" and confirm.  The menu is
+# the MenuZ dialog 0x2004 (CreateDialog 139 "CIVDIALOG", activated at about 21.2 s of virtual
+# time in the start-up runs); MenuZSubclassWndProc 1220:1289 selects the next item whose label
+# starts with a typed letter (WM_CHAR 'l' -> "Load a Saved Game") and takes Enter (WM_CHAR 0x0D)
+# as OK.  The Open dialog is answered with the first --file-answer (CAE3540B.SAV).
+hwnd 2004
+at 22000 char 6C
+at 22500 char 0D
+# At about 23.2 s the map (0x2018), World Map and Status windows are open and the game waits for
+# orders.  Ctrl+S to the map window: ACCELERATOR 128 gives WM_COMMAND 101 (Save Game); the Save As
+# dialog is answered with the second --file-answer.
+hwnd 2018
+at 25000 keydown 11 1D
+at 25050 keydown 53 1F
+at 25100 keyup 53 1F
+at 25150 keyup 11 1D
+# From about 25.5 s the game waits for the orders of civ 1's first unit.  ' ' (no orders) for each
+# unit that asks, then Enter for an End of Turn prompt; the AI civs move and turn 24 begins.
+at 27000 char 20
+at 28000 char 20
+at 29000 char 20
+at 30000 char 20
+at 31000 char 20
+at 32000 char 20
+at 33000 char 0D
+# The AI turns end in a diplomatic audience (Shaka of the Zulus, dialog 142 as 0x2040, about
+# 33 s): Enter to the focus window, its OK button (id 101), which IsDialogMessage turns into
+# WM_COMMAND 101 (MenuZ's OK).
+hwnd 0
+at 40000 keydown 0D 1C
+at 40050 keyup 0D 1C
+# The treaty offer (same dialog): 'a' selects Accept, Enter confirms.  MenuZSubclassWndProc takes
+# both as WM_CHAR of the dialog window itself.
+hwnd 2040
+at 42000 char 61
+at 42500 char 0D
+at 45000 char 0D
+# Further audience messages ("We welcome the friendship of the Roman people ..."): Enter each.
+at 47000 char 0D
+at 49000 char 0D
+at 51000 char 0D
+# Turn 24 begins at about 50.8 s: ' ' for each unit that asks (keyboard to the focus window, the
+# map window), Enter for an End of Turn prompt, then Ctrl+S and the third --file-answer.
+hwnd 0
+at 53000 char 20
+at 54000 char 20
+at 55000 char 20
+at 56000 char 20
+at 57000 char 20
+at 58000 char 20
+at 59000 char 0D
+at 62000 keydown 11 1D
+at 62050 keydown 53 1F
+at 62100 keyup 53 1F
+at 62150 keyup 11 1D

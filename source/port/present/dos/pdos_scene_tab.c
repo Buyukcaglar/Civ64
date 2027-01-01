@@ -1,0 +1,177 @@
+/*
+ * pdos_scene_tab.c - the scene table in code (pdos_scene.h; extension D4a; design
+ * docs/verify/ext-d1-draft-B.md 9.1, Choice B10).  141 rows, one per row of DOS-PROFILE.md section 1
+ * (1.1..1.5), in that order: the class, timeline code and adapter are the document's; the probe keys
+ * are the observer's (OBS_PROBES[] by OBS_P_* row number) and the call sites are the return
+ * addresses of OBS_CALLSITES[].  A row with PDOS_NO_KEY has no probe of its own (a menu command, a
+ * duplicate of the row named in its comment, an entry-only probe with no exit, a screen that the
+ * observer sees only through its windows): it is never pushed.  The table is checked against the
+ * document, the probe tables and the exit phases by tests/harness/pdos_scene_check.py and
+ * tests/harness/obs_lint.py.
+ *
+ * A call site names the call instruction in the document ("call site 11E0:06C0" is the return
+ * address 11E0:06C5 here).  Several rows may name one GR_DialogOpen call site with different
+ * templates (136 and 145; 146 and 147): the engine re-targets the pending row by the template of the
+ * dialog that is created (pdos_scene.c).  Portable C.
+ */
+#include <stddef.h>
+#include <stdint.h>
+
+#include "obs_tables.h"
+#include "pdos_scene.h"
+#include "pdos_scn_setup.h"
+
+#define ROW(n, cls, entry, ra, exit, exit_ra, exit_at, dlg, rd, pal, tl, ad) \
+    {(n), (cls), (uint16_t)(entry), (ra), (uint16_t)(exit), (exit_ra), (exit_at), (dlg), (rd), (pal), \
+     (uint8_t)(tl), (ad), NULL}
+
+const PdosSceneRow pdos_scene_rows[PDOS_SCENE_ROWS] = {
+    ROW(  1, PDOS_N, OBS_P_RunIntroAndTitleMenu, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_SCRIPT, PDOS_PAL_LOGO, PDOS_TL_TD|PDOS_TL_TX, PDOS_AD_INTRO), /* Intro sequence */
+    ROW(  2, PDOS_N, OBS_P_GR_DialogOpen, 0x11E006C5u, OBS_P_SeekSequence, 0x11E00889u, PDOS_AT_ENTER, 139, PDOS_RD_SCRIPT, PDOS_PAL_LOGO, PDOS_TL_TS, PDOS_AD_TITLE), /* Title menu (dialog 139 over 148) */
+    ROW(  3, PDOS_N, OBS_P_BeginWorldCreation, 0x11E001B2u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_SCRIPT, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_TITLE), /* Start a New Game */
+    ROW(  4, PDOS_N, OBS_P_LoadGameFromFileDialog, 0x11E00807u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_SCRIPT, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_PASS), /* Load a Saved Game (SL: pdos_scn_slots) */
+    ROW(  5, PDOS_N, OBS_P_GenerateWorldMap, 0x11080216u, OBS_P_BeginWorldCreation, 0x11E001B2u, PDOS_AT_EXIT, 0, PDOS_RD_REPLAY, PDOS_PAL_MAP, PDOS_TL_TS, PDOS_AD_TITLE), /* Play on EARTH */
+    ROW(  6, PDOS_N, OBS_P_CustomizeWorldDialog, 0x11E00826u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_SCRIPT, PDOS_PAL_CUSTOM, PDOS_TL_TX|PDOS_TL_TS, PDOS_AD_CUSTOM), /* Customize World (D5e: pdos_scn_custom) */
+    ROW(  7, PDOS_N, OBS_P_ShowHallOfFame, 0x11E00847u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_SCRIPT, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* View Hall of Fame (D5f: pdos_scn_fame) */
+    ROW(  8, PDOS_N, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_TITLE), /* Quit */
+    ROW(  9, PDOS_N, OBS_P_SeekSequence, 0x11E001AAu, OBS_P_DestroySequencePlayer, 0x11E001E8u, PDOS_AT_ENTER, 0, PDOS_RD_SCRIPT, PDOS_PAL_BIRTH, PDOS_TL_TD|PDOS_TL_TX, PDOS_AD_BIRTH), /* Birth sequence */
+    ROW( 10, PDOS_W, OBS_P_GR_DialogOpen, 0x10100029u, PDOS_NO_KEY, 0x00000000u, 0, 129, PDOS_RD_NONE, PDOS_PAL_KEEP, 0, PDOS_AD_PASS), /* 129 About */
+    ROW( 11, PDOS_N, OBS_P_GR_DialogOpen, 0x10200045u, PDOS_NO_KEY, 0x00000000u, 0, 130, PDOS_RD_REPLAY, PDOS_PAL_ICONPG, PDOS_TL_TX|PDOS_TL_TS, PDOS_AD_PEDIA), /* 130 Civilopedia page and list */
+    ROW( 12, PDOS_R, OBS_P_RunListBoxDialog, 0x10680188u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_TEXT), /* 131 Find City list */
+    ROW( 13, PDOS_R, OBS_P_GR_DialogOpen, 0x10E003C7u, PDOS_NO_KEY, 0x00000000u, 0, 135, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* 135 one-line note */
+    ROW( 14, PDOS_R, OBS_P_GR_DialogOpen, 0x12200102u, PDOS_NO_KEY, 0x00000000u, 0, 136, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* 136 plain message (MenuZ) */
+    ROW( 15, PDOS_R, OBS_P_GR_DialogOpen, 0x10F00083u, PDOS_NO_KEY, 0x00000000u, 0, 137, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TX|PDOS_TL_TS, PDOS_AD_TEXT), /* 137 text entry */
+    ROW( 16, PDOS_N, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_SCRIPT, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_TITLE), /* 139 title menu */
+    ROW( 17, PDOS_R, OBS_P_GR_DialogOpen, 0x11700656u, PDOS_NO_KEY, 0x00000000u, 0, 140, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TX|PDOS_TL_TS, PDOS_AD_MENU), /* 140 production list */
+    ROW( 18, PDOS_R, OBS_P_GR_DialogOpen, 0x11C030C0u, PDOS_NO_KEY, 0x00000000u, 0, 141, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_STACK), /* 141 unit stack list */
+    ROW( 19, PDOS_N, OBS_P_GR_DialogOpen, 0x11602256u, PDOS_NO_KEY, 0x00000000u, 0, 142, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TC|PDOS_TL_TS, PDOS_AD_MENU), /* 142 leader audience */
+    ROW( 20, PDOS_N, OBS_P_GR_DialogOpen, 0x11080290u, PDOS_NO_KEY, 0x00000000u, 0, 143, PDOS_RD_SCRIPT, PDOS_PAL_CUSTOM, PDOS_TL_TX|PDOS_TL_TS, PDOS_AD_CUSTOM), /* 143 Customize World (D5e: pdos_scn_custom) */
+    ROW( 21, PDOS_N, OBS_P_GR_DialogOpen, 0x10E80067u, PDOS_NO_KEY, 0x00000000u, 0, 144, PDOS_RD_SCRIPT, PDOS_PAL_DIFFS, PDOS_TL_TX|PDOS_TL_TS, PDOS_AD_SETUP), /* 144 setup pages (D5d: the name pages' cursor blink, TX) */
+    ROW( 22, PDOS_R, OBS_P_GR_DialogOpen, 0x12200102u, PDOS_NO_KEY, 0x00000000u, 0, 145, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 145 MenuZ with Help */
+    ROW( 23, PDOS_N, OBS_P_GR_DialogOpen, 0x11702472u, PDOS_NO_KEY, 0x00000000u, 0, 146, PDOS_RD_REPLAY, PDOS_PAL_DISCOVERY, PDOS_TL_TX|PDOS_TL_TS, PDOS_AD_WAIT), /* 146 discovery */
+    ROW( 24, PDOS_N, OBS_P_GR_DialogOpen, 0x11702472u, PDOS_NO_KEY, 0x00000000u, 0, 147, PDOS_RD_REPLAY, PDOS_PAL_DISCOVERY, PDOS_TL_TX|PDOS_TL_TS, PDOS_AD_WAIT), /* 147 discovery (advance 0x36 known) */
+    ROW( 25, PDOS_N, OBS_P_GR_DialogOpen, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 148, PDOS_RD_REPLAY, PDOS_PAL_KEEP, 0, PDOS_AD_UNSET), /* 148 picture dialog */
+    ROW( 26, PDOS_N, OBS_P_GR_DialogOpen, 0x11780041u, PDOS_NO_KEY, 0x00000000u, 0, 149, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 149 quiz */
+    ROW( 27, PDOS_N, OBS_P_GR_DialogOpen, 0x10E810BEu, PDOS_NO_KEY, 0x00000000u, 0, 151, PDOS_RD_SCRIPT, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* 151 introduction text (D5d: pdos_scn_init) */
+    ROW( 28, PDOS_W, OBS_P_GR_DialogOpen, 0x10B8011Au, PDOS_NO_KEY, 0x00000000u, 0, 666, PDOS_RD_NONE, PDOS_PAL_KEEP, 0, PDOS_AD_PASS), /* 666 16-colour conversion */
+    ROW( 29, PDOS_N, OBS_P_ShowSaveFileDialog, 0x1198017Du, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_SCRIPT, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_PASS), /* 101 Save Game (SL: pdos_scn_slots) */
+    ROW( 30, PDOS_R, OBS_P_ShowTextDialog, 0x11F03D01u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 102 Tax Rate */
+    ROW( 31, PDOS_R, OBS_P_ShowTextDialog, 0x11F03E4Fu, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 103 Luxuries Rate */
+    ROW( 32, PDOS_R, OBS_P_ShowFindCityDialog, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_UNSET), /* 104 Find City */
+    ROW( 33, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 105 Options > Instant Advice */
+    ROW( 34, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 106 Options > Auto Save */
+    ROW( 35, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 107 Options > End Of Turn */
+    ROW( 36, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 108 Options > Animations */
+    ROW( 37, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 109 Options > Sound */
+    ROW( 38, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 110 Options > Enemy Moves */
+    ROW( 39, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 111 Options > Civilopedia Text */
+    ROW( 40, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 112 Options > Palace */
+    ROW( 41, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 113 Revolution */
+    ROW( 42, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 114 Retire */
+    ROW( 43, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 115 Quit */
+    ROW( 44, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENUBAR), /* 201 Edit > Undo */
+    ROW( 45, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENUBAR), /* 202 Edit > Cut */
+    ROW( 46, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENUBAR), /* 203 Edit > Copy */
+    ROW( 47, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENUBAR), /* 204 Edit > Paste */
+    ROW( 48, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENUBAR), /* 205 Edit > Clear */
+    ROW( 49, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_PASS), /* 207 Edit > Small Map */
+    ROW( 50, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_PASS), /* 208 Edit > Status */
+    ROW( 51, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 301 Orders > No Orders */
+    ROW( 52, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 302 Orders > Found New City */
+    ROW( 53, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 303 Orders > Build Road */
+    ROW( 54, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 304 Orders > Build Irrigation */
+    ROW( 55, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 305 Orders > Build Mines */
+    ROW( 56, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 306 Orders > Clean Up Pollution */
+    ROW( 57, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 307 Orders > Build Fortress */
+    ROW( 58, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 308 Orders > Wait */
+    ROW( 59, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 309 Orders > Sentry */
+    ROW( 60, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 310 Orders > GoTo */
+    ROW( 61, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 311 Orders > Pillage */
+    ROW( 62, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 312 Orders > Home City */
+    ROW( 63, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 313 Orders > Unload */
+    ROW( 64, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 315 Orders > Jump to Unit */
+    ROW( 65, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 316 Orders > Hide Units */
+    ROW( 66, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* 318 Orders > Disband Unit */
+    ROW( 67, PDOS_N, OBS_P_ShowCityStatus, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_REPORT), /* 401 Advisors > City Status */
+    ROW( 68, PDOS_N, OBS_P_ShowMilitaryReport, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_REPORT), /* 402 Advisors > Military Advisor */
+    ROW( 69, PDOS_N, OBS_P_ShowIntelligenceAdvisor, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_REPORT), /* 403 Advisors > Intelligence Advisor */
+    ROW( 70, PDOS_N, OBS_P_ShowAttitudeAdvisor, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_REPORT), /* 404 Advisors > Attitude Advisor */
+    ROW( 71, PDOS_N, OBS_P_ShowTradeReport, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_REPORT), /* 405 Advisors > Trade Advisor */
+    ROW( 72, PDOS_N, OBS_P_ShowScienceReport, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_REPORT), /* 406 Advisors > Science Advisor */
+    ROW( 73, PDOS_N, OBS_P_ShowWondersOfTheWorld, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_REPORT), /* 501 World > Wonders of the World */
+    ROW( 74, PDOS_N, OBS_P_ShowTopFiveCities, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_REPORT), /* 502 World > Top Five Cities */
+    ROW( 75, PDOS_N, OBS_P_ShowCivilizationScore, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_REPORT), /* 503 World > Civilization Score */
+    ROW( 76, PDOS_N, OBS_P_ShowWorldMap, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_REPORT), /* 504 World > World Map */
+    ROW( 77, PDOS_N, OBS_P_ShowDemographicsReport, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_REPORT), /* 505 World > Demographics */
+    ROW( 78, PDOS_N, OBS_P_ShowSpaceshipOfChosenNation, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TX|PDOS_TL_TS, PDOS_AD_SPACE), /* 506 World > Spaceships */
+    ROW( 79, PDOS_N, OBS_P_ShowCivilopediaSection, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_ICONPG, PDOS_TL_TS, PDOS_AD_PEDIA), /* 601 Civilopedia > Complete */
+    ROW( 80, PDOS_N, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_PEDIA), /* 602 Civilopedia > Civilization Advances */
+    ROW( 81, PDOS_N, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_PEDIA), /* 603 Civilopedia > City Improvements */
+    ROW( 82, PDOS_N, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_PEDIA), /* 604 Civilopedia > Military Units */
+    ROW( 83, PDOS_N, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_PEDIA), /* 605 Civilopedia > Terrain Types */
+    ROW( 84, PDOS_N, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_PEDIA), /* 606 Civilopedia > Miscellaneous */
+    ROW( 85, PDOS_N, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_CITY), /* 701 City > Auto Production */
+    ROW( 86, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 702 City > Change Production */
+    ROW( 87, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* 703 City > Buy Improvement */
+    ROW( 88, PDOS_N, OBS_P_ShowCityView, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TX|PDOS_TL_TS, PDOS_AD_WAIT), /* 704 City > Aerial View of City */
+    ROW( 89, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_TEXT), /* 705 City > Rename City */
+    ROW( 90, PDOS_N, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_CITY), /* 706 City > General Information */
+    ROW( 91, PDOS_N, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_CITY), /* 707 City > Happiness Chart */
+    ROW( 92, PDOS_N, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_CITY), /* 708 City > Area Map */
+    ROW( 93, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC|PDOS_TL_TX, PDOS_AD_CITY), /* 709 City > Close City Display */
+    ROW( 94, PDOS_W, OBS_P_OpenGameHelp, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_NONE, PDOS_PAL_KEEP, 0, PDOS_AD_PASS), /* 801 Help > Game Help */
+    ROW( 95, PDOS_W, OBS_P_ShowAboutBox, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_NONE, PDOS_PAL_KEEP, 0, PDOS_AD_PASS), /* 803 Help > About */
+    ROW( 96, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC|PDOS_TL_TS, PDOS_AD_PLAY), /* Map window world-map window status window */
+    ROW( 97, PDOS_N, OBS_P_ProcessCity, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TX|PDOS_TL_TS, PDOS_AD_CITY), /* City screen and city view */
+    ROW( 98, PDOS_N, OBS_P_OpenReportScreenWithHeader, 0x00000000u, OBS_P_CloseReportScreen, 0x00000000u, PDOS_AT_ENTER, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_REPORT), /* Advisors and reports */
+    ROW( 99, PDOS_N, OBS_P_ShowCivilopediaEntry, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_ICONPG, PDOS_TL_TS, PDOS_AD_PEDIA), /* Civilopedia */
+    ROW(100, PDOS_N, OBS_P_HoldDiplomaticAudience, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TC|PDOS_TL_TS, PDOS_AD_MENU), /* Diplomacy screens (D7k: HoldDiplomaticAudience's whole span) */
+    ROW(101, PDOS_N, OBS_P_ShowNewspaper, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* Newspaper */
+    ROW(102, PDOS_N, OBS_P_EvaluateAndShowSpaceship, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TC|PDOS_TL_TS, PDOS_AD_SPACE), /* Spaceship screens */
+    ROW(103, PDOS_N, OBS_P_RunReplayMenu, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_MENU), /* Replay */
+    /* extension D7j: the view ends at GR_DialogClose's entry (in ClosePalaceView 1158:123B), not at OpenPalaceView's return:
+     * the palace stays on the N frame through the core's wait after it (WdwStatusProc 1218:0225, RunPalaceImprovement) */
+    ROW(104, PDOS_N, OBS_P_OpenPalaceView, 0x00000000u, OBS_P_GR_DialogClose, 0x00000000u, PDOS_AT_ENTER, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_PALACE), /* Palace view */
+    ROW(105, PDOS_N, OBS_P_ShowHallOfFame, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_SCRIPT, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* Hall of Fame (D5f: pdos_scn_fame) */
+    ROW(106, PDOS_N, OBS_P_RunEndGameSequence, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TC|PDOS_TL_TX, PDOS_AD_WAIT), /* End-game sequences */
+    ROW(107, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_NONE), /* Palette cycling and fades */
+    ROW(108, PDOS_W, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_NONE, PDOS_PAL_KEEP, 0, PDOS_AD_UNSET), /* Sound */
+    ROW(109, PDOS_N, OBS_P_ShowCityFoundedAnimation, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_HILL, PDOS_TL_TC|PDOS_TL_TX, PDOS_AD_WAIT), /* ShowCityFoundedAnimation 11B814E5 */
+    ROW(110, PDOS_A, OBS_P_AnimateNuclearExplosion, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_NUKE, PDOS_TL_TC, PDOS_AD_NONE), /* AnimateNuclearExplosion 11B80C3D */
+    ROW(111, PDOS_N, OBS_P_PlayCityCaptureAnimation, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_WAIT), /* PlayCityCaptureAnimation 11B01B63 */
+    ROW(112, PDOS_N, OBS_P_PlayCivilDisorderAnimation, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_WAIT), /* PlayCivilDisorderAnimation 11B01FAC */
+    ROW(113, PDOS_N, OBS_P_PlayCelebrationAnimation, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_WAIT), /* PlayCelebrationAnimation 11B0237C */
+    ROW(114, PDOS_N, OBS_P_ShowConquerorEnding, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TC|PDOS_TL_TX, PDOS_AD_WAIT), /* ShowConquerorEnding 1180152F ShowConqueredCivL */
+    ROW(115, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* SetGovernment 116806C1 (government menu) */
+    ROW(116, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* ShowHelpNote 10E00000 (D5e: in Customize the help screen of pdos_scn_custom) */
+    ROW(117, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* ShowInstantAdvice 10E0077F */
+    ROW(118, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* ShowErrorNote 10E007E8 */
+    ROW(119, PDOS_N, OBS_P_ShowNewspaper, 0x10E83363u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* AnnounceGovernmentChange 10E832C1  ShowNewspap */
+    ROW(120, PDOS_N, OBS_P_ShowCivilizationRatingRanking, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* ShowCivilizationRatingRanking 108006FF */
+    ROW(121, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENUBAR), /* the menu bar (MENU 128 as a whole probe Handle */
+    ROW(122, PDOS_N, OBS_P_ShowPowerGraph, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* ShowPowerGraph 118807AD */
+    ROW(123, PDOS_N, OBS_P_ShowHistorianReport, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_WAIT), /* ShowHistorianReport 11880DB8 */
+    ROW(124, PDOS_N, OBS_P_RunPalaceImprovement, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TX|PDOS_TL_TS, PDOS_AD_PALACE), /* RunPalaceImprovement 11580000 */
+    ROW(125, PDOS_W, OBS_P_ShowSaveFileDialog, 0x118000ACu, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_NONE, PDOS_PAL_KEEP, 0, PDOS_AD_PASS), /* ShowSaveFileDialog 109826D4 (replay file call  */
+    ROW(126, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* ProcessCityDisaster 1040068E */
+    ROW(127, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* StartCivilWar 11A00000 */
+    ROW(128, PDOS_R, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_MENU), /* DiplomatEntersCity 11B80000 TransferCityByRevo */
+    ROW(129, PDOS_N, OBS_P_InsertHallOfFameEntry, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* InsertHallOfFameEntry 10800595 */
+    ROW(130, PDOS_N, OBS_P_ShowSpaceshipArrival, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_REPLAY, PDOS_PAL_KEEP, PDOS_TL_TC|PDOS_TL_TX, PDOS_AD_WAIT), /* ShowSpaceshipArrival 11D80000 */
+    ROW(131, PDOS_W, OBS_P_ShowCivilizationDestroyed, 0x1088018Eu, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_NONE, PDOS_PAL_KEEP, 0, PDOS_AD_PASS), /* ShowCivilizationDestroyed 11D8087F (call site  */
+    ROW(132, PDOS_A, OBS_P_BlinkActiveUnitUntilInput, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_PLAY), /* BlinkActiveUnitUntilInput 11C00EC2 */
+    ROW(133, PDOS_A, OBS_P_AnimateUnitMove, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_NONE), /* AnimateUnitMove 11C02C32 */
+    ROW(134, PDOS_A, OBS_P_ResolveCombat, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_NONE), /* ResolveCombat 10500000 sparks DrawTile 11A80CB */
+    ROW(135, PDOS_A, PDOS_NO_KEY, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TC, PDOS_AD_NONE), /* SetMapViewAndRedraw 111003E9  DrawTilesToPort  */
+    ROW(136, PDOS_A, OBS_P_DrawStatusCivPanels, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_PLAY, PDOS_TL_TS, PDOS_AD_PLAY), /* DrawStatusCivPanels 108813D5 */
+    ROW(137, PDOS_R, OBS_P_ShowTextDialog, 0x10881A00u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_RESKIN, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_WAIT), /* population message ShowTextDialog 122000D2 (ca */
+    ROW(138, PDOS_A, OBS_P_DrawUnitInfoPanel, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_PLAY), /* DrawUnitInfoPanel 11F0468C */
+    ROW(139, PDOS_A, OBS_P_DrawSmTiles, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_PLAY), /* DrawSmTiles 121009B4 */
+    ROW(140, PDOS_A, OBS_P_DrawCityLabels, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_PLAY, PDOS_PAL_KEEP, PDOS_TL_TS, PDOS_AD_NONE), /* DrawCityLabels 12081F64 */
+    ROW(141, PDOS_W, OBS_P_ShowErrorMessage, 0x00000000u, PDOS_NO_KEY, 0x00000000u, 0, 0, PDOS_RD_NONE, PDOS_PAL_KEEP, 0, PDOS_AD_PASS), /* system MessageBox (FIDELITY F79) ShowErrorMess */
+};
+
+/* extension D5c (draft B 11.5, Choice B21): the Go Back text of the Windows dialog template 144, its button 102
+ * (claude/docs/resources.md "DIALOG 144": 102 BUTTON "Go Back"), a Windows fact: D5c's added row before the core's
+ * dialog existed; D5cR (the user's direction of 2026-10-16): no row draws it, the text is kept (pdos_scn_setup.c) */
+const char pdos_setup_goback_text[] = "Go Back";

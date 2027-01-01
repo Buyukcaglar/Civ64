@@ -1,0 +1,48 @@
+# pdos_scn_palace.c: the palace, DOS's O17 and the PC-98's OVL17 (editions16.py reads this)
+NEEDS = ["dos", "pc98"]
+
+
+def o17(*a):
+    return [("ovl17", 0, x) for x in a]
+
+
+def r(s, *a):
+    return [("root", s, x) for x in a]
+
+
+def q17(*a):
+    return [("p98ovl17", 0, x) for x in a]
+
+
+def q(s, *a):
+    return [("p98root", s, x) for x in a]
+
+
+PROGRAMS = [
+    dict(name="rc_palace",
+         entries=o17(0x0000, 0x0055, 0x0148, 0x01CD, 0x0231, 0x0313, 0x06C8, 0x0722, 0x07BA,   # the improvement, in parts
+                     0x07EC, 0x08A7, 0x0B17, 0x0BE1, 0x0CA2, 0x0CC1,    # the composition; its strip, a section's shape,
+                                                                       # the gardens, the sad palace's end
+                     0x0CFE, 0x0E2F, 0x0E95, 0x0FFC),                   # the pieces' types, a piece, the cuts
+         probes=o17(0x00C5, 0x016A, 0x01BC, 0x01DA, 0x0217, 0x0747, 0x07DC, 0x08E0, 0x0B62, 0x0C94, 0x0CE8, 0x0E74,
+                    0x0ED0, 0x0F02),
+         hooks=r(0, 0x04D4, 0x077D, 0x07A0, 0x07B5, 0x07ED, 0x07FB, 0x0846, 0x084D, 0x0BFA) + r(0x0182, 0x0086, 0x00B3) +
+         r(0x01A8, 0x0223, 0x0250, 0x0268, 0x02A4, 0x046C) + r(0x0238, 0x1B44) + r(0x0403, 0x4545) + r(0x1459, 0x0918) +
+         r(0x1D05, 0x0018, 0x0AC9) + r(0x1DC4, 0x007C, 0x0523, 0x065F) + r(0x1F4D, 0x044F) +
+         r(0x1FA1, 0x01A2, 0x0254, 0x026C, 0x044C) + r(0x2045, 0x1E22, 0x1E62, 0x1F6A, 0x2098)),
+    dict(name="rc_palace98",
+         entries=q17(0x0131, 0x040C, 0x08CC, 0x09D3, 0x0B04, 0x0B5C),
+         probes=q17(0x091C, 0x0AB4), stops=q17(0x0225),
+         hooks=q(0, 0x0492) + q(0x00DC, 0x0255, 0x0286, 0x02B0) + q(0x0321, 0x00AA, 0x01AA) + q(0x0358, 0x1E78) +
+         q(0x1A1B, 0x0322, 0x0360, 0x037C, 0x0392) + q(0x1AC3, 0x01A0, 0x087C, 0x08BC, 0x08EE)),
+]
+# DGROUP's part with the palace's strings, widths and y offsets; the PC-98's; the PC-98's tribes' cultures
+DATA = [("g_words", "root", 0x2B01, 0x4ADE, 0xE6),
+        ("g_words98", "p98root", 0x2C02, 0x4A26, 0x12A),
+        ("g_cult98", "p98root", 0x2C02, 0x4A82, 16),
+        ("g_w98", "p98root", 0x2C02, 0x4A28, 10)]
+O = lambda a: ("ovl17", 0, a)
+Q = lambda a: ("p98ovl17", 0, a)
+IMM = {"KING_X": O(0x00C9), "KING_Y": O(0x00C5), "PROMPT_X": O(0x012C), "PROMPT_Y": O(0x0128), "LABEL_COLOUR": O(0x019E),
+       "LEVEL_TOP": O(0x0333), "DISSOLVE": O(0x0778), "P98_PROMPT_X2": Q(0x011B), "P98_PROMPT_Y2": Q(0x0117),
+       "SPR98_WING": Q(0x056D), "SPR98_WING_J": Q(0x055D)}

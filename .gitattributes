@@ -1,0 +1,3 @@
+# the source tree's files byte for byte: cmd needs CRLF, the third-party library is unchanged
+source/** -text
+scripts/** -text

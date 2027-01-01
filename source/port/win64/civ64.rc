@@ -1,0 +1,59 @@
+/* civ64.rc - civ64.exe's resources: the application icon, the windowless menus' background image and the version
+ * information.
+ * civ64.ico is the user's own icon file (civ-new.ico, chosen by the user on 2026-10-10; twelve
+ * images, 16..128 pixels), not data of the original game.  host_win32.c loads it as resource 1
+ * for the window class (large and small icon); Explorer and the taskbar take it from the file.
+ * civ-winmenu-bg.png (RCDATA 2, extension PAU1) is the user's reworked 512 x 512 stone tile of extension WL5, which
+ * the user decided on 2026-10-22 (about 13:25 UTC) to have inside civ64.exe ("this shall be included in the civ64.exe
+ * as a resource and the final release shall not require its existence as a separate file"); civ64_main.c menu_image
+ * gives its bytes to present_set_menu_png.  The rule that no original or game-derived art goes in the exe or the
+ * repository still stands; this single tile is an exception to that rule (the user, 2026-10-22 about 13:30 UTC: "That
+ * rule still stands, this single tile is an exception to that rule"), and the only one.
+ * RCDATA 3 (OPT-AUDIO-MT32-03; the user's decision of 2026-10-29: libmt32emu inside civ64.exe, its licence in the
+ * About box) is the GNU Lesser General Public License 2.1 as libmt32emu ships it, its COPYING.LESSER.txt, unchanged;
+ * host_win32.c's About box shows it after the port's own licence.
+ * The VERSIONINFO (extension LP, the user's request of 2026-10-11: "Set application version to
+ * 1.0"; 1.2 since WL3 for the release v1.2 of 2026-10-19; 1.2.1 since PAU1, the user's request of 2026-10-22;
+ * 1.2.2 since unit V122, the user's request of 2026-10-23; 1.2.3 since unit DV, the user's request of 2026-10-23;
+ * 1.2.4 since unit ZS, the user's request of 2026-10-24; 1.2.5 since unit ONE, the user's request of 2026-10-25;
+ * 1.3 since MODERN-60, the user's request of 2026-11-14; 1.3.1 since FORUM-63, the user's request of 2026-11-17;
+ * 1.3.2 since FORUM-67, the user's request of 2026-11-24; 1.3.3 since PERF-68 and KEYPAD-NAV, the user's
+ * request of 2026-11-25; 1.3.4 since FB-134 and PARITY-WM, the user's request of 2026-11-25; 1.3.5 since F366,
+ * the user's request of 2026-12-04; 1.3.6 since ZF, the user's request of 2026-12-31):
+ * civ64's own names and strings only; Explorer's Details page and GetFileVersionInfoW read
+ * it.  The About box's title (platform/win32/host_win32.c, hw_about) carries the same version. */
+#include <winver.h>
+
+1 ICON "civ64.ico"
+
+2 RCDATA "civ-winmenu-bg.png"
+
+3 RCDATA "..\\third_party\\mt32emu\\COPYING.LESSER.txt"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,3,6,0
+ PRODUCTVERSION 1,3,6,0
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Sid Meier's Civilization 64bit (civ64)"
+            VALUE "FileVersion", "1.3.6"
+            VALUE "InternalName", "civ64"
+            VALUE "LegalCopyright", "Copyright (c) 2026 Onur BUYUKCAGLAR"
+            VALUE "OriginalFilename", "civ64.exe"
+            VALUE "ProductName", "Sid Meier's Civilization 64bit"
+            VALUE "ProductVersion", "1.3.6"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

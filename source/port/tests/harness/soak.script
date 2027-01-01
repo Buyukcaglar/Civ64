@@ -1,0 +1,5900 @@
+# Scenario S4 (soak; rule 6.6 probes, uninit.py; written by mksoak.py): load CAE3540B.SAV, then
+# from 27 s alternately Space and Enter to the focus window every 500 ms (keydown with its
+# translated character, then keyup): Space gives no orders to the unit that asks, Enter ends the
+# turn at the End of Turn prompt and confirms dialogs (IsDialogMessage VK_RETURN).
+hwnd 2004
+at 22000 char 6C
+at 22500 char 0D
+hwnd 0
+at 27000 keydown 20 39 20
+at 27050 keyup 20 39
+at 27500 keydown 0D 1C 0D
+at 27550 keyup 0D 1C
+at 28000 keydown 20 39 20
+at 28050 keyup 20 39
+at 28500 keydown 0D 1C 0D
+at 28550 keyup 0D 1C
+at 29000 keydown 20 39 20
+at 29050 keyup 20 39
+at 29500 keydown 0D 1C 0D
+at 29550 keyup 0D 1C
+at 30000 keydown 20 39 20
+at 30050 keyup 20 39
+at 30500 keydown 0D 1C 0D
+at 30550 keyup 0D 1C
+at 31000 keydown 20 39 20
+at 31050 keyup 20 39
+at 31500 keydown 0D 1C 0D
+at 31550 keyup 0D 1C
+at 32000 keydown 20 39 20
+at 32050 keyup 20 39
+at 32500 keydown 0D 1C 0D
+at 32550 keyup 0D 1C
+at 33000 keydown 20 39 20
+at 33050 keyup 20 39
+at 33500 keydown 0D 1C 0D
+at 33550 keyup 0D 1C
+at 34000 keydown 20 39 20
+at 34050 keyup 20 39
+at 34500 keydown 0D 1C 0D
+at 34550 keyup 0D 1C
+at 35000 keydown 20 39 20
+at 35050 keyup 20 39
+at 35500 keydown 0D 1C 0D
+at 35550 keyup 0D 1C
+at 36000 keydown 20 39 20
+at 36050 keyup 20 39
+at 36500 keydown 0D 1C 0D
+at 36550 keyup 0D 1C
+at 37000 keydown 20 39 20
+at 37050 keyup 20 39
+at 37500 keydown 0D 1C 0D
+at 37550 keyup 0D 1C
+at 38000 keydown 20 39 20
+at 38050 keyup 20 39
+at 38500 keydown 0D 1C 0D
+at 38550 keyup 0D 1C
+at 39000 keydown 20 39 20
+at 39050 keyup 20 39
+at 39500 keydown 0D 1C 0D
+at 39550 keyup 0D 1C
+at 40000 keydown 20 39 20
+at 40050 keyup 20 39
+at 40500 keydown 0D 1C 0D
+at 40550 keyup 0D 1C
+at 41000 keydown 20 39 20
+at 41050 keyup 20 39
+at 41500 keydown 0D 1C 0D
+at 41550 keyup 0D 1C
+at 42000 keydown 20 39 20
+at 42050 keyup 20 39
+at 42500 keydown 0D 1C 0D
+at 42550 keyup 0D 1C
+at 43000 keydown 20 39 20
+at 43050 keyup 20 39
+at 43500 keydown 0D 1C 0D
+at 43550 keyup 0D 1C
+at 44000 keydown 20 39 20
+at 44050 keyup 20 39
+at 44500 keydown 0D 1C 0D
+at 44550 keyup 0D 1C
+at 45000 keydown 20 39 20
+at 45050 keyup 20 39
+at 45500 keydown 0D 1C 0D
+at 45550 keyup 0D 1C
+at 46000 keydown 20 39 20
+at 46050 keyup 20 39
+at 46500 keydown 0D 1C 0D
+at 46550 keyup 0D 1C
+at 47000 keydown 20 39 20
+at 47050 keyup 20 39
+at 47500 keydown 0D 1C 0D
+at 47550 keyup 0D 1C
+at 48000 keydown 20 39 20
+at 48050 keyup 20 39
+at 48500 keydown 0D 1C 0D
+at 48550 keyup 0D 1C
+at 49000 keydown 20 39 20
+at 49050 keyup 20 39
+at 49500 keydown 0D 1C 0D
+at 49550 keyup 0D 1C
+at 50000 keydown 20 39 20
+at 50050 keyup 20 39
+at 50500 keydown 0D 1C 0D
+at 50550 keyup 0D 1C
+at 51000 keydown 20 39 20
+at 51050 keyup 20 39
+at 51500 keydown 0D 1C 0D
+at 51550 keyup 0D 1C
+at 52000 keydown 20 39 20
+at 52050 keyup 20 39
+at 52500 keydown 0D 1C 0D
+at 52550 keyup 0D 1C
+at 53000 keydown 20 39 20
+at 53050 keyup 20 39
+at 53500 keydown 0D 1C 0D
+at 53550 keyup 0D 1C
+at 54000 keydown 20 39 20
+at 54050 keyup 20 39
+at 54500 keydown 0D 1C 0D
+at 54550 keyup 0D 1C
+at 55000 keydown 20 39 20
+at 55050 keyup 20 39
+at 55500 keydown 0D 1C 0D
+at 55550 keyup 0D 1C
+at 56000 keydown 20 39 20
+at 56050 keyup 20 39
+at 56500 keydown 0D 1C 0D
+at 56550 keyup 0D 1C
+at 57000 keydown 20 39 20
+at 57050 keyup 20 39
+at 57500 keydown 0D 1C 0D
+at 57550 keyup 0D 1C
+at 58000 keydown 20 39 20
+at 58050 keyup 20 39
+at 58500 keydown 0D 1C 0D
+at 58550 keyup 0D 1C
+at 59000 keydown 20 39 20
+at 59050 keyup 20 39
+at 59500 keydown 0D 1C 0D
+at 59550 keyup 0D 1C
+at 60000 keydown 20 39 20
+at 60050 keyup 20 39
+at 60500 keydown 0D 1C 0D
+at 60550 keyup 0D 1C
+at 61000 keydown 20 39 20
+at 61050 keyup 20 39
+at 61500 keydown 0D 1C 0D
+at 61550 keyup 0D 1C
+at 62000 keydown 20 39 20
+at 62050 keyup 20 39
+at 62500 keydown 0D 1C 0D
+at 62550 keyup 0D 1C
+at 63000 keydown 20 39 20
+at 63050 keyup 20 39
+at 63500 keydown 0D 1C 0D
+at 63550 keyup 0D 1C
+at 64000 keydown 20 39 20
+at 64050 keyup 20 39
+at 64500 keydown 0D 1C 0D
+at 64550 keyup 0D 1C
+at 65000 keydown 20 39 20
+at 65050 keyup 20 39
+at 65500 keydown 0D 1C 0D
+at 65550 keyup 0D 1C
+at 66000 keydown 20 39 20
+at 66050 keyup 20 39
+at 66500 keydown 0D 1C 0D
+at 66550 keyup 0D 1C
+at 67000 keydown 20 39 20
+at 67050 keyup 20 39
+at 67500 keydown 0D 1C 0D
+at 67550 keyup 0D 1C
+at 68000 keydown 20 39 20
+at 68050 keyup 20 39
+at 68500 keydown 0D 1C 0D
+at 68550 keyup 0D 1C
+at 69000 keydown 20 39 20
+at 69050 keyup 20 39
+at 69500 keydown 0D 1C 0D
+at 69550 keyup 0D 1C
+at 70000 keydown 20 39 20
+at 70050 keyup 20 39
+at 70500 keydown 0D 1C 0D
+at 70550 keyup 0D 1C
+at 71000 keydown 20 39 20
+at 71050 keyup 20 39
+at 71500 keydown 0D 1C 0D
+at 71550 keyup 0D 1C
+at 72000 keydown 20 39 20
+at 72050 keyup 20 39
+at 72500 keydown 0D 1C 0D
+at 72550 keyup 0D 1C
+at 73000 keydown 20 39 20
+at 73050 keyup 20 39
+at 73500 keydown 0D 1C 0D
+at 73550 keyup 0D 1C
+at 74000 keydown 20 39 20
+at 74050 keyup 20 39
+at 74500 keydown 0D 1C 0D
+at 74550 keyup 0D 1C
+at 75000 keydown 20 39 20
+at 75050 keyup 20 39
+at 75500 keydown 0D 1C 0D
+at 75550 keyup 0D 1C
+at 76000 keydown 20 39 20
+at 76050 keyup 20 39
+at 76500 keydown 0D 1C 0D
+at 76550 keyup 0D 1C
+at 77000 keydown 20 39 20
+at 77050 keyup 20 39
+at 77500 keydown 0D 1C 0D
+at 77550 keyup 0D 1C
+at 78000 keydown 20 39 20
+at 78050 keyup 20 39
+at 78500 keydown 0D 1C 0D
+at 78550 keyup 0D 1C
+at 79000 keydown 20 39 20
+at 79050 keyup 20 39
+at 79500 keydown 0D 1C 0D
+at 79550 keyup 0D 1C
+at 80000 keydown 20 39 20
+at 80050 keyup 20 39
+at 80500 keydown 0D 1C 0D
+at 80550 keyup 0D 1C
+at 81000 keydown 20 39 20
+at 81050 keyup 20 39
+at 81500 keydown 0D 1C 0D
+at 81550 keyup 0D 1C
+at 82000 keydown 20 39 20
+at 82050 keyup 20 39
+at 82500 keydown 0D 1C 0D
+at 82550 keyup 0D 1C
+at 83000 keydown 20 39 20
+at 83050 keyup 20 39
+at 83500 keydown 0D 1C 0D
+at 83550 keyup 0D 1C
+at 84000 keydown 20 39 20
+at 84050 keyup 20 39
+at 84500 keydown 0D 1C 0D
+at 84550 keyup 0D 1C
+at 85000 keydown 20 39 20
+at 85050 keyup 20 39
+at 85500 keydown 0D 1C 0D
+at 85550 keyup 0D 1C
+at 86000 keydown 20 39 20
+at 86050 keyup 20 39
+at 86500 keydown 0D 1C 0D
+at 86550 keyup 0D 1C
+at 87000 keydown 20 39 20
+at 87050 keyup 20 39
+at 87500 keydown 0D 1C 0D
+at 87550 keyup 0D 1C
+at 88000 keydown 20 39 20
+at 88050 keyup 20 39
+at 88500 keydown 0D 1C 0D
+at 88550 keyup 0D 1C
+at 89000 keydown 20 39 20
+at 89050 keyup 20 39
+at 89500 keydown 0D 1C 0D
+at 89550 keyup 0D 1C
+at 90000 keydown 20 39 20
+at 90050 keyup 20 39
+at 90500 keydown 0D 1C 0D
+at 90550 keyup 0D 1C
+at 91000 keydown 20 39 20
+at 91050 keyup 20 39
+at 91500 keydown 0D 1C 0D
+at 91550 keyup 0D 1C
+at 92000 keydown 20 39 20
+at 92050 keyup 20 39
+at 92500 keydown 0D 1C 0D
+at 92550 keyup 0D 1C
+at 93000 keydown 20 39 20
+at 93050 keyup 20 39
+at 93500 keydown 0D 1C 0D
+at 93550 keyup 0D 1C
+at 94000 keydown 20 39 20
+at 94050 keyup 20 39
+at 94500 keydown 0D 1C 0D
+at 94550 keyup 0D 1C
+at 95000 keydown 20 39 20
+at 95050 keyup 20 39
+at 95500 keydown 0D 1C 0D
+at 95550 keyup 0D 1C
+at 96000 keydown 20 39 20
+at 96050 keyup 20 39
+at 96500 keydown 0D 1C 0D
+at 96550 keyup 0D 1C
+at 97000 keydown 20 39 20
+at 97050 keyup 20 39
+at 97500 keydown 0D 1C 0D
+at 97550 keyup 0D 1C
+at 98000 keydown 20 39 20
+at 98050 keyup 20 39
+at 98500 keydown 0D 1C 0D
+at 98550 keyup 0D 1C
+at 99000 keydown 20 39 20
+at 99050 keyup 20 39
+at 99500 keydown 0D 1C 0D
+at 99550 keyup 0D 1C
+at 100000 keydown 20 39 20
+at 100050 keyup 20 39
+at 100500 keydown 0D 1C 0D
+at 100550 keyup 0D 1C
+at 101000 keydown 20 39 20
+at 101050 keyup 20 39
+at 101500 keydown 0D 1C 0D
+at 101550 keyup 0D 1C
+at 102000 keydown 20 39 20
+at 102050 keyup 20 39
+at 102500 keydown 0D 1C 0D
+at 102550 keyup 0D 1C
+at 103000 keydown 20 39 20
+at 103050 keyup 20 39
+at 103500 keydown 0D 1C 0D
+at 103550 keyup 0D 1C
+at 104000 keydown 20 39 20
+at 104050 keyup 20 39
+at 104500 keydown 0D 1C 0D
+at 104550 keyup 0D 1C
+at 105000 keydown 20 39 20
+at 105050 keyup 20 39
+at 105500 keydown 0D 1C 0D
+at 105550 keyup 0D 1C
+at 106000 keydown 20 39 20
+at 106050 keyup 20 39
+at 106500 keydown 0D 1C 0D
+at 106550 keyup 0D 1C
+at 107000 keydown 20 39 20
+at 107050 keyup 20 39
+at 107500 keydown 0D 1C 0D
+at 107550 keyup 0D 1C
+at 108000 keydown 20 39 20
+at 108050 keyup 20 39
+at 108500 keydown 0D 1C 0D
+at 108550 keyup 0D 1C
+at 109000 keydown 20 39 20
+at 109050 keyup 20 39
+at 109500 keydown 0D 1C 0D
+at 109550 keyup 0D 1C
+at 110000 keydown 20 39 20
+at 110050 keyup 20 39
+at 110500 keydown 0D 1C 0D
+at 110550 keyup 0D 1C
+at 111000 keydown 20 39 20
+at 111050 keyup 20 39
+at 111500 keydown 0D 1C 0D
+at 111550 keyup 0D 1C
+at 112000 keydown 20 39 20
+at 112050 keyup 20 39
+at 112500 keydown 0D 1C 0D
+at 112550 keyup 0D 1C
+at 113000 keydown 20 39 20
+at 113050 keyup 20 39
+at 113500 keydown 0D 1C 0D
+at 113550 keyup 0D 1C
+at 114000 keydown 20 39 20
+at 114050 keyup 20 39
+at 114500 keydown 0D 1C 0D
+at 114550 keyup 0D 1C
+at 115000 keydown 20 39 20
+at 115050 keyup 20 39
+at 115500 keydown 0D 1C 0D
+at 115550 keyup 0D 1C
+at 116000 keydown 20 39 20
+at 116050 keyup 20 39
+at 116500 keydown 0D 1C 0D
+at 116550 keyup 0D 1C
+at 117000 keydown 20 39 20
+at 117050 keyup 20 39
+at 117500 keydown 0D 1C 0D
+at 117550 keyup 0D 1C
+at 118000 keydown 20 39 20
+at 118050 keyup 20 39
+at 118500 keydown 0D 1C 0D
+at 118550 keyup 0D 1C
+at 119000 keydown 20 39 20
+at 119050 keyup 20 39
+at 119500 keydown 0D 1C 0D
+at 119550 keyup 0D 1C
+at 120000 keydown 20 39 20
+at 120050 keyup 20 39
+at 120500 keydown 0D 1C 0D
+at 120550 keyup 0D 1C
+at 121000 keydown 20 39 20
+at 121050 keyup 20 39
+at 121500 keydown 0D 1C 0D
+at 121550 keyup 0D 1C
+at 122000 keydown 20 39 20
+at 122050 keyup 20 39
+at 122500 keydown 0D 1C 0D
+at 122550 keyup 0D 1C
+at 123000 keydown 20 39 20
+at 123050 keyup 20 39
+at 123500 keydown 0D 1C 0D
+at 123550 keyup 0D 1C
+at 124000 keydown 20 39 20
+at 124050 keyup 20 39
+at 124500 keydown 0D 1C 0D
+at 124550 keyup 0D 1C
+at 125000 keydown 20 39 20
+at 125050 keyup 20 39
+at 125500 keydown 0D 1C 0D
+at 125550 keyup 0D 1C
+at 126000 keydown 20 39 20
+at 126050 keyup 20 39
+at 126500 keydown 0D 1C 0D
+at 126550 keyup 0D 1C
+at 127000 keydown 20 39 20
+at 127050 keyup 20 39
+at 127500 keydown 0D 1C 0D
+at 127550 keyup 0D 1C
+at 128000 keydown 20 39 20
+at 128050 keyup 20 39
+at 128500 keydown 0D 1C 0D
+at 128550 keyup 0D 1C
+at 129000 keydown 20 39 20
+at 129050 keyup 20 39
+at 129500 keydown 0D 1C 0D
+at 129550 keyup 0D 1C
+at 130000 keydown 20 39 20
+at 130050 keyup 20 39
+at 130500 keydown 0D 1C 0D
+at 130550 keyup 0D 1C
+at 131000 keydown 20 39 20
+at 131050 keyup 20 39
+at 131500 keydown 0D 1C 0D
+at 131550 keyup 0D 1C
+at 132000 keydown 20 39 20
+at 132050 keyup 20 39
+at 132500 keydown 0D 1C 0D
+at 132550 keyup 0D 1C
+at 133000 keydown 20 39 20
+at 133050 keyup 20 39
+at 133500 keydown 0D 1C 0D
+at 133550 keyup 0D 1C
+at 134000 keydown 20 39 20
+at 134050 keyup 20 39
+at 134500 keydown 0D 1C 0D
+at 134550 keyup 0D 1C
+at 135000 keydown 20 39 20
+at 135050 keyup 20 39
+at 135500 keydown 0D 1C 0D
+at 135550 keyup 0D 1C
+at 136000 keydown 20 39 20
+at 136050 keyup 20 39
+at 136500 keydown 0D 1C 0D
+at 136550 keyup 0D 1C
+at 137000 keydown 20 39 20
+at 137050 keyup 20 39
+at 137500 keydown 0D 1C 0D
+at 137550 keyup 0D 1C
+at 138000 keydown 20 39 20
+at 138050 keyup 20 39
+at 138500 keydown 0D 1C 0D
+at 138550 keyup 0D 1C
+at 139000 keydown 20 39 20
+at 139050 keyup 20 39
+at 139500 keydown 0D 1C 0D
+at 139550 keyup 0D 1C
+at 140000 keydown 20 39 20
+at 140050 keyup 20 39
+at 140500 keydown 0D 1C 0D
+at 140550 keyup 0D 1C
+at 141000 keydown 20 39 20
+at 141050 keyup 20 39
+at 141500 keydown 0D 1C 0D
+at 141550 keyup 0D 1C
+at 142000 keydown 20 39 20
+at 142050 keyup 20 39
+at 142500 keydown 0D 1C 0D
+at 142550 keyup 0D 1C
+at 143000 keydown 20 39 20
+at 143050 keyup 20 39
+at 143500 keydown 0D 1C 0D
+at 143550 keyup 0D 1C
+at 144000 keydown 20 39 20
+at 144050 keyup 20 39
+at 144500 keydown 0D 1C 0D
+at 144550 keyup 0D 1C
+at 145000 keydown 20 39 20
+at 145050 keyup 20 39
+at 145500 keydown 0D 1C 0D
+at 145550 keyup 0D 1C
+at 146000 keydown 20 39 20
+at 146050 keyup 20 39
+at 146500 keydown 0D 1C 0D
+at 146550 keyup 0D 1C
+at 147000 keydown 20 39 20
+at 147050 keyup 20 39
+at 147500 keydown 0D 1C 0D
+at 147550 keyup 0D 1C
+at 148000 keydown 20 39 20
+at 148050 keyup 20 39
+at 148500 keydown 0D 1C 0D
+at 148550 keyup 0D 1C
+at 149000 keydown 20 39 20
+at 149050 keyup 20 39
+at 149500 keydown 0D 1C 0D
+at 149550 keyup 0D 1C
+at 150000 keydown 20 39 20
+at 150050 keyup 20 39
+at 150500 keydown 0D 1C 0D
+at 150550 keyup 0D 1C
+at 151000 keydown 20 39 20
+at 151050 keyup 20 39
+at 151500 keydown 0D 1C 0D
+at 151550 keyup 0D 1C
+at 152000 keydown 20 39 20
+at 152050 keyup 20 39
+at 152500 keydown 0D 1C 0D
+at 152550 keyup 0D 1C
+at 153000 keydown 20 39 20
+at 153050 keyup 20 39
+at 153500 keydown 0D 1C 0D
+at 153550 keyup 0D 1C
+at 154000 keydown 20 39 20
+at 154050 keyup 20 39
+at 154500 keydown 0D 1C 0D
+at 154550 keyup 0D 1C
+at 155000 keydown 20 39 20
+at 155050 keyup 20 39
+at 155500 keydown 0D 1C 0D
+at 155550 keyup 0D 1C
+at 156000 keydown 20 39 20
+at 156050 keyup 20 39
+at 156500 keydown 0D 1C 0D
+at 156550 keyup 0D 1C
+at 157000 keydown 20 39 20
+at 157050 keyup 20 39
+at 157500 keydown 0D 1C 0D
+at 157550 keyup 0D 1C
+at 158000 keydown 20 39 20
+at 158050 keyup 20 39
+at 158500 keydown 0D 1C 0D
+at 158550 keyup 0D 1C
+at 159000 keydown 20 39 20
+at 159050 keyup 20 39
+at 159500 keydown 0D 1C 0D
+at 159550 keyup 0D 1C
+at 160000 keydown 20 39 20
+at 160050 keyup 20 39
+at 160500 keydown 0D 1C 0D
+at 160550 keyup 0D 1C
+at 161000 keydown 20 39 20
+at 161050 keyup 20 39
+at 161500 keydown 0D 1C 0D
+at 161550 keyup 0D 1C
+at 162000 keydown 20 39 20
+at 162050 keyup 20 39
+at 162500 keydown 0D 1C 0D
+at 162550 keyup 0D 1C
+at 163000 keydown 20 39 20
+at 163050 keyup 20 39
+at 163500 keydown 0D 1C 0D
+at 163550 keyup 0D 1C
+at 164000 keydown 20 39 20
+at 164050 keyup 20 39
+at 164500 keydown 0D 1C 0D
+at 164550 keyup 0D 1C
+at 165000 keydown 20 39 20
+at 165050 keyup 20 39
+at 165500 keydown 0D 1C 0D
+at 165550 keyup 0D 1C
+at 166000 keydown 20 39 20
+at 166050 keyup 20 39
+at 166500 keydown 0D 1C 0D
+at 166550 keyup 0D 1C
+at 167000 keydown 20 39 20
+at 167050 keyup 20 39
+at 167500 keydown 0D 1C 0D
+at 167550 keyup 0D 1C
+at 168000 keydown 20 39 20
+at 168050 keyup 20 39
+at 168500 keydown 0D 1C 0D
+at 168550 keyup 0D 1C
+at 169000 keydown 20 39 20
+at 169050 keyup 20 39
+at 169500 keydown 0D 1C 0D
+at 169550 keyup 0D 1C
+at 170000 keydown 20 39 20
+at 170050 keyup 20 39
+at 170500 keydown 0D 1C 0D
+at 170550 keyup 0D 1C
+at 171000 keydown 20 39 20
+at 171050 keyup 20 39
+at 171500 keydown 0D 1C 0D
+at 171550 keyup 0D 1C
+at 172000 keydown 20 39 20
+at 172050 keyup 20 39
+at 172500 keydown 0D 1C 0D
+at 172550 keyup 0D 1C
+at 173000 keydown 20 39 20
+at 173050 keyup 20 39
+at 173500 keydown 0D 1C 0D
+at 173550 keyup 0D 1C
+at 174000 keydown 20 39 20
+at 174050 keyup 20 39
+at 174500 keydown 0D 1C 0D
+at 174550 keyup 0D 1C
+at 175000 keydown 20 39 20
+at 175050 keyup 20 39
+at 175500 keydown 0D 1C 0D
+at 175550 keyup 0D 1C
+at 176000 keydown 20 39 20
+at 176050 keyup 20 39
+at 176500 keydown 0D 1C 0D
+at 176550 keyup 0D 1C
+at 177000 keydown 20 39 20
+at 177050 keyup 20 39
+at 177500 keydown 0D 1C 0D
+at 177550 keyup 0D 1C
+at 178000 keydown 20 39 20
+at 178050 keyup 20 39
+at 178500 keydown 0D 1C 0D
+at 178550 keyup 0D 1C
+at 179000 keydown 20 39 20
+at 179050 keyup 20 39
+at 179500 keydown 0D 1C 0D
+at 179550 keyup 0D 1C
+at 180000 keydown 20 39 20
+at 180050 keyup 20 39
+at 180500 keydown 0D 1C 0D
+at 180550 keyup 0D 1C
+at 181000 keydown 20 39 20
+at 181050 keyup 20 39
+at 181500 keydown 0D 1C 0D
+at 181550 keyup 0D 1C
+at 182000 keydown 20 39 20
+at 182050 keyup 20 39
+at 182500 keydown 0D 1C 0D
+at 182550 keyup 0D 1C
+at 183000 keydown 20 39 20
+at 183050 keyup 20 39
+at 183500 keydown 0D 1C 0D
+at 183550 keyup 0D 1C
+at 184000 keydown 20 39 20
+at 184050 keyup 20 39
+at 184500 keydown 0D 1C 0D
+at 184550 keyup 0D 1C
+at 185000 keydown 20 39 20
+at 185050 keyup 20 39
+at 185500 keydown 0D 1C 0D
+at 185550 keyup 0D 1C
+at 186000 keydown 20 39 20
+at 186050 keyup 20 39
+at 186500 keydown 0D 1C 0D
+at 186550 keyup 0D 1C
+at 187000 keydown 20 39 20
+at 187050 keyup 20 39
+at 187500 keydown 0D 1C 0D
+at 187550 keyup 0D 1C
+at 188000 keydown 20 39 20
+at 188050 keyup 20 39
+at 188500 keydown 0D 1C 0D
+at 188550 keyup 0D 1C
+at 189000 keydown 20 39 20
+at 189050 keyup 20 39
+at 189500 keydown 0D 1C 0D
+at 189550 keyup 0D 1C
+at 190000 keydown 20 39 20
+at 190050 keyup 20 39
+at 190500 keydown 0D 1C 0D
+at 190550 keyup 0D 1C
+at 191000 keydown 20 39 20
+at 191050 keyup 20 39
+at 191500 keydown 0D 1C 0D
+at 191550 keyup 0D 1C
+at 192000 keydown 20 39 20
+at 192050 keyup 20 39
+at 192500 keydown 0D 1C 0D
+at 192550 keyup 0D 1C
+at 193000 keydown 20 39 20
+at 193050 keyup 20 39
+at 193500 keydown 0D 1C 0D
+at 193550 keyup 0D 1C
+at 194000 keydown 20 39 20
+at 194050 keyup 20 39
+at 194500 keydown 0D 1C 0D
+at 194550 keyup 0D 1C
+at 195000 keydown 20 39 20
+at 195050 keyup 20 39
+at 195500 keydown 0D 1C 0D
+at 195550 keyup 0D 1C
+at 196000 keydown 20 39 20
+at 196050 keyup 20 39
+at 196500 keydown 0D 1C 0D
+at 196550 keyup 0D 1C
+at 197000 keydown 20 39 20
+at 197050 keyup 20 39
+at 197500 keydown 0D 1C 0D
+at 197550 keyup 0D 1C
+at 198000 keydown 20 39 20
+at 198050 keyup 20 39
+at 198500 keydown 0D 1C 0D
+at 198550 keyup 0D 1C
+at 199000 keydown 20 39 20
+at 199050 keyup 20 39
+at 199500 keydown 0D 1C 0D
+at 199550 keyup 0D 1C
+at 200000 keydown 20 39 20
+at 200050 keyup 20 39
+at 200500 keydown 0D 1C 0D
+at 200550 keyup 0D 1C
+at 201000 keydown 20 39 20
+at 201050 keyup 20 39
+at 201500 keydown 0D 1C 0D
+at 201550 keyup 0D 1C
+at 202000 keydown 20 39 20
+at 202050 keyup 20 39
+at 202500 keydown 0D 1C 0D
+at 202550 keyup 0D 1C
+at 203000 keydown 20 39 20
+at 203050 keyup 20 39
+at 203500 keydown 0D 1C 0D
+at 203550 keyup 0D 1C
+at 204000 keydown 20 39 20
+at 204050 keyup 20 39
+at 204500 keydown 0D 1C 0D
+at 204550 keyup 0D 1C
+at 205000 keydown 20 39 20
+at 205050 keyup 20 39
+at 205500 keydown 0D 1C 0D
+at 205550 keyup 0D 1C
+at 206000 keydown 20 39 20
+at 206050 keyup 20 39
+at 206500 keydown 0D 1C 0D
+at 206550 keyup 0D 1C
+at 207000 keydown 20 39 20
+at 207050 keyup 20 39
+at 207500 keydown 0D 1C 0D
+at 207550 keyup 0D 1C
+at 208000 keydown 20 39 20
+at 208050 keyup 20 39
+at 208500 keydown 0D 1C 0D
+at 208550 keyup 0D 1C
+at 209000 keydown 20 39 20
+at 209050 keyup 20 39
+at 209500 keydown 0D 1C 0D
+at 209550 keyup 0D 1C
+at 210000 keydown 20 39 20
+at 210050 keyup 20 39
+at 210500 keydown 0D 1C 0D
+at 210550 keyup 0D 1C
+at 211000 keydown 20 39 20
+at 211050 keyup 20 39
+at 211500 keydown 0D 1C 0D
+at 211550 keyup 0D 1C
+at 212000 keydown 20 39 20
+at 212050 keyup 20 39
+at 212500 keydown 0D 1C 0D
+at 212550 keyup 0D 1C
+at 213000 keydown 20 39 20
+at 213050 keyup 20 39
+at 213500 keydown 0D 1C 0D
+at 213550 keyup 0D 1C
+at 214000 keydown 20 39 20
+at 214050 keyup 20 39
+at 214500 keydown 0D 1C 0D
+at 214550 keyup 0D 1C
+at 215000 keydown 20 39 20
+at 215050 keyup 20 39
+at 215500 keydown 0D 1C 0D
+at 215550 keyup 0D 1C
+at 216000 keydown 20 39 20
+at 216050 keyup 20 39
+at 216500 keydown 0D 1C 0D
+at 216550 keyup 0D 1C
+at 217000 keydown 20 39 20
+at 217050 keyup 20 39
+at 217500 keydown 0D 1C 0D
+at 217550 keyup 0D 1C
+at 218000 keydown 20 39 20
+at 218050 keyup 20 39
+at 218500 keydown 0D 1C 0D
+at 218550 keyup 0D 1C
+at 219000 keydown 20 39 20
+at 219050 keyup 20 39
+at 219500 keydown 0D 1C 0D
+at 219550 keyup 0D 1C
+at 220000 keydown 20 39 20
+at 220050 keyup 20 39
+at 220500 keydown 0D 1C 0D
+at 220550 keyup 0D 1C
+at 221000 keydown 20 39 20
+at 221050 keyup 20 39
+at 221500 keydown 0D 1C 0D
+at 221550 keyup 0D 1C
+at 222000 keydown 20 39 20
+at 222050 keyup 20 39
+at 222500 keydown 0D 1C 0D
+at 222550 keyup 0D 1C
+at 223000 keydown 20 39 20
+at 223050 keyup 20 39
+at 223500 keydown 0D 1C 0D
+at 223550 keyup 0D 1C
+at 224000 keydown 20 39 20
+at 224050 keyup 20 39
+at 224500 keydown 0D 1C 0D
+at 224550 keyup 0D 1C
+at 225000 keydown 20 39 20
+at 225050 keyup 20 39
+at 225500 keydown 0D 1C 0D
+at 225550 keyup 0D 1C
+at 226000 keydown 20 39 20
+at 226050 keyup 20 39
+at 226500 keydown 0D 1C 0D
+at 226550 keyup 0D 1C
+at 227000 keydown 20 39 20
+at 227050 keyup 20 39
+at 227500 keydown 0D 1C 0D
+at 227550 keyup 0D 1C
+at 228000 keydown 20 39 20
+at 228050 keyup 20 39
+at 228500 keydown 0D 1C 0D
+at 228550 keyup 0D 1C
+at 229000 keydown 20 39 20
+at 229050 keyup 20 39
+at 229500 keydown 0D 1C 0D
+at 229550 keyup 0D 1C
+at 230000 keydown 20 39 20
+at 230050 keyup 20 39
+at 230500 keydown 0D 1C 0D
+at 230550 keyup 0D 1C
+at 231000 keydown 20 39 20
+at 231050 keyup 20 39
+at 231500 keydown 0D 1C 0D
+at 231550 keyup 0D 1C
+at 232000 keydown 20 39 20
+at 232050 keyup 20 39
+at 232500 keydown 0D 1C 0D
+at 232550 keyup 0D 1C
+at 233000 keydown 20 39 20
+at 233050 keyup 20 39
+at 233500 keydown 0D 1C 0D
+at 233550 keyup 0D 1C
+at 234000 keydown 20 39 20
+at 234050 keyup 20 39
+at 234500 keydown 0D 1C 0D
+at 234550 keyup 0D 1C
+at 235000 keydown 20 39 20
+at 235050 keyup 20 39
+at 235500 keydown 0D 1C 0D
+at 235550 keyup 0D 1C
+at 236000 keydown 20 39 20
+at 236050 keyup 20 39
+at 236500 keydown 0D 1C 0D
+at 236550 keyup 0D 1C
+at 237000 keydown 20 39 20
+at 237050 keyup 20 39
+at 237500 keydown 0D 1C 0D
+at 237550 keyup 0D 1C
+at 238000 keydown 20 39 20
+at 238050 keyup 20 39
+at 238500 keydown 0D 1C 0D
+at 238550 keyup 0D 1C
+at 239000 keydown 20 39 20
+at 239050 keyup 20 39
+at 239500 keydown 0D 1C 0D
+at 239550 keyup 0D 1C
+at 240000 keydown 20 39 20
+at 240050 keyup 20 39
+at 240500 keydown 0D 1C 0D
+at 240550 keyup 0D 1C
+at 241000 keydown 20 39 20
+at 241050 keyup 20 39
+at 241500 keydown 0D 1C 0D
+at 241550 keyup 0D 1C
+at 242000 keydown 20 39 20
+at 242050 keyup 20 39
+at 242500 keydown 0D 1C 0D
+at 242550 keyup 0D 1C
+at 243000 keydown 20 39 20
+at 243050 keyup 20 39
+at 243500 keydown 0D 1C 0D
+at 243550 keyup 0D 1C
+at 244000 keydown 20 39 20
+at 244050 keyup 20 39
+at 244500 keydown 0D 1C 0D
+at 244550 keyup 0D 1C
+at 245000 keydown 20 39 20
+at 245050 keyup 20 39
+at 245500 keydown 0D 1C 0D
+at 245550 keyup 0D 1C
+at 246000 keydown 20 39 20
+at 246050 keyup 20 39
+at 246500 keydown 0D 1C 0D
+at 246550 keyup 0D 1C
+at 247000 keydown 20 39 20
+at 247050 keyup 20 39
+at 247500 keydown 0D 1C 0D
+at 247550 keyup 0D 1C
+at 248000 keydown 20 39 20
+at 248050 keyup 20 39
+at 248500 keydown 0D 1C 0D
+at 248550 keyup 0D 1C
+at 249000 keydown 20 39 20
+at 249050 keyup 20 39
+at 249500 keydown 0D 1C 0D
+at 249550 keyup 0D 1C
+at 250000 keydown 20 39 20
+at 250050 keyup 20 39
+at 250500 keydown 0D 1C 0D
+at 250550 keyup 0D 1C
+at 251000 keydown 20 39 20
+at 251050 keyup 20 39
+at 251500 keydown 0D 1C 0D
+at 251550 keyup 0D 1C
+at 252000 keydown 20 39 20
+at 252050 keyup 20 39
+at 252500 keydown 0D 1C 0D
+at 252550 keyup 0D 1C
+at 253000 keydown 20 39 20
+at 253050 keyup 20 39
+at 253500 keydown 0D 1C 0D
+at 253550 keyup 0D 1C
+at 254000 keydown 20 39 20
+at 254050 keyup 20 39
+at 254500 keydown 0D 1C 0D
+at 254550 keyup 0D 1C
+at 255000 keydown 20 39 20
+at 255050 keyup 20 39
+at 255500 keydown 0D 1C 0D
+at 255550 keyup 0D 1C
+at 256000 keydown 20 39 20
+at 256050 keyup 20 39
+at 256500 keydown 0D 1C 0D
+at 256550 keyup 0D 1C
+at 257000 keydown 20 39 20
+at 257050 keyup 20 39
+at 257500 keydown 0D 1C 0D
+at 257550 keyup 0D 1C
+at 258000 keydown 20 39 20
+at 258050 keyup 20 39
+at 258500 keydown 0D 1C 0D
+at 258550 keyup 0D 1C
+at 259000 keydown 20 39 20
+at 259050 keyup 20 39
+at 259500 keydown 0D 1C 0D
+at 259550 keyup 0D 1C
+at 260000 keydown 20 39 20
+at 260050 keyup 20 39
+at 260500 keydown 0D 1C 0D
+at 260550 keyup 0D 1C
+at 261000 keydown 20 39 20
+at 261050 keyup 20 39
+at 261500 keydown 0D 1C 0D
+at 261550 keyup 0D 1C
+at 262000 keydown 20 39 20
+at 262050 keyup 20 39
+at 262500 keydown 0D 1C 0D
+at 262550 keyup 0D 1C
+at 263000 keydown 20 39 20
+at 263050 keyup 20 39
+at 263500 keydown 0D 1C 0D
+at 263550 keyup 0D 1C
+at 264000 keydown 20 39 20
+at 264050 keyup 20 39
+at 264500 keydown 0D 1C 0D
+at 264550 keyup 0D 1C
+at 265000 keydown 20 39 20
+at 265050 keyup 20 39
+at 265500 keydown 0D 1C 0D
+at 265550 keyup 0D 1C
+at 266000 keydown 20 39 20
+at 266050 keyup 20 39
+at 266500 keydown 0D 1C 0D
+at 266550 keyup 0D 1C
+at 267000 keydown 20 39 20
+at 267050 keyup 20 39
+at 267500 keydown 0D 1C 0D
+at 267550 keyup 0D 1C
+at 268000 keydown 20 39 20
+at 268050 keyup 20 39
+at 268500 keydown 0D 1C 0D
+at 268550 keyup 0D 1C
+at 269000 keydown 20 39 20
+at 269050 keyup 20 39
+at 269500 keydown 0D 1C 0D
+at 269550 keyup 0D 1C
+at 270000 keydown 20 39 20
+at 270050 keyup 20 39
+at 270500 keydown 0D 1C 0D
+at 270550 keyup 0D 1C
+at 271000 keydown 20 39 20
+at 271050 keyup 20 39
+at 271500 keydown 0D 1C 0D
+at 271550 keyup 0D 1C
+at 272000 keydown 20 39 20
+at 272050 keyup 20 39
+at 272500 keydown 0D 1C 0D
+at 272550 keyup 0D 1C
+at 273000 keydown 20 39 20
+at 273050 keyup 20 39
+at 273500 keydown 0D 1C 0D
+at 273550 keyup 0D 1C
+at 274000 keydown 20 39 20
+at 274050 keyup 20 39
+at 274500 keydown 0D 1C 0D
+at 274550 keyup 0D 1C
+at 275000 keydown 20 39 20
+at 275050 keyup 20 39
+at 275500 keydown 0D 1C 0D
+at 275550 keyup 0D 1C
+at 276000 keydown 20 39 20
+at 276050 keyup 20 39
+at 276500 keydown 0D 1C 0D
+at 276550 keyup 0D 1C
+at 277000 keydown 20 39 20
+at 277050 keyup 20 39
+at 277500 keydown 0D 1C 0D
+at 277550 keyup 0D 1C
+at 278000 keydown 20 39 20
+at 278050 keyup 20 39
+at 278500 keydown 0D 1C 0D
+at 278550 keyup 0D 1C
+at 279000 keydown 20 39 20
+at 279050 keyup 20 39
+at 279500 keydown 0D 1C 0D
+at 279550 keyup 0D 1C
+at 280000 keydown 20 39 20
+at 280050 keyup 20 39
+at 280500 keydown 0D 1C 0D
+at 280550 keyup 0D 1C
+at 281000 keydown 20 39 20
+at 281050 keyup 20 39
+at 281500 keydown 0D 1C 0D
+at 281550 keyup 0D 1C
+at 282000 keydown 20 39 20
+at 282050 keyup 20 39
+at 282500 keydown 0D 1C 0D
+at 282550 keyup 0D 1C
+at 283000 keydown 20 39 20
+at 283050 keyup 20 39
+at 283500 keydown 0D 1C 0D
+at 283550 keyup 0D 1C
+at 284000 keydown 20 39 20
+at 284050 keyup 20 39
+at 284500 keydown 0D 1C 0D
+at 284550 keyup 0D 1C
+at 285000 keydown 20 39 20
+at 285050 keyup 20 39
+at 285500 keydown 0D 1C 0D
+at 285550 keyup 0D 1C
+at 286000 keydown 20 39 20
+at 286050 keyup 20 39
+at 286500 keydown 0D 1C 0D
+at 286550 keyup 0D 1C
+at 287000 keydown 20 39 20
+at 287050 keyup 20 39
+at 287500 keydown 0D 1C 0D
+at 287550 keyup 0D 1C
+at 288000 keydown 20 39 20
+at 288050 keyup 20 39
+at 288500 keydown 0D 1C 0D
+at 288550 keyup 0D 1C
+at 289000 keydown 20 39 20
+at 289050 keyup 20 39
+at 289500 keydown 0D 1C 0D
+at 289550 keyup 0D 1C
+at 290000 keydown 20 39 20
+at 290050 keyup 20 39
+at 290500 keydown 0D 1C 0D
+at 290550 keyup 0D 1C
+at 291000 keydown 20 39 20
+at 291050 keyup 20 39
+at 291500 keydown 0D 1C 0D
+at 291550 keyup 0D 1C
+at 292000 keydown 20 39 20
+at 292050 keyup 20 39
+at 292500 keydown 0D 1C 0D
+at 292550 keyup 0D 1C
+at 293000 keydown 20 39 20
+at 293050 keyup 20 39
+at 293500 keydown 0D 1C 0D
+at 293550 keyup 0D 1C
+at 294000 keydown 20 39 20
+at 294050 keyup 20 39
+at 294500 keydown 0D 1C 0D
+at 294550 keyup 0D 1C
+at 295000 keydown 20 39 20
+at 295050 keyup 20 39
+at 295500 keydown 0D 1C 0D
+at 295550 keyup 0D 1C
+at 296000 keydown 20 39 20
+at 296050 keyup 20 39
+at 296500 keydown 0D 1C 0D
+at 296550 keyup 0D 1C
+at 297000 keydown 20 39 20
+at 297050 keyup 20 39
+at 297500 keydown 0D 1C 0D
+at 297550 keyup 0D 1C
+at 298000 keydown 20 39 20
+at 298050 keyup 20 39
+at 298500 keydown 0D 1C 0D
+at 298550 keyup 0D 1C
+at 299000 keydown 20 39 20
+at 299050 keyup 20 39
+at 299500 keydown 0D 1C 0D
+at 299550 keyup 0D 1C
+at 300000 keydown 20 39 20
+at 300050 keyup 20 39
+at 300500 keydown 0D 1C 0D
+at 300550 keyup 0D 1C
+at 301000 keydown 20 39 20
+at 301050 keyup 20 39
+at 301500 keydown 0D 1C 0D
+at 301550 keyup 0D 1C
+at 302000 keydown 20 39 20
+at 302050 keyup 20 39
+at 302500 keydown 0D 1C 0D
+at 302550 keyup 0D 1C
+at 303000 keydown 20 39 20
+at 303050 keyup 20 39
+at 303500 keydown 0D 1C 0D
+at 303550 keyup 0D 1C
+at 304000 keydown 20 39 20
+at 304050 keyup 20 39
+at 304500 keydown 0D 1C 0D
+at 304550 keyup 0D 1C
+at 305000 keydown 20 39 20
+at 305050 keyup 20 39
+at 305500 keydown 0D 1C 0D
+at 305550 keyup 0D 1C
+at 306000 keydown 20 39 20
+at 306050 keyup 20 39
+at 306500 keydown 0D 1C 0D
+at 306550 keyup 0D 1C
+at 307000 keydown 20 39 20
+at 307050 keyup 20 39
+at 307500 keydown 0D 1C 0D
+at 307550 keyup 0D 1C
+at 308000 keydown 20 39 20
+at 308050 keyup 20 39
+at 308500 keydown 0D 1C 0D
+at 308550 keyup 0D 1C
+at 309000 keydown 20 39 20
+at 309050 keyup 20 39
+at 309500 keydown 0D 1C 0D
+at 309550 keyup 0D 1C
+at 310000 keydown 20 39 20
+at 310050 keyup 20 39
+at 310500 keydown 0D 1C 0D
+at 310550 keyup 0D 1C
+at 311000 keydown 20 39 20
+at 311050 keyup 20 39
+at 311500 keydown 0D 1C 0D
+at 311550 keyup 0D 1C
+at 312000 keydown 20 39 20
+at 312050 keyup 20 39
+at 312500 keydown 0D 1C 0D
+at 312550 keyup 0D 1C
+at 313000 keydown 20 39 20
+at 313050 keyup 20 39
+at 313500 keydown 0D 1C 0D
+at 313550 keyup 0D 1C
+at 314000 keydown 20 39 20
+at 314050 keyup 20 39
+at 314500 keydown 0D 1C 0D
+at 314550 keyup 0D 1C
+at 315000 keydown 20 39 20
+at 315050 keyup 20 39
+at 315500 keydown 0D 1C 0D
+at 315550 keyup 0D 1C
+at 316000 keydown 20 39 20
+at 316050 keyup 20 39
+at 316500 keydown 0D 1C 0D
+at 316550 keyup 0D 1C
+at 317000 keydown 20 39 20
+at 317050 keyup 20 39
+at 317500 keydown 0D 1C 0D
+at 317550 keyup 0D 1C
+at 318000 keydown 20 39 20
+at 318050 keyup 20 39
+at 318500 keydown 0D 1C 0D
+at 318550 keyup 0D 1C
+at 319000 keydown 20 39 20
+at 319050 keyup 20 39
+at 319500 keydown 0D 1C 0D
+at 319550 keyup 0D 1C
+at 320000 keydown 20 39 20
+at 320050 keyup 20 39
+at 320500 keydown 0D 1C 0D
+at 320550 keyup 0D 1C
+at 321000 keydown 20 39 20
+at 321050 keyup 20 39
+at 321500 keydown 0D 1C 0D
+at 321550 keyup 0D 1C
+at 322000 keydown 20 39 20
+at 322050 keyup 20 39
+at 322500 keydown 0D 1C 0D
+at 322550 keyup 0D 1C
+at 323000 keydown 20 39 20
+at 323050 keyup 20 39
+at 323500 keydown 0D 1C 0D
+at 323550 keyup 0D 1C
+at 324000 keydown 20 39 20
+at 324050 keyup 20 39
+at 324500 keydown 0D 1C 0D
+at 324550 keyup 0D 1C
+at 325000 keydown 20 39 20
+at 325050 keyup 20 39
+at 325500 keydown 0D 1C 0D
+at 325550 keyup 0D 1C
+at 326000 keydown 20 39 20
+at 326050 keyup 20 39
+at 326500 keydown 0D 1C 0D
+at 326550 keyup 0D 1C
+at 327000 keydown 20 39 20
+at 327050 keyup 20 39
+at 327500 keydown 0D 1C 0D
+at 327550 keyup 0D 1C
+at 328000 keydown 20 39 20
+at 328050 keyup 20 39
+at 328500 keydown 0D 1C 0D
+at 328550 keyup 0D 1C
+at 329000 keydown 20 39 20
+at 329050 keyup 20 39
+at 329500 keydown 0D 1C 0D
+at 329550 keyup 0D 1C
+at 330000 keydown 20 39 20
+at 330050 keyup 20 39
+at 330500 keydown 0D 1C 0D
+at 330550 keyup 0D 1C
+at 331000 keydown 20 39 20
+at 331050 keyup 20 39
+at 331500 keydown 0D 1C 0D
+at 331550 keyup 0D 1C
+at 332000 keydown 20 39 20
+at 332050 keyup 20 39
+at 332500 keydown 0D 1C 0D
+at 332550 keyup 0D 1C
+at 333000 keydown 20 39 20
+at 333050 keyup 20 39
+at 333500 keydown 0D 1C 0D
+at 333550 keyup 0D 1C
+at 334000 keydown 20 39 20
+at 334050 keyup 20 39
+at 334500 keydown 0D 1C 0D
+at 334550 keyup 0D 1C
+at 335000 keydown 20 39 20
+at 335050 keyup 20 39
+at 335500 keydown 0D 1C 0D
+at 335550 keyup 0D 1C
+at 336000 keydown 20 39 20
+at 336050 keyup 20 39
+at 336500 keydown 0D 1C 0D
+at 336550 keyup 0D 1C
+at 337000 keydown 20 39 20
+at 337050 keyup 20 39
+at 337500 keydown 0D 1C 0D
+at 337550 keyup 0D 1C
+at 338000 keydown 20 39 20
+at 338050 keyup 20 39
+at 338500 keydown 0D 1C 0D
+at 338550 keyup 0D 1C
+at 339000 keydown 20 39 20
+at 339050 keyup 20 39
+at 339500 keydown 0D 1C 0D
+at 339550 keyup 0D 1C
+at 340000 keydown 20 39 20
+at 340050 keyup 20 39
+at 340500 keydown 0D 1C 0D
+at 340550 keyup 0D 1C
+at 341000 keydown 20 39 20
+at 341050 keyup 20 39
+at 341500 keydown 0D 1C 0D
+at 341550 keyup 0D 1C
+at 342000 keydown 20 39 20
+at 342050 keyup 20 39
+at 342500 keydown 0D 1C 0D
+at 342550 keyup 0D 1C
+at 343000 keydown 20 39 20
+at 343050 keyup 20 39
+at 343500 keydown 0D 1C 0D
+at 343550 keyup 0D 1C
+at 344000 keydown 20 39 20
+at 344050 keyup 20 39
+at 344500 keydown 0D 1C 0D
+at 344550 keyup 0D 1C
+at 345000 keydown 20 39 20
+at 345050 keyup 20 39
+at 345500 keydown 0D 1C 0D
+at 345550 keyup 0D 1C
+at 346000 keydown 20 39 20
+at 346050 keyup 20 39
+at 346500 keydown 0D 1C 0D
+at 346550 keyup 0D 1C
+at 347000 keydown 20 39 20
+at 347050 keyup 20 39
+at 347500 keydown 0D 1C 0D
+at 347550 keyup 0D 1C
+at 348000 keydown 20 39 20
+at 348050 keyup 20 39
+at 348500 keydown 0D 1C 0D
+at 348550 keyup 0D 1C
+at 349000 keydown 20 39 20
+at 349050 keyup 20 39
+at 349500 keydown 0D 1C 0D
+at 349550 keyup 0D 1C
+at 350000 keydown 20 39 20
+at 350050 keyup 20 39
+at 350500 keydown 0D 1C 0D
+at 350550 keyup 0D 1C
+at 351000 keydown 20 39 20
+at 351050 keyup 20 39
+at 351500 keydown 0D 1C 0D
+at 351550 keyup 0D 1C
+at 352000 keydown 20 39 20
+at 352050 keyup 20 39
+at 352500 keydown 0D 1C 0D
+at 352550 keyup 0D 1C
+at 353000 keydown 20 39 20
+at 353050 keyup 20 39
+at 353500 keydown 0D 1C 0D
+at 353550 keyup 0D 1C
+at 354000 keydown 20 39 20
+at 354050 keyup 20 39
+at 354500 keydown 0D 1C 0D
+at 354550 keyup 0D 1C
+at 355000 keydown 20 39 20
+at 355050 keyup 20 39
+at 355500 keydown 0D 1C 0D
+at 355550 keyup 0D 1C
+at 356000 keydown 20 39 20
+at 356050 keyup 20 39
+at 356500 keydown 0D 1C 0D
+at 356550 keyup 0D 1C
+at 357000 keydown 20 39 20
+at 357050 keyup 20 39
+at 357500 keydown 0D 1C 0D
+at 357550 keyup 0D 1C
+at 358000 keydown 20 39 20
+at 358050 keyup 20 39
+at 358500 keydown 0D 1C 0D
+at 358550 keyup 0D 1C
+at 359000 keydown 20 39 20
+at 359050 keyup 20 39
+at 359500 keydown 0D 1C 0D
+at 359550 keyup 0D 1C
+at 360000 keydown 20 39 20
+at 360050 keyup 20 39
+at 360500 keydown 0D 1C 0D
+at 360550 keyup 0D 1C
+at 361000 keydown 20 39 20
+at 361050 keyup 20 39
+at 361500 keydown 0D 1C 0D
+at 361550 keyup 0D 1C
+at 362000 keydown 20 39 20
+at 362050 keyup 20 39
+at 362500 keydown 0D 1C 0D
+at 362550 keyup 0D 1C
+at 363000 keydown 20 39 20
+at 363050 keyup 20 39
+at 363500 keydown 0D 1C 0D
+at 363550 keyup 0D 1C
+at 364000 keydown 20 39 20
+at 364050 keyup 20 39
+at 364500 keydown 0D 1C 0D
+at 364550 keyup 0D 1C
+at 365000 keydown 20 39 20
+at 365050 keyup 20 39
+at 365500 keydown 0D 1C 0D
+at 365550 keyup 0D 1C
+at 366000 keydown 20 39 20
+at 366050 keyup 20 39
+at 366500 keydown 0D 1C 0D
+at 366550 keyup 0D 1C
+at 367000 keydown 20 39 20
+at 367050 keyup 20 39
+at 367500 keydown 0D 1C 0D
+at 367550 keyup 0D 1C
+at 368000 keydown 20 39 20
+at 368050 keyup 20 39
+at 368500 keydown 0D 1C 0D
+at 368550 keyup 0D 1C
+at 369000 keydown 20 39 20
+at 369050 keyup 20 39
+at 369500 keydown 0D 1C 0D
+at 369550 keyup 0D 1C
+at 370000 keydown 20 39 20
+at 370050 keyup 20 39
+at 370500 keydown 0D 1C 0D
+at 370550 keyup 0D 1C
+at 371000 keydown 20 39 20
+at 371050 keyup 20 39
+at 371500 keydown 0D 1C 0D
+at 371550 keyup 0D 1C
+at 372000 keydown 20 39 20
+at 372050 keyup 20 39
+at 372500 keydown 0D 1C 0D
+at 372550 keyup 0D 1C
+at 373000 keydown 20 39 20
+at 373050 keyup 20 39
+at 373500 keydown 0D 1C 0D
+at 373550 keyup 0D 1C
+at 374000 keydown 20 39 20
+at 374050 keyup 20 39
+at 374500 keydown 0D 1C 0D
+at 374550 keyup 0D 1C
+at 375000 keydown 20 39 20
+at 375050 keyup 20 39
+at 375500 keydown 0D 1C 0D
+at 375550 keyup 0D 1C
+at 376000 keydown 20 39 20
+at 376050 keyup 20 39
+at 376500 keydown 0D 1C 0D
+at 376550 keyup 0D 1C
+at 377000 keydown 20 39 20
+at 377050 keyup 20 39
+at 377500 keydown 0D 1C 0D
+at 377550 keyup 0D 1C
+at 378000 keydown 20 39 20
+at 378050 keyup 20 39
+at 378500 keydown 0D 1C 0D
+at 378550 keyup 0D 1C
+at 379000 keydown 20 39 20
+at 379050 keyup 20 39
+at 379500 keydown 0D 1C 0D
+at 379550 keyup 0D 1C
+at 380000 keydown 20 39 20
+at 380050 keyup 20 39
+at 380500 keydown 0D 1C 0D
+at 380550 keyup 0D 1C
+at 381000 keydown 20 39 20
+at 381050 keyup 20 39
+at 381500 keydown 0D 1C 0D
+at 381550 keyup 0D 1C
+at 382000 keydown 20 39 20
+at 382050 keyup 20 39
+at 382500 keydown 0D 1C 0D
+at 382550 keyup 0D 1C
+at 383000 keydown 20 39 20
+at 383050 keyup 20 39
+at 383500 keydown 0D 1C 0D
+at 383550 keyup 0D 1C
+at 384000 keydown 20 39 20
+at 384050 keyup 20 39
+at 384500 keydown 0D 1C 0D
+at 384550 keyup 0D 1C
+at 385000 keydown 20 39 20
+at 385050 keyup 20 39
+at 385500 keydown 0D 1C 0D
+at 385550 keyup 0D 1C
+at 386000 keydown 20 39 20
+at 386050 keyup 20 39
+at 386500 keydown 0D 1C 0D
+at 386550 keyup 0D 1C
+at 387000 keydown 20 39 20
+at 387050 keyup 20 39
+at 387500 keydown 0D 1C 0D
+at 387550 keyup 0D 1C
+at 388000 keydown 20 39 20
+at 388050 keyup 20 39
+at 388500 keydown 0D 1C 0D
+at 388550 keyup 0D 1C
+at 389000 keydown 20 39 20
+at 389050 keyup 20 39
+at 389500 keydown 0D 1C 0D
+at 389550 keyup 0D 1C
+at 390000 keydown 20 39 20
+at 390050 keyup 20 39
+at 390500 keydown 0D 1C 0D
+at 390550 keyup 0D 1C
+at 391000 keydown 20 39 20
+at 391050 keyup 20 39
+at 391500 keydown 0D 1C 0D
+at 391550 keyup 0D 1C
+at 392000 keydown 20 39 20
+at 392050 keyup 20 39
+at 392500 keydown 0D 1C 0D
+at 392550 keyup 0D 1C
+at 393000 keydown 20 39 20
+at 393050 keyup 20 39
+at 393500 keydown 0D 1C 0D
+at 393550 keyup 0D 1C
+at 394000 keydown 20 39 20
+at 394050 keyup 20 39
+at 394500 keydown 0D 1C 0D
+at 394550 keyup 0D 1C
+at 395000 keydown 20 39 20
+at 395050 keyup 20 39
+at 395500 keydown 0D 1C 0D
+at 395550 keyup 0D 1C
+at 396000 keydown 20 39 20
+at 396050 keyup 20 39
+at 396500 keydown 0D 1C 0D
+at 396550 keyup 0D 1C
+at 397000 keydown 20 39 20
+at 397050 keyup 20 39
+at 397500 keydown 0D 1C 0D
+at 397550 keyup 0D 1C
+at 398000 keydown 20 39 20
+at 398050 keyup 20 39
+at 398500 keydown 0D 1C 0D
+at 398550 keyup 0D 1C
+at 399000 keydown 20 39 20
+at 399050 keyup 20 39
+at 399500 keydown 0D 1C 0D
+at 399550 keyup 0D 1C
+at 400000 keydown 20 39 20
+at 400050 keyup 20 39
+at 400500 keydown 0D 1C 0D
+at 400550 keyup 0D 1C
+at 401000 keydown 20 39 20
+at 401050 keyup 20 39
+at 401500 keydown 0D 1C 0D
+at 401550 keyup 0D 1C
+at 402000 keydown 20 39 20
+at 402050 keyup 20 39
+at 402500 keydown 0D 1C 0D
+at 402550 keyup 0D 1C
+at 403000 keydown 20 39 20
+at 403050 keyup 20 39
+at 403500 keydown 0D 1C 0D
+at 403550 keyup 0D 1C
+at 404000 keydown 20 39 20
+at 404050 keyup 20 39
+at 404500 keydown 0D 1C 0D
+at 404550 keyup 0D 1C
+at 405000 keydown 20 39 20
+at 405050 keyup 20 39
+at 405500 keydown 0D 1C 0D
+at 405550 keyup 0D 1C
+at 406000 keydown 20 39 20
+at 406050 keyup 20 39
+at 406500 keydown 0D 1C 0D
+at 406550 keyup 0D 1C
+at 407000 keydown 20 39 20
+at 407050 keyup 20 39
+at 407500 keydown 0D 1C 0D
+at 407550 keyup 0D 1C
+at 408000 keydown 20 39 20
+at 408050 keyup 20 39
+at 408500 keydown 0D 1C 0D
+at 408550 keyup 0D 1C
+at 409000 keydown 20 39 20
+at 409050 keyup 20 39
+at 409500 keydown 0D 1C 0D
+at 409550 keyup 0D 1C
+at 410000 keydown 20 39 20
+at 410050 keyup 20 39
+at 410500 keydown 0D 1C 0D
+at 410550 keyup 0D 1C
+at 411000 keydown 20 39 20
+at 411050 keyup 20 39
+at 411500 keydown 0D 1C 0D
+at 411550 keyup 0D 1C
+at 412000 keydown 20 39 20
+at 412050 keyup 20 39
+at 412500 keydown 0D 1C 0D
+at 412550 keyup 0D 1C
+at 413000 keydown 20 39 20
+at 413050 keyup 20 39
+at 413500 keydown 0D 1C 0D
+at 413550 keyup 0D 1C
+at 414000 keydown 20 39 20
+at 414050 keyup 20 39
+at 414500 keydown 0D 1C 0D
+at 414550 keyup 0D 1C
+at 415000 keydown 20 39 20
+at 415050 keyup 20 39
+at 415500 keydown 0D 1C 0D
+at 415550 keyup 0D 1C
+at 416000 keydown 20 39 20
+at 416050 keyup 20 39
+at 416500 keydown 0D 1C 0D
+at 416550 keyup 0D 1C
+at 417000 keydown 20 39 20
+at 417050 keyup 20 39
+at 417500 keydown 0D 1C 0D
+at 417550 keyup 0D 1C
+at 418000 keydown 20 39 20
+at 418050 keyup 20 39
+at 418500 keydown 0D 1C 0D
+at 418550 keyup 0D 1C
+at 419000 keydown 20 39 20
+at 419050 keyup 20 39
+at 419500 keydown 0D 1C 0D
+at 419550 keyup 0D 1C
+at 420000 keydown 20 39 20
+at 420050 keyup 20 39
+at 420500 keydown 0D 1C 0D
+at 420550 keyup 0D 1C
+at 421000 keydown 20 39 20
+at 421050 keyup 20 39
+at 421500 keydown 0D 1C 0D
+at 421550 keyup 0D 1C
+at 422000 keydown 20 39 20
+at 422050 keyup 20 39
+at 422500 keydown 0D 1C 0D
+at 422550 keyup 0D 1C
+at 423000 keydown 20 39 20
+at 423050 keyup 20 39
+at 423500 keydown 0D 1C 0D
+at 423550 keyup 0D 1C
+at 424000 keydown 20 39 20
+at 424050 keyup 20 39
+at 424500 keydown 0D 1C 0D
+at 424550 keyup 0D 1C
+at 425000 keydown 20 39 20
+at 425050 keyup 20 39
+at 425500 keydown 0D 1C 0D
+at 425550 keyup 0D 1C
+at 426000 keydown 20 39 20
+at 426050 keyup 20 39
+at 426500 keydown 0D 1C 0D
+at 426550 keyup 0D 1C
+at 427000 keydown 20 39 20
+at 427050 keyup 20 39
+at 427500 keydown 0D 1C 0D
+at 427550 keyup 0D 1C
+at 428000 keydown 20 39 20
+at 428050 keyup 20 39
+at 428500 keydown 0D 1C 0D
+at 428550 keyup 0D 1C
+at 429000 keydown 20 39 20
+at 429050 keyup 20 39
+at 429500 keydown 0D 1C 0D
+at 429550 keyup 0D 1C
+at 430000 keydown 20 39 20
+at 430050 keyup 20 39
+at 430500 keydown 0D 1C 0D
+at 430550 keyup 0D 1C
+at 431000 keydown 20 39 20
+at 431050 keyup 20 39
+at 431500 keydown 0D 1C 0D
+at 431550 keyup 0D 1C
+at 432000 keydown 20 39 20
+at 432050 keyup 20 39
+at 432500 keydown 0D 1C 0D
+at 432550 keyup 0D 1C
+at 433000 keydown 20 39 20
+at 433050 keyup 20 39
+at 433500 keydown 0D 1C 0D
+at 433550 keyup 0D 1C
+at 434000 keydown 20 39 20
+at 434050 keyup 20 39
+at 434500 keydown 0D 1C 0D
+at 434550 keyup 0D 1C
+at 435000 keydown 20 39 20
+at 435050 keyup 20 39
+at 435500 keydown 0D 1C 0D
+at 435550 keyup 0D 1C
+at 436000 keydown 20 39 20
+at 436050 keyup 20 39
+at 436500 keydown 0D 1C 0D
+at 436550 keyup 0D 1C
+at 437000 keydown 20 39 20
+at 437050 keyup 20 39
+at 437500 keydown 0D 1C 0D
+at 437550 keyup 0D 1C
+at 438000 keydown 20 39 20
+at 438050 keyup 20 39
+at 438500 keydown 0D 1C 0D
+at 438550 keyup 0D 1C
+at 439000 keydown 20 39 20
+at 439050 keyup 20 39
+at 439500 keydown 0D 1C 0D
+at 439550 keyup 0D 1C
+at 440000 keydown 20 39 20
+at 440050 keyup 20 39
+at 440500 keydown 0D 1C 0D
+at 440550 keyup 0D 1C
+at 441000 keydown 20 39 20
+at 441050 keyup 20 39
+at 441500 keydown 0D 1C 0D
+at 441550 keyup 0D 1C
+at 442000 keydown 20 39 20
+at 442050 keyup 20 39
+at 442500 keydown 0D 1C 0D
+at 442550 keyup 0D 1C
+at 443000 keydown 20 39 20
+at 443050 keyup 20 39
+at 443500 keydown 0D 1C 0D
+at 443550 keyup 0D 1C
+at 444000 keydown 20 39 20
+at 444050 keyup 20 39
+at 444500 keydown 0D 1C 0D
+at 444550 keyup 0D 1C
+at 445000 keydown 20 39 20
+at 445050 keyup 20 39
+at 445500 keydown 0D 1C 0D
+at 445550 keyup 0D 1C
+at 446000 keydown 20 39 20
+at 446050 keyup 20 39
+at 446500 keydown 0D 1C 0D
+at 446550 keyup 0D 1C
+at 447000 keydown 20 39 20
+at 447050 keyup 20 39
+at 447500 keydown 0D 1C 0D
+at 447550 keyup 0D 1C
+at 448000 keydown 20 39 20
+at 448050 keyup 20 39
+at 448500 keydown 0D 1C 0D
+at 448550 keyup 0D 1C
+at 449000 keydown 20 39 20
+at 449050 keyup 20 39
+at 449500 keydown 0D 1C 0D
+at 449550 keyup 0D 1C
+at 450000 keydown 20 39 20
+at 450050 keyup 20 39
+at 450500 keydown 0D 1C 0D
+at 450550 keyup 0D 1C
+at 451000 keydown 20 39 20
+at 451050 keyup 20 39
+at 451500 keydown 0D 1C 0D
+at 451550 keyup 0D 1C
+at 452000 keydown 20 39 20
+at 452050 keyup 20 39
+at 452500 keydown 0D 1C 0D
+at 452550 keyup 0D 1C
+at 453000 keydown 20 39 20
+at 453050 keyup 20 39
+at 453500 keydown 0D 1C 0D
+at 453550 keyup 0D 1C
+at 454000 keydown 20 39 20
+at 454050 keyup 20 39
+at 454500 keydown 0D 1C 0D
+at 454550 keyup 0D 1C
+at 455000 keydown 20 39 20
+at 455050 keyup 20 39
+at 455500 keydown 0D 1C 0D
+at 455550 keyup 0D 1C
+at 456000 keydown 20 39 20
+at 456050 keyup 20 39
+at 456500 keydown 0D 1C 0D
+at 456550 keyup 0D 1C
+at 457000 keydown 20 39 20
+at 457050 keyup 20 39
+at 457500 keydown 0D 1C 0D
+at 457550 keyup 0D 1C
+at 458000 keydown 20 39 20
+at 458050 keyup 20 39
+at 458500 keydown 0D 1C 0D
+at 458550 keyup 0D 1C
+at 459000 keydown 20 39 20
+at 459050 keyup 20 39
+at 459500 keydown 0D 1C 0D
+at 459550 keyup 0D 1C
+at 460000 keydown 20 39 20
+at 460050 keyup 20 39
+at 460500 keydown 0D 1C 0D
+at 460550 keyup 0D 1C
+at 461000 keydown 20 39 20
+at 461050 keyup 20 39
+at 461500 keydown 0D 1C 0D
+at 461550 keyup 0D 1C
+at 462000 keydown 20 39 20
+at 462050 keyup 20 39
+at 462500 keydown 0D 1C 0D
+at 462550 keyup 0D 1C
+at 463000 keydown 20 39 20
+at 463050 keyup 20 39
+at 463500 keydown 0D 1C 0D
+at 463550 keyup 0D 1C
+at 464000 keydown 20 39 20
+at 464050 keyup 20 39
+at 464500 keydown 0D 1C 0D
+at 464550 keyup 0D 1C
+at 465000 keydown 20 39 20
+at 465050 keyup 20 39
+at 465500 keydown 0D 1C 0D
+at 465550 keyup 0D 1C
+at 466000 keydown 20 39 20
+at 466050 keyup 20 39
+at 466500 keydown 0D 1C 0D
+at 466550 keyup 0D 1C
+at 467000 keydown 20 39 20
+at 467050 keyup 20 39
+at 467500 keydown 0D 1C 0D
+at 467550 keyup 0D 1C
+at 468000 keydown 20 39 20
+at 468050 keyup 20 39
+at 468500 keydown 0D 1C 0D
+at 468550 keyup 0D 1C
+at 469000 keydown 20 39 20
+at 469050 keyup 20 39
+at 469500 keydown 0D 1C 0D
+at 469550 keyup 0D 1C
+at 470000 keydown 20 39 20
+at 470050 keyup 20 39
+at 470500 keydown 0D 1C 0D
+at 470550 keyup 0D 1C
+at 471000 keydown 20 39 20
+at 471050 keyup 20 39
+at 471500 keydown 0D 1C 0D
+at 471550 keyup 0D 1C
+at 472000 keydown 20 39 20
+at 472050 keyup 20 39
+at 472500 keydown 0D 1C 0D
+at 472550 keyup 0D 1C
+at 473000 keydown 20 39 20
+at 473050 keyup 20 39
+at 473500 keydown 0D 1C 0D
+at 473550 keyup 0D 1C
+at 474000 keydown 20 39 20
+at 474050 keyup 20 39
+at 474500 keydown 0D 1C 0D
+at 474550 keyup 0D 1C
+at 475000 keydown 20 39 20
+at 475050 keyup 20 39
+at 475500 keydown 0D 1C 0D
+at 475550 keyup 0D 1C
+at 476000 keydown 20 39 20
+at 476050 keyup 20 39
+at 476500 keydown 0D 1C 0D
+at 476550 keyup 0D 1C
+at 477000 keydown 20 39 20
+at 477050 keyup 20 39
+at 477500 keydown 0D 1C 0D
+at 477550 keyup 0D 1C
+at 478000 keydown 20 39 20
+at 478050 keyup 20 39
+at 478500 keydown 0D 1C 0D
+at 478550 keyup 0D 1C
+at 479000 keydown 20 39 20
+at 479050 keyup 20 39
+at 479500 keydown 0D 1C 0D
+at 479550 keyup 0D 1C
+at 480000 keydown 20 39 20
+at 480050 keyup 20 39
+at 480500 keydown 0D 1C 0D
+at 480550 keyup 0D 1C
+at 481000 keydown 20 39 20
+at 481050 keyup 20 39
+at 481500 keydown 0D 1C 0D
+at 481550 keyup 0D 1C
+at 482000 keydown 20 39 20
+at 482050 keyup 20 39
+at 482500 keydown 0D 1C 0D
+at 482550 keyup 0D 1C
+at 483000 keydown 20 39 20
+at 483050 keyup 20 39
+at 483500 keydown 0D 1C 0D
+at 483550 keyup 0D 1C
+at 484000 keydown 20 39 20
+at 484050 keyup 20 39
+at 484500 keydown 0D 1C 0D
+at 484550 keyup 0D 1C
+at 485000 keydown 20 39 20
+at 485050 keyup 20 39
+at 485500 keydown 0D 1C 0D
+at 485550 keyup 0D 1C
+at 486000 keydown 20 39 20
+at 486050 keyup 20 39
+at 486500 keydown 0D 1C 0D
+at 486550 keyup 0D 1C
+at 487000 keydown 20 39 20
+at 487050 keyup 20 39
+at 487500 keydown 0D 1C 0D
+at 487550 keyup 0D 1C
+at 488000 keydown 20 39 20
+at 488050 keyup 20 39
+at 488500 keydown 0D 1C 0D
+at 488550 keyup 0D 1C
+at 489000 keydown 20 39 20
+at 489050 keyup 20 39
+at 489500 keydown 0D 1C 0D
+at 489550 keyup 0D 1C
+at 490000 keydown 20 39 20
+at 490050 keyup 20 39
+at 490500 keydown 0D 1C 0D
+at 490550 keyup 0D 1C
+at 491000 keydown 20 39 20
+at 491050 keyup 20 39
+at 491500 keydown 0D 1C 0D
+at 491550 keyup 0D 1C
+at 492000 keydown 20 39 20
+at 492050 keyup 20 39
+at 492500 keydown 0D 1C 0D
+at 492550 keyup 0D 1C
+at 493000 keydown 20 39 20
+at 493050 keyup 20 39
+at 493500 keydown 0D 1C 0D
+at 493550 keyup 0D 1C
+at 494000 keydown 20 39 20
+at 494050 keyup 20 39
+at 494500 keydown 0D 1C 0D
+at 494550 keyup 0D 1C
+at 495000 keydown 20 39 20
+at 495050 keyup 20 39
+at 495500 keydown 0D 1C 0D
+at 495550 keyup 0D 1C
+at 496000 keydown 20 39 20
+at 496050 keyup 20 39
+at 496500 keydown 0D 1C 0D
+at 496550 keyup 0D 1C
+at 497000 keydown 20 39 20
+at 497050 keyup 20 39
+at 497500 keydown 0D 1C 0D
+at 497550 keyup 0D 1C
+at 498000 keydown 20 39 20
+at 498050 keyup 20 39
+at 498500 keydown 0D 1C 0D
+at 498550 keyup 0D 1C
+at 499000 keydown 20 39 20
+at 499050 keyup 20 39
+at 499500 keydown 0D 1C 0D
+at 499550 keyup 0D 1C
+at 500000 keydown 20 39 20
+at 500050 keyup 20 39
+at 500500 keydown 0D 1C 0D
+at 500550 keyup 0D 1C
+at 501000 keydown 20 39 20
+at 501050 keyup 20 39
+at 501500 keydown 0D 1C 0D
+at 501550 keyup 0D 1C
+at 502000 keydown 20 39 20
+at 502050 keyup 20 39
+at 502500 keydown 0D 1C 0D
+at 502550 keyup 0D 1C
+at 503000 keydown 20 39 20
+at 503050 keyup 20 39
+at 503500 keydown 0D 1C 0D
+at 503550 keyup 0D 1C
+at 504000 keydown 20 39 20
+at 504050 keyup 20 39
+at 504500 keydown 0D 1C 0D
+at 504550 keyup 0D 1C
+at 505000 keydown 20 39 20
+at 505050 keyup 20 39
+at 505500 keydown 0D 1C 0D
+at 505550 keyup 0D 1C
+at 506000 keydown 20 39 20
+at 506050 keyup 20 39
+at 506500 keydown 0D 1C 0D
+at 506550 keyup 0D 1C
+at 507000 keydown 20 39 20
+at 507050 keyup 20 39
+at 507500 keydown 0D 1C 0D
+at 507550 keyup 0D 1C
+at 508000 keydown 20 39 20
+at 508050 keyup 20 39
+at 508500 keydown 0D 1C 0D
+at 508550 keyup 0D 1C
+at 509000 keydown 20 39 20
+at 509050 keyup 20 39
+at 509500 keydown 0D 1C 0D
+at 509550 keyup 0D 1C
+at 510000 keydown 20 39 20
+at 510050 keyup 20 39
+at 510500 keydown 0D 1C 0D
+at 510550 keyup 0D 1C
+at 511000 keydown 20 39 20
+at 511050 keyup 20 39
+at 511500 keydown 0D 1C 0D
+at 511550 keyup 0D 1C
+at 512000 keydown 20 39 20
+at 512050 keyup 20 39
+at 512500 keydown 0D 1C 0D
+at 512550 keyup 0D 1C
+at 513000 keydown 20 39 20
+at 513050 keyup 20 39
+at 513500 keydown 0D 1C 0D
+at 513550 keyup 0D 1C
+at 514000 keydown 20 39 20
+at 514050 keyup 20 39
+at 514500 keydown 0D 1C 0D
+at 514550 keyup 0D 1C
+at 515000 keydown 20 39 20
+at 515050 keyup 20 39
+at 515500 keydown 0D 1C 0D
+at 515550 keyup 0D 1C
+at 516000 keydown 20 39 20
+at 516050 keyup 20 39
+at 516500 keydown 0D 1C 0D
+at 516550 keyup 0D 1C
+at 517000 keydown 20 39 20
+at 517050 keyup 20 39
+at 517500 keydown 0D 1C 0D
+at 517550 keyup 0D 1C
+at 518000 keydown 20 39 20
+at 518050 keyup 20 39
+at 518500 keydown 0D 1C 0D
+at 518550 keyup 0D 1C
+at 519000 keydown 20 39 20
+at 519050 keyup 20 39
+at 519500 keydown 0D 1C 0D
+at 519550 keyup 0D 1C
+at 520000 keydown 20 39 20
+at 520050 keyup 20 39
+at 520500 keydown 0D 1C 0D
+at 520550 keyup 0D 1C
+at 521000 keydown 20 39 20
+at 521050 keyup 20 39
+at 521500 keydown 0D 1C 0D
+at 521550 keyup 0D 1C
+at 522000 keydown 20 39 20
+at 522050 keyup 20 39
+at 522500 keydown 0D 1C 0D
+at 522550 keyup 0D 1C
+at 523000 keydown 20 39 20
+at 523050 keyup 20 39
+at 523500 keydown 0D 1C 0D
+at 523550 keyup 0D 1C
+at 524000 keydown 20 39 20
+at 524050 keyup 20 39
+at 524500 keydown 0D 1C 0D
+at 524550 keyup 0D 1C
+at 525000 keydown 20 39 20
+at 525050 keyup 20 39
+at 525500 keydown 0D 1C 0D
+at 525550 keyup 0D 1C
+at 526000 keydown 20 39 20
+at 526050 keyup 20 39
+at 526500 keydown 0D 1C 0D
+at 526550 keyup 0D 1C
+at 527000 keydown 20 39 20
+at 527050 keyup 20 39
+at 527500 keydown 0D 1C 0D
+at 527550 keyup 0D 1C
+at 528000 keydown 20 39 20
+at 528050 keyup 20 39
+at 528500 keydown 0D 1C 0D
+at 528550 keyup 0D 1C
+at 529000 keydown 20 39 20
+at 529050 keyup 20 39
+at 529500 keydown 0D 1C 0D
+at 529550 keyup 0D 1C
+at 530000 keydown 20 39 20
+at 530050 keyup 20 39
+at 530500 keydown 0D 1C 0D
+at 530550 keyup 0D 1C
+at 531000 keydown 20 39 20
+at 531050 keyup 20 39
+at 531500 keydown 0D 1C 0D
+at 531550 keyup 0D 1C
+at 532000 keydown 20 39 20
+at 532050 keyup 20 39
+at 532500 keydown 0D 1C 0D
+at 532550 keyup 0D 1C
+at 533000 keydown 20 39 20
+at 533050 keyup 20 39
+at 533500 keydown 0D 1C 0D
+at 533550 keyup 0D 1C
+at 534000 keydown 20 39 20
+at 534050 keyup 20 39
+at 534500 keydown 0D 1C 0D
+at 534550 keyup 0D 1C
+at 535000 keydown 20 39 20
+at 535050 keyup 20 39
+at 535500 keydown 0D 1C 0D
+at 535550 keyup 0D 1C
+at 536000 keydown 20 39 20
+at 536050 keyup 20 39
+at 536500 keydown 0D 1C 0D
+at 536550 keyup 0D 1C
+at 537000 keydown 20 39 20
+at 537050 keyup 20 39
+at 537500 keydown 0D 1C 0D
+at 537550 keyup 0D 1C
+at 538000 keydown 20 39 20
+at 538050 keyup 20 39
+at 538500 keydown 0D 1C 0D
+at 538550 keyup 0D 1C
+at 539000 keydown 20 39 20
+at 539050 keyup 20 39
+at 539500 keydown 0D 1C 0D
+at 539550 keyup 0D 1C
+at 540000 keydown 20 39 20
+at 540050 keyup 20 39
+at 540500 keydown 0D 1C 0D
+at 540550 keyup 0D 1C
+at 541000 keydown 20 39 20
+at 541050 keyup 20 39
+at 541500 keydown 0D 1C 0D
+at 541550 keyup 0D 1C
+at 542000 keydown 20 39 20
+at 542050 keyup 20 39
+at 542500 keydown 0D 1C 0D
+at 542550 keyup 0D 1C
+at 543000 keydown 20 39 20
+at 543050 keyup 20 39
+at 543500 keydown 0D 1C 0D
+at 543550 keyup 0D 1C
+at 544000 keydown 20 39 20
+at 544050 keyup 20 39
+at 544500 keydown 0D 1C 0D
+at 544550 keyup 0D 1C
+at 545000 keydown 20 39 20
+at 545050 keyup 20 39
+at 545500 keydown 0D 1C 0D
+at 545550 keyup 0D 1C
+at 546000 keydown 20 39 20
+at 546050 keyup 20 39
+at 546500 keydown 0D 1C 0D
+at 546550 keyup 0D 1C
+at 547000 keydown 20 39 20
+at 547050 keyup 20 39
+at 547500 keydown 0D 1C 0D
+at 547550 keyup 0D 1C
+at 548000 keydown 20 39 20
+at 548050 keyup 20 39
+at 548500 keydown 0D 1C 0D
+at 548550 keyup 0D 1C
+at 549000 keydown 20 39 20
+at 549050 keyup 20 39
+at 549500 keydown 0D 1C 0D
+at 549550 keyup 0D 1C
+at 550000 keydown 20 39 20
+at 550050 keyup 20 39
+at 550500 keydown 0D 1C 0D
+at 550550 keyup 0D 1C
+at 551000 keydown 20 39 20
+at 551050 keyup 20 39
+at 551500 keydown 0D 1C 0D
+at 551550 keyup 0D 1C
+at 552000 keydown 20 39 20
+at 552050 keyup 20 39
+at 552500 keydown 0D 1C 0D
+at 552550 keyup 0D 1C
+at 553000 keydown 20 39 20
+at 553050 keyup 20 39
+at 553500 keydown 0D 1C 0D
+at 553550 keyup 0D 1C
+at 554000 keydown 20 39 20
+at 554050 keyup 20 39
+at 554500 keydown 0D 1C 0D
+at 554550 keyup 0D 1C
+at 555000 keydown 20 39 20
+at 555050 keyup 20 39
+at 555500 keydown 0D 1C 0D
+at 555550 keyup 0D 1C
+at 556000 keydown 20 39 20
+at 556050 keyup 20 39
+at 556500 keydown 0D 1C 0D
+at 556550 keyup 0D 1C
+at 557000 keydown 20 39 20
+at 557050 keyup 20 39
+at 557500 keydown 0D 1C 0D
+at 557550 keyup 0D 1C
+at 558000 keydown 20 39 20
+at 558050 keyup 20 39
+at 558500 keydown 0D 1C 0D
+at 558550 keyup 0D 1C
+at 559000 keydown 20 39 20
+at 559050 keyup 20 39
+at 559500 keydown 0D 1C 0D
+at 559550 keyup 0D 1C
+at 560000 keydown 20 39 20
+at 560050 keyup 20 39
+at 560500 keydown 0D 1C 0D
+at 560550 keyup 0D 1C
+at 561000 keydown 20 39 20
+at 561050 keyup 20 39
+at 561500 keydown 0D 1C 0D
+at 561550 keyup 0D 1C
+at 562000 keydown 20 39 20
+at 562050 keyup 20 39
+at 562500 keydown 0D 1C 0D
+at 562550 keyup 0D 1C
+at 563000 keydown 20 39 20
+at 563050 keyup 20 39
+at 563500 keydown 0D 1C 0D
+at 563550 keyup 0D 1C
+at 564000 keydown 20 39 20
+at 564050 keyup 20 39
+at 564500 keydown 0D 1C 0D
+at 564550 keyup 0D 1C
+at 565000 keydown 20 39 20
+at 565050 keyup 20 39
+at 565500 keydown 0D 1C 0D
+at 565550 keyup 0D 1C
+at 566000 keydown 20 39 20
+at 566050 keyup 20 39
+at 566500 keydown 0D 1C 0D
+at 566550 keyup 0D 1C
+at 567000 keydown 20 39 20
+at 567050 keyup 20 39
+at 567500 keydown 0D 1C 0D
+at 567550 keyup 0D 1C
+at 568000 keydown 20 39 20
+at 568050 keyup 20 39
+at 568500 keydown 0D 1C 0D
+at 568550 keyup 0D 1C
+at 569000 keydown 20 39 20
+at 569050 keyup 20 39
+at 569500 keydown 0D 1C 0D
+at 569550 keyup 0D 1C
+at 570000 keydown 20 39 20
+at 570050 keyup 20 39
+at 570500 keydown 0D 1C 0D
+at 570550 keyup 0D 1C
+at 571000 keydown 20 39 20
+at 571050 keyup 20 39
+at 571500 keydown 0D 1C 0D
+at 571550 keyup 0D 1C
+at 572000 keydown 20 39 20
+at 572050 keyup 20 39
+at 572500 keydown 0D 1C 0D
+at 572550 keyup 0D 1C
+at 573000 keydown 20 39 20
+at 573050 keyup 20 39
+at 573500 keydown 0D 1C 0D
+at 573550 keyup 0D 1C
+at 574000 keydown 20 39 20
+at 574050 keyup 20 39
+at 574500 keydown 0D 1C 0D
+at 574550 keyup 0D 1C
+at 575000 keydown 20 39 20
+at 575050 keyup 20 39
+at 575500 keydown 0D 1C 0D
+at 575550 keyup 0D 1C
+at 576000 keydown 20 39 20
+at 576050 keyup 20 39
+at 576500 keydown 0D 1C 0D
+at 576550 keyup 0D 1C
+at 577000 keydown 20 39 20
+at 577050 keyup 20 39
+at 577500 keydown 0D 1C 0D
+at 577550 keyup 0D 1C
+at 578000 keydown 20 39 20
+at 578050 keyup 20 39
+at 578500 keydown 0D 1C 0D
+at 578550 keyup 0D 1C
+at 579000 keydown 20 39 20
+at 579050 keyup 20 39
+at 579500 keydown 0D 1C 0D
+at 579550 keyup 0D 1C
+at 580000 keydown 20 39 20
+at 580050 keyup 20 39
+at 580500 keydown 0D 1C 0D
+at 580550 keyup 0D 1C
+at 581000 keydown 20 39 20
+at 581050 keyup 20 39
+at 581500 keydown 0D 1C 0D
+at 581550 keyup 0D 1C
+at 582000 keydown 20 39 20
+at 582050 keyup 20 39
+at 582500 keydown 0D 1C 0D
+at 582550 keyup 0D 1C
+at 583000 keydown 20 39 20
+at 583050 keyup 20 39
+at 583500 keydown 0D 1C 0D
+at 583550 keyup 0D 1C
+at 584000 keydown 20 39 20
+at 584050 keyup 20 39
+at 584500 keydown 0D 1C 0D
+at 584550 keyup 0D 1C
+at 585000 keydown 20 39 20
+at 585050 keyup 20 39
+at 585500 keydown 0D 1C 0D
+at 585550 keyup 0D 1C
+at 586000 keydown 20 39 20
+at 586050 keyup 20 39
+at 586500 keydown 0D 1C 0D
+at 586550 keyup 0D 1C
+at 587000 keydown 20 39 20
+at 587050 keyup 20 39
+at 587500 keydown 0D 1C 0D
+at 587550 keyup 0D 1C
+at 588000 keydown 20 39 20
+at 588050 keyup 20 39
+at 588500 keydown 0D 1C 0D
+at 588550 keyup 0D 1C
+at 589000 keydown 20 39 20
+at 589050 keyup 20 39
+at 589500 keydown 0D 1C 0D
+at 589550 keyup 0D 1C
+at 590000 keydown 20 39 20
+at 590050 keyup 20 39
+at 590500 keydown 0D 1C 0D
+at 590550 keyup 0D 1C
+at 591000 keydown 20 39 20
+at 591050 keyup 20 39
+at 591500 keydown 0D 1C 0D
+at 591550 keyup 0D 1C
+at 592000 keydown 20 39 20
+at 592050 keyup 20 39
+at 592500 keydown 0D 1C 0D
+at 592550 keyup 0D 1C
+at 593000 keydown 20 39 20
+at 593050 keyup 20 39
+at 593500 keydown 0D 1C 0D
+at 593550 keyup 0D 1C
+at 594000 keydown 20 39 20
+at 594050 keyup 20 39
+at 594500 keydown 0D 1C 0D
+at 594550 keyup 0D 1C
+at 595000 keydown 20 39 20
+at 595050 keyup 20 39
+at 595500 keydown 0D 1C 0D
+at 595550 keyup 0D 1C
+at 596000 keydown 20 39 20
+at 596050 keyup 20 39
+at 596500 keydown 0D 1C 0D
+at 596550 keyup 0D 1C
+at 597000 keydown 20 39 20
+at 597050 keyup 20 39
+at 597500 keydown 0D 1C 0D
+at 597550 keyup 0D 1C
+at 598000 keydown 20 39 20
+at 598050 keyup 20 39
+at 598500 keydown 0D 1C 0D
+at 598550 keyup 0D 1C
+at 599000 keydown 20 39 20
+at 599050 keyup 20 39
+at 599500 keydown 0D 1C 0D
+at 599550 keyup 0D 1C
+at 600000 keydown 20 39 20
+at 600050 keyup 20 39
+at 600500 keydown 0D 1C 0D
+at 600550 keyup 0D 1C
+at 601000 keydown 20 39 20
+at 601050 keyup 20 39
+at 601500 keydown 0D 1C 0D
+at 601550 keyup 0D 1C
+at 602000 keydown 20 39 20
+at 602050 keyup 20 39
+at 602500 keydown 0D 1C 0D
+at 602550 keyup 0D 1C
+at 603000 keydown 20 39 20
+at 603050 keyup 20 39
+at 603500 keydown 0D 1C 0D
+at 603550 keyup 0D 1C
+at 604000 keydown 20 39 20
+at 604050 keyup 20 39
+at 604500 keydown 0D 1C 0D
+at 604550 keyup 0D 1C
+at 605000 keydown 20 39 20
+at 605050 keyup 20 39
+at 605500 keydown 0D 1C 0D
+at 605550 keyup 0D 1C
+at 606000 keydown 20 39 20
+at 606050 keyup 20 39
+at 606500 keydown 0D 1C 0D
+at 606550 keyup 0D 1C
+at 607000 keydown 20 39 20
+at 607050 keyup 20 39
+at 607500 keydown 0D 1C 0D
+at 607550 keyup 0D 1C
+at 608000 keydown 20 39 20
+at 608050 keyup 20 39
+at 608500 keydown 0D 1C 0D
+at 608550 keyup 0D 1C
+at 609000 keydown 20 39 20
+at 609050 keyup 20 39
+at 609500 keydown 0D 1C 0D
+at 609550 keyup 0D 1C
+at 610000 keydown 20 39 20
+at 610050 keyup 20 39
+at 610500 keydown 0D 1C 0D
+at 610550 keyup 0D 1C
+at 611000 keydown 20 39 20
+at 611050 keyup 20 39
+at 611500 keydown 0D 1C 0D
+at 611550 keyup 0D 1C
+at 612000 keydown 20 39 20
+at 612050 keyup 20 39
+at 612500 keydown 0D 1C 0D
+at 612550 keyup 0D 1C
+at 613000 keydown 20 39 20
+at 613050 keyup 20 39
+at 613500 keydown 0D 1C 0D
+at 613550 keyup 0D 1C
+at 614000 keydown 20 39 20
+at 614050 keyup 20 39
+at 614500 keydown 0D 1C 0D
+at 614550 keyup 0D 1C
+at 615000 keydown 20 39 20
+at 615050 keyup 20 39
+at 615500 keydown 0D 1C 0D
+at 615550 keyup 0D 1C
+at 616000 keydown 20 39 20
+at 616050 keyup 20 39
+at 616500 keydown 0D 1C 0D
+at 616550 keyup 0D 1C
+at 617000 keydown 20 39 20
+at 617050 keyup 20 39
+at 617500 keydown 0D 1C 0D
+at 617550 keyup 0D 1C
+at 618000 keydown 20 39 20
+at 618050 keyup 20 39
+at 618500 keydown 0D 1C 0D
+at 618550 keyup 0D 1C
+at 619000 keydown 20 39 20
+at 619050 keyup 20 39
+at 619500 keydown 0D 1C 0D
+at 619550 keyup 0D 1C
+at 620000 keydown 20 39 20
+at 620050 keyup 20 39
+at 620500 keydown 0D 1C 0D
+at 620550 keyup 0D 1C
+at 621000 keydown 20 39 20
+at 621050 keyup 20 39
+at 621500 keydown 0D 1C 0D
+at 621550 keyup 0D 1C
+at 622000 keydown 20 39 20
+at 622050 keyup 20 39
+at 622500 keydown 0D 1C 0D
+at 622550 keyup 0D 1C
+at 623000 keydown 20 39 20
+at 623050 keyup 20 39
+at 623500 keydown 0D 1C 0D
+at 623550 keyup 0D 1C
+at 624000 keydown 20 39 20
+at 624050 keyup 20 39
+at 624500 keydown 0D 1C 0D
+at 624550 keyup 0D 1C
+at 625000 keydown 20 39 20
+at 625050 keyup 20 39
+at 625500 keydown 0D 1C 0D
+at 625550 keyup 0D 1C
+at 626000 keydown 20 39 20
+at 626050 keyup 20 39
+at 626500 keydown 0D 1C 0D
+at 626550 keyup 0D 1C
+at 627000 keydown 20 39 20
+at 627050 keyup 20 39
+at 627500 keydown 0D 1C 0D
+at 627550 keyup 0D 1C
+at 628000 keydown 20 39 20
+at 628050 keyup 20 39
+at 628500 keydown 0D 1C 0D
+at 628550 keyup 0D 1C
+at 629000 keydown 20 39 20
+at 629050 keyup 20 39
+at 629500 keydown 0D 1C 0D
+at 629550 keyup 0D 1C
+at 630000 keydown 20 39 20
+at 630050 keyup 20 39
+at 630500 keydown 0D 1C 0D
+at 630550 keyup 0D 1C
+at 631000 keydown 20 39 20
+at 631050 keyup 20 39
+at 631500 keydown 0D 1C 0D
+at 631550 keyup 0D 1C
+at 632000 keydown 20 39 20
+at 632050 keyup 20 39
+at 632500 keydown 0D 1C 0D
+at 632550 keyup 0D 1C
+at 633000 keydown 20 39 20
+at 633050 keyup 20 39
+at 633500 keydown 0D 1C 0D
+at 633550 keyup 0D 1C
+at 634000 keydown 20 39 20
+at 634050 keyup 20 39
+at 634500 keydown 0D 1C 0D
+at 634550 keyup 0D 1C
+at 635000 keydown 20 39 20
+at 635050 keyup 20 39
+at 635500 keydown 0D 1C 0D
+at 635550 keyup 0D 1C
+at 636000 keydown 20 39 20
+at 636050 keyup 20 39
+at 636500 keydown 0D 1C 0D
+at 636550 keyup 0D 1C
+at 637000 keydown 20 39 20
+at 637050 keyup 20 39
+at 637500 keydown 0D 1C 0D
+at 637550 keyup 0D 1C
+at 638000 keydown 20 39 20
+at 638050 keyup 20 39
+at 638500 keydown 0D 1C 0D
+at 638550 keyup 0D 1C
+at 639000 keydown 20 39 20
+at 639050 keyup 20 39
+at 639500 keydown 0D 1C 0D
+at 639550 keyup 0D 1C
+at 640000 keydown 20 39 20
+at 640050 keyup 20 39
+at 640500 keydown 0D 1C 0D
+at 640550 keyup 0D 1C
+at 641000 keydown 20 39 20
+at 641050 keyup 20 39
+at 641500 keydown 0D 1C 0D
+at 641550 keyup 0D 1C
+at 642000 keydown 20 39 20
+at 642050 keyup 20 39
+at 642500 keydown 0D 1C 0D
+at 642550 keyup 0D 1C
+at 643000 keydown 20 39 20
+at 643050 keyup 20 39
+at 643500 keydown 0D 1C 0D
+at 643550 keyup 0D 1C
+at 644000 keydown 20 39 20
+at 644050 keyup 20 39
+at 644500 keydown 0D 1C 0D
+at 644550 keyup 0D 1C
+at 645000 keydown 20 39 20
+at 645050 keyup 20 39
+at 645500 keydown 0D 1C 0D
+at 645550 keyup 0D 1C
+at 646000 keydown 20 39 20
+at 646050 keyup 20 39
+at 646500 keydown 0D 1C 0D
+at 646550 keyup 0D 1C
+at 647000 keydown 20 39 20
+at 647050 keyup 20 39
+at 647500 keydown 0D 1C 0D
+at 647550 keyup 0D 1C
+at 648000 keydown 20 39 20
+at 648050 keyup 20 39
+at 648500 keydown 0D 1C 0D
+at 648550 keyup 0D 1C
+at 649000 keydown 20 39 20
+at 649050 keyup 20 39
+at 649500 keydown 0D 1C 0D
+at 649550 keyup 0D 1C
+at 650000 keydown 20 39 20
+at 650050 keyup 20 39
+at 650500 keydown 0D 1C 0D
+at 650550 keyup 0D 1C
+at 651000 keydown 20 39 20
+at 651050 keyup 20 39
+at 651500 keydown 0D 1C 0D
+at 651550 keyup 0D 1C
+at 652000 keydown 20 39 20
+at 652050 keyup 20 39
+at 652500 keydown 0D 1C 0D
+at 652550 keyup 0D 1C
+at 653000 keydown 20 39 20
+at 653050 keyup 20 39
+at 653500 keydown 0D 1C 0D
+at 653550 keyup 0D 1C
+at 654000 keydown 20 39 20
+at 654050 keyup 20 39
+at 654500 keydown 0D 1C 0D
+at 654550 keyup 0D 1C
+at 655000 keydown 20 39 20
+at 655050 keyup 20 39
+at 655500 keydown 0D 1C 0D
+at 655550 keyup 0D 1C
+at 656000 keydown 20 39 20
+at 656050 keyup 20 39
+at 656500 keydown 0D 1C 0D
+at 656550 keyup 0D 1C
+at 657000 keydown 20 39 20
+at 657050 keyup 20 39
+at 657500 keydown 0D 1C 0D
+at 657550 keyup 0D 1C
+at 658000 keydown 20 39 20
+at 658050 keyup 20 39
+at 658500 keydown 0D 1C 0D
+at 658550 keyup 0D 1C
+at 659000 keydown 20 39 20
+at 659050 keyup 20 39
+at 659500 keydown 0D 1C 0D
+at 659550 keyup 0D 1C
+at 660000 keydown 20 39 20
+at 660050 keyup 20 39
+at 660500 keydown 0D 1C 0D
+at 660550 keyup 0D 1C
+at 661000 keydown 20 39 20
+at 661050 keyup 20 39
+at 661500 keydown 0D 1C 0D
+at 661550 keyup 0D 1C
+at 662000 keydown 20 39 20
+at 662050 keyup 20 39
+at 662500 keydown 0D 1C 0D
+at 662550 keyup 0D 1C
+at 663000 keydown 20 39 20
+at 663050 keyup 20 39
+at 663500 keydown 0D 1C 0D
+at 663550 keyup 0D 1C
+at 664000 keydown 20 39 20
+at 664050 keyup 20 39
+at 664500 keydown 0D 1C 0D
+at 664550 keyup 0D 1C
+at 665000 keydown 20 39 20
+at 665050 keyup 20 39
+at 665500 keydown 0D 1C 0D
+at 665550 keyup 0D 1C
+at 666000 keydown 20 39 20
+at 666050 keyup 20 39
+at 666500 keydown 0D 1C 0D
+at 666550 keyup 0D 1C
+at 667000 keydown 20 39 20
+at 667050 keyup 20 39
+at 667500 keydown 0D 1C 0D
+at 667550 keyup 0D 1C
+at 668000 keydown 20 39 20
+at 668050 keyup 20 39
+at 668500 keydown 0D 1C 0D
+at 668550 keyup 0D 1C
+at 669000 keydown 20 39 20
+at 669050 keyup 20 39
+at 669500 keydown 0D 1C 0D
+at 669550 keyup 0D 1C
+at 670000 keydown 20 39 20
+at 670050 keyup 20 39
+at 670500 keydown 0D 1C 0D
+at 670550 keyup 0D 1C
+at 671000 keydown 20 39 20
+at 671050 keyup 20 39
+at 671500 keydown 0D 1C 0D
+at 671550 keyup 0D 1C
+at 672000 keydown 20 39 20
+at 672050 keyup 20 39
+at 672500 keydown 0D 1C 0D
+at 672550 keyup 0D 1C
+at 673000 keydown 20 39 20
+at 673050 keyup 20 39
+at 673500 keydown 0D 1C 0D
+at 673550 keyup 0D 1C
+at 674000 keydown 20 39 20
+at 674050 keyup 20 39
+at 674500 keydown 0D 1C 0D
+at 674550 keyup 0D 1C
+at 675000 keydown 20 39 20
+at 675050 keyup 20 39
+at 675500 keydown 0D 1C 0D
+at 675550 keyup 0D 1C
+at 676000 keydown 20 39 20
+at 676050 keyup 20 39
+at 676500 keydown 0D 1C 0D
+at 676550 keyup 0D 1C
+at 677000 keydown 20 39 20
+at 677050 keyup 20 39
+at 677500 keydown 0D 1C 0D
+at 677550 keyup 0D 1C
+at 678000 keydown 20 39 20
+at 678050 keyup 20 39
+at 678500 keydown 0D 1C 0D
+at 678550 keyup 0D 1C
+at 679000 keydown 20 39 20
+at 679050 keyup 20 39
+at 679500 keydown 0D 1C 0D
+at 679550 keyup 0D 1C
+at 680000 keydown 20 39 20
+at 680050 keyup 20 39
+at 680500 keydown 0D 1C 0D
+at 680550 keyup 0D 1C
+at 681000 keydown 20 39 20
+at 681050 keyup 20 39
+at 681500 keydown 0D 1C 0D
+at 681550 keyup 0D 1C
+at 682000 keydown 20 39 20
+at 682050 keyup 20 39
+at 682500 keydown 0D 1C 0D
+at 682550 keyup 0D 1C
+at 683000 keydown 20 39 20
+at 683050 keyup 20 39
+at 683500 keydown 0D 1C 0D
+at 683550 keyup 0D 1C
+at 684000 keydown 20 39 20
+at 684050 keyup 20 39
+at 684500 keydown 0D 1C 0D
+at 684550 keyup 0D 1C
+at 685000 keydown 20 39 20
+at 685050 keyup 20 39
+at 685500 keydown 0D 1C 0D
+at 685550 keyup 0D 1C
+at 686000 keydown 20 39 20
+at 686050 keyup 20 39
+at 686500 keydown 0D 1C 0D
+at 686550 keyup 0D 1C
+at 687000 keydown 20 39 20
+at 687050 keyup 20 39
+at 687500 keydown 0D 1C 0D
+at 687550 keyup 0D 1C
+at 688000 keydown 20 39 20
+at 688050 keyup 20 39
+at 688500 keydown 0D 1C 0D
+at 688550 keyup 0D 1C
+at 689000 keydown 20 39 20
+at 689050 keyup 20 39
+at 689500 keydown 0D 1C 0D
+at 689550 keyup 0D 1C
+at 690000 keydown 20 39 20
+at 690050 keyup 20 39
+at 690500 keydown 0D 1C 0D
+at 690550 keyup 0D 1C
+at 691000 keydown 20 39 20
+at 691050 keyup 20 39
+at 691500 keydown 0D 1C 0D
+at 691550 keyup 0D 1C
+at 692000 keydown 20 39 20
+at 692050 keyup 20 39
+at 692500 keydown 0D 1C 0D
+at 692550 keyup 0D 1C
+at 693000 keydown 20 39 20
+at 693050 keyup 20 39
+at 693500 keydown 0D 1C 0D
+at 693550 keyup 0D 1C
+at 694000 keydown 20 39 20
+at 694050 keyup 20 39
+at 694500 keydown 0D 1C 0D
+at 694550 keyup 0D 1C
+at 695000 keydown 20 39 20
+at 695050 keyup 20 39
+at 695500 keydown 0D 1C 0D
+at 695550 keyup 0D 1C
+at 696000 keydown 20 39 20
+at 696050 keyup 20 39
+at 696500 keydown 0D 1C 0D
+at 696550 keyup 0D 1C
+at 697000 keydown 20 39 20
+at 697050 keyup 20 39
+at 697500 keydown 0D 1C 0D
+at 697550 keyup 0D 1C
+at 698000 keydown 20 39 20
+at 698050 keyup 20 39
+at 698500 keydown 0D 1C 0D
+at 698550 keyup 0D 1C
+at 699000 keydown 20 39 20
+at 699050 keyup 20 39
+at 699500 keydown 0D 1C 0D
+at 699550 keyup 0D 1C
+at 700000 keydown 20 39 20
+at 700050 keyup 20 39
+at 700500 keydown 0D 1C 0D
+at 700550 keyup 0D 1C
+at 701000 keydown 20 39 20
+at 701050 keyup 20 39
+at 701500 keydown 0D 1C 0D
+at 701550 keyup 0D 1C
+at 702000 keydown 20 39 20
+at 702050 keyup 20 39
+at 702500 keydown 0D 1C 0D
+at 702550 keyup 0D 1C
+at 703000 keydown 20 39 20
+at 703050 keyup 20 39
+at 703500 keydown 0D 1C 0D
+at 703550 keyup 0D 1C
+at 704000 keydown 20 39 20
+at 704050 keyup 20 39
+at 704500 keydown 0D 1C 0D
+at 704550 keyup 0D 1C
+at 705000 keydown 20 39 20
+at 705050 keyup 20 39
+at 705500 keydown 0D 1C 0D
+at 705550 keyup 0D 1C
+at 706000 keydown 20 39 20
+at 706050 keyup 20 39
+at 706500 keydown 0D 1C 0D
+at 706550 keyup 0D 1C
+at 707000 keydown 20 39 20
+at 707050 keyup 20 39
+at 707500 keydown 0D 1C 0D
+at 707550 keyup 0D 1C
+at 708000 keydown 20 39 20
+at 708050 keyup 20 39
+at 708500 keydown 0D 1C 0D
+at 708550 keyup 0D 1C
+at 709000 keydown 20 39 20
+at 709050 keyup 20 39
+at 709500 keydown 0D 1C 0D
+at 709550 keyup 0D 1C
+at 710000 keydown 20 39 20
+at 710050 keyup 20 39
+at 710500 keydown 0D 1C 0D
+at 710550 keyup 0D 1C
+at 711000 keydown 20 39 20
+at 711050 keyup 20 39
+at 711500 keydown 0D 1C 0D
+at 711550 keyup 0D 1C
+at 712000 keydown 20 39 20
+at 712050 keyup 20 39
+at 712500 keydown 0D 1C 0D
+at 712550 keyup 0D 1C
+at 713000 keydown 20 39 20
+at 713050 keyup 20 39
+at 713500 keydown 0D 1C 0D
+at 713550 keyup 0D 1C
+at 714000 keydown 20 39 20
+at 714050 keyup 20 39
+at 714500 keydown 0D 1C 0D
+at 714550 keyup 0D 1C
+at 715000 keydown 20 39 20
+at 715050 keyup 20 39
+at 715500 keydown 0D 1C 0D
+at 715550 keyup 0D 1C
+at 716000 keydown 20 39 20
+at 716050 keyup 20 39
+at 716500 keydown 0D 1C 0D
+at 716550 keyup 0D 1C
+at 717000 keydown 20 39 20
+at 717050 keyup 20 39
+at 717500 keydown 0D 1C 0D
+at 717550 keyup 0D 1C
+at 718000 keydown 20 39 20
+at 718050 keyup 20 39
+at 718500 keydown 0D 1C 0D
+at 718550 keyup 0D 1C
+at 719000 keydown 20 39 20
+at 719050 keyup 20 39
+at 719500 keydown 0D 1C 0D
+at 719550 keyup 0D 1C
+at 720000 keydown 20 39 20
+at 720050 keyup 20 39
+at 720500 keydown 0D 1C 0D
+at 720550 keyup 0D 1C
+at 721000 keydown 20 39 20
+at 721050 keyup 20 39
+at 721500 keydown 0D 1C 0D
+at 721550 keyup 0D 1C
+at 722000 keydown 20 39 20
+at 722050 keyup 20 39
+at 722500 keydown 0D 1C 0D
+at 722550 keyup 0D 1C
+at 723000 keydown 20 39 20
+at 723050 keyup 20 39
+at 723500 keydown 0D 1C 0D
+at 723550 keyup 0D 1C
+at 724000 keydown 20 39 20
+at 724050 keyup 20 39
+at 724500 keydown 0D 1C 0D
+at 724550 keyup 0D 1C
+at 725000 keydown 20 39 20
+at 725050 keyup 20 39
+at 725500 keydown 0D 1C 0D
+at 725550 keyup 0D 1C
+at 726000 keydown 20 39 20
+at 726050 keyup 20 39
+at 726500 keydown 0D 1C 0D
+at 726550 keyup 0D 1C
+at 727000 keydown 20 39 20
+at 727050 keyup 20 39
+at 727500 keydown 0D 1C 0D
+at 727550 keyup 0D 1C
+at 728000 keydown 20 39 20
+at 728050 keyup 20 39
+at 728500 keydown 0D 1C 0D
+at 728550 keyup 0D 1C
+at 729000 keydown 20 39 20
+at 729050 keyup 20 39
+at 729500 keydown 0D 1C 0D
+at 729550 keyup 0D 1C
+at 730000 keydown 20 39 20
+at 730050 keyup 20 39
+at 730500 keydown 0D 1C 0D
+at 730550 keyup 0D 1C
+at 731000 keydown 20 39 20
+at 731050 keyup 20 39
+at 731500 keydown 0D 1C 0D
+at 731550 keyup 0D 1C
+at 732000 keydown 20 39 20
+at 732050 keyup 20 39
+at 732500 keydown 0D 1C 0D
+at 732550 keyup 0D 1C
+at 733000 keydown 20 39 20
+at 733050 keyup 20 39
+at 733500 keydown 0D 1C 0D
+at 733550 keyup 0D 1C
+at 734000 keydown 20 39 20
+at 734050 keyup 20 39
+at 734500 keydown 0D 1C 0D
+at 734550 keyup 0D 1C
+at 735000 keydown 20 39 20
+at 735050 keyup 20 39
+at 735500 keydown 0D 1C 0D
+at 735550 keyup 0D 1C
+at 736000 keydown 20 39 20
+at 736050 keyup 20 39
+at 736500 keydown 0D 1C 0D
+at 736550 keyup 0D 1C
+at 737000 keydown 20 39 20
+at 737050 keyup 20 39
+at 737500 keydown 0D 1C 0D
+at 737550 keyup 0D 1C
+at 738000 keydown 20 39 20
+at 738050 keyup 20 39
+at 738500 keydown 0D 1C 0D
+at 738550 keyup 0D 1C
+at 739000 keydown 20 39 20
+at 739050 keyup 20 39
+at 739500 keydown 0D 1C 0D
+at 739550 keyup 0D 1C
+at 740000 keydown 20 39 20
+at 740050 keyup 20 39
+at 740500 keydown 0D 1C 0D
+at 740550 keyup 0D 1C
+at 741000 keydown 20 39 20
+at 741050 keyup 20 39
+at 741500 keydown 0D 1C 0D
+at 741550 keyup 0D 1C
+at 742000 keydown 20 39 20
+at 742050 keyup 20 39
+at 742500 keydown 0D 1C 0D
+at 742550 keyup 0D 1C
+at 743000 keydown 20 39 20
+at 743050 keyup 20 39
+at 743500 keydown 0D 1C 0D
+at 743550 keyup 0D 1C
+at 744000 keydown 20 39 20
+at 744050 keyup 20 39
+at 744500 keydown 0D 1C 0D
+at 744550 keyup 0D 1C
+at 745000 keydown 20 39 20
+at 745050 keyup 20 39
+at 745500 keydown 0D 1C 0D
+at 745550 keyup 0D 1C
+at 746000 keydown 20 39 20
+at 746050 keyup 20 39
+at 746500 keydown 0D 1C 0D
+at 746550 keyup 0D 1C
+at 747000 keydown 20 39 20
+at 747050 keyup 20 39
+at 747500 keydown 0D 1C 0D
+at 747550 keyup 0D 1C
+at 748000 keydown 20 39 20
+at 748050 keyup 20 39
+at 748500 keydown 0D 1C 0D
+at 748550 keyup 0D 1C
+at 749000 keydown 20 39 20
+at 749050 keyup 20 39
+at 749500 keydown 0D 1C 0D
+at 749550 keyup 0D 1C
+at 750000 keydown 20 39 20
+at 750050 keyup 20 39
+at 750500 keydown 0D 1C 0D
+at 750550 keyup 0D 1C
+at 751000 keydown 20 39 20
+at 751050 keyup 20 39
+at 751500 keydown 0D 1C 0D
+at 751550 keyup 0D 1C
+at 752000 keydown 20 39 20
+at 752050 keyup 20 39
+at 752500 keydown 0D 1C 0D
+at 752550 keyup 0D 1C
+at 753000 keydown 20 39 20
+at 753050 keyup 20 39
+at 753500 keydown 0D 1C 0D
+at 753550 keyup 0D 1C
+at 754000 keydown 20 39 20
+at 754050 keyup 20 39
+at 754500 keydown 0D 1C 0D
+at 754550 keyup 0D 1C
+at 755000 keydown 20 39 20
+at 755050 keyup 20 39
+at 755500 keydown 0D 1C 0D
+at 755550 keyup 0D 1C
+at 756000 keydown 20 39 20
+at 756050 keyup 20 39
+at 756500 keydown 0D 1C 0D
+at 756550 keyup 0D 1C
+at 757000 keydown 20 39 20
+at 757050 keyup 20 39
+at 757500 keydown 0D 1C 0D
+at 757550 keyup 0D 1C
+at 758000 keydown 20 39 20
+at 758050 keyup 20 39
+at 758500 keydown 0D 1C 0D
+at 758550 keyup 0D 1C
+at 759000 keydown 20 39 20
+at 759050 keyup 20 39
+at 759500 keydown 0D 1C 0D
+at 759550 keyup 0D 1C
+at 760000 keydown 20 39 20
+at 760050 keyup 20 39
+at 760500 keydown 0D 1C 0D
+at 760550 keyup 0D 1C
+at 761000 keydown 20 39 20
+at 761050 keyup 20 39
+at 761500 keydown 0D 1C 0D
+at 761550 keyup 0D 1C
+at 762000 keydown 20 39 20
+at 762050 keyup 20 39
+at 762500 keydown 0D 1C 0D
+at 762550 keyup 0D 1C
+at 763000 keydown 20 39 20
+at 763050 keyup 20 39
+at 763500 keydown 0D 1C 0D
+at 763550 keyup 0D 1C
+at 764000 keydown 20 39 20
+at 764050 keyup 20 39
+at 764500 keydown 0D 1C 0D
+at 764550 keyup 0D 1C
+at 765000 keydown 20 39 20
+at 765050 keyup 20 39
+at 765500 keydown 0D 1C 0D
+at 765550 keyup 0D 1C
+at 766000 keydown 20 39 20
+at 766050 keyup 20 39
+at 766500 keydown 0D 1C 0D
+at 766550 keyup 0D 1C
+at 767000 keydown 20 39 20
+at 767050 keyup 20 39
+at 767500 keydown 0D 1C 0D
+at 767550 keyup 0D 1C
+at 768000 keydown 20 39 20
+at 768050 keyup 20 39
+at 768500 keydown 0D 1C 0D
+at 768550 keyup 0D 1C
+at 769000 keydown 20 39 20
+at 769050 keyup 20 39
+at 769500 keydown 0D 1C 0D
+at 769550 keyup 0D 1C
+at 770000 keydown 20 39 20
+at 770050 keyup 20 39
+at 770500 keydown 0D 1C 0D
+at 770550 keyup 0D 1C
+at 771000 keydown 20 39 20
+at 771050 keyup 20 39
+at 771500 keydown 0D 1C 0D
+at 771550 keyup 0D 1C
+at 772000 keydown 20 39 20
+at 772050 keyup 20 39
+at 772500 keydown 0D 1C 0D
+at 772550 keyup 0D 1C
+at 773000 keydown 20 39 20
+at 773050 keyup 20 39
+at 773500 keydown 0D 1C 0D
+at 773550 keyup 0D 1C
+at 774000 keydown 20 39 20
+at 774050 keyup 20 39
+at 774500 keydown 0D 1C 0D
+at 774550 keyup 0D 1C
+at 775000 keydown 20 39 20
+at 775050 keyup 20 39
+at 775500 keydown 0D 1C 0D
+at 775550 keyup 0D 1C
+at 776000 keydown 20 39 20
+at 776050 keyup 20 39
+at 776500 keydown 0D 1C 0D
+at 776550 keyup 0D 1C
+at 777000 keydown 20 39 20
+at 777050 keyup 20 39
+at 777500 keydown 0D 1C 0D
+at 777550 keyup 0D 1C
+at 778000 keydown 20 39 20
+at 778050 keyup 20 39
+at 778500 keydown 0D 1C 0D
+at 778550 keyup 0D 1C
+at 779000 keydown 20 39 20
+at 779050 keyup 20 39
+at 779500 keydown 0D 1C 0D
+at 779550 keyup 0D 1C
+at 780000 keydown 20 39 20
+at 780050 keyup 20 39
+at 780500 keydown 0D 1C 0D
+at 780550 keyup 0D 1C
+at 781000 keydown 20 39 20
+at 781050 keyup 20 39
+at 781500 keydown 0D 1C 0D
+at 781550 keyup 0D 1C
+at 782000 keydown 20 39 20
+at 782050 keyup 20 39
+at 782500 keydown 0D 1C 0D
+at 782550 keyup 0D 1C
+at 783000 keydown 20 39 20
+at 783050 keyup 20 39
+at 783500 keydown 0D 1C 0D
+at 783550 keyup 0D 1C
+at 784000 keydown 20 39 20
+at 784050 keyup 20 39
+at 784500 keydown 0D 1C 0D
+at 784550 keyup 0D 1C
+at 785000 keydown 20 39 20
+at 785050 keyup 20 39
+at 785500 keydown 0D 1C 0D
+at 785550 keyup 0D 1C
+at 786000 keydown 20 39 20
+at 786050 keyup 20 39
+at 786500 keydown 0D 1C 0D
+at 786550 keyup 0D 1C
+at 787000 keydown 20 39 20
+at 787050 keyup 20 39
+at 787500 keydown 0D 1C 0D
+at 787550 keyup 0D 1C
+at 788000 keydown 20 39 20
+at 788050 keyup 20 39
+at 788500 keydown 0D 1C 0D
+at 788550 keyup 0D 1C
+at 789000 keydown 20 39 20
+at 789050 keyup 20 39
+at 789500 keydown 0D 1C 0D
+at 789550 keyup 0D 1C
+at 790000 keydown 20 39 20
+at 790050 keyup 20 39
+at 790500 keydown 0D 1C 0D
+at 790550 keyup 0D 1C
+at 791000 keydown 20 39 20
+at 791050 keyup 20 39
+at 791500 keydown 0D 1C 0D
+at 791550 keyup 0D 1C
+at 792000 keydown 20 39 20
+at 792050 keyup 20 39
+at 792500 keydown 0D 1C 0D
+at 792550 keyup 0D 1C
+at 793000 keydown 20 39 20
+at 793050 keyup 20 39
+at 793500 keydown 0D 1C 0D
+at 793550 keyup 0D 1C
+at 794000 keydown 20 39 20
+at 794050 keyup 20 39
+at 794500 keydown 0D 1C 0D
+at 794550 keyup 0D 1C
+at 795000 keydown 20 39 20
+at 795050 keyup 20 39
+at 795500 keydown 0D 1C 0D
+at 795550 keyup 0D 1C
+at 796000 keydown 20 39 20
+at 796050 keyup 20 39
+at 796500 keydown 0D 1C 0D
+at 796550 keyup 0D 1C
+at 797000 keydown 20 39 20
+at 797050 keyup 20 39
+at 797500 keydown 0D 1C 0D
+at 797550 keyup 0D 1C
+at 798000 keydown 20 39 20
+at 798050 keyup 20 39
+at 798500 keydown 0D 1C 0D
+at 798550 keyup 0D 1C
+at 799000 keydown 20 39 20
+at 799050 keyup 20 39
+at 799500 keydown 0D 1C 0D
+at 799550 keyup 0D 1C
+at 800000 keydown 20 39 20
+at 800050 keyup 20 39
+at 800500 keydown 0D 1C 0D
+at 800550 keyup 0D 1C
+at 801000 keydown 20 39 20
+at 801050 keyup 20 39
+at 801500 keydown 0D 1C 0D
+at 801550 keyup 0D 1C
+at 802000 keydown 20 39 20
+at 802050 keyup 20 39
+at 802500 keydown 0D 1C 0D
+at 802550 keyup 0D 1C
+at 803000 keydown 20 39 20
+at 803050 keyup 20 39
+at 803500 keydown 0D 1C 0D
+at 803550 keyup 0D 1C
+at 804000 keydown 20 39 20
+at 804050 keyup 20 39
+at 804500 keydown 0D 1C 0D
+at 804550 keyup 0D 1C
+at 805000 keydown 20 39 20
+at 805050 keyup 20 39
+at 805500 keydown 0D 1C 0D
+at 805550 keyup 0D 1C
+at 806000 keydown 20 39 20
+at 806050 keyup 20 39
+at 806500 keydown 0D 1C 0D
+at 806550 keyup 0D 1C
+at 807000 keydown 20 39 20
+at 807050 keyup 20 39
+at 807500 keydown 0D 1C 0D
+at 807550 keyup 0D 1C
+at 808000 keydown 20 39 20
+at 808050 keyup 20 39
+at 808500 keydown 0D 1C 0D
+at 808550 keyup 0D 1C
+at 809000 keydown 20 39 20
+at 809050 keyup 20 39
+at 809500 keydown 0D 1C 0D
+at 809550 keyup 0D 1C
+at 810000 keydown 20 39 20
+at 810050 keyup 20 39
+at 810500 keydown 0D 1C 0D
+at 810550 keyup 0D 1C
+at 811000 keydown 20 39 20
+at 811050 keyup 20 39
+at 811500 keydown 0D 1C 0D
+at 811550 keyup 0D 1C
+at 812000 keydown 20 39 20
+at 812050 keyup 20 39
+at 812500 keydown 0D 1C 0D
+at 812550 keyup 0D 1C
+at 813000 keydown 20 39 20
+at 813050 keyup 20 39
+at 813500 keydown 0D 1C 0D
+at 813550 keyup 0D 1C
+at 814000 keydown 20 39 20
+at 814050 keyup 20 39
+at 814500 keydown 0D 1C 0D
+at 814550 keyup 0D 1C
+at 815000 keydown 20 39 20
+at 815050 keyup 20 39
+at 815500 keydown 0D 1C 0D
+at 815550 keyup 0D 1C
+at 816000 keydown 20 39 20
+at 816050 keyup 20 39
+at 816500 keydown 0D 1C 0D
+at 816550 keyup 0D 1C
+at 817000 keydown 20 39 20
+at 817050 keyup 20 39
+at 817500 keydown 0D 1C 0D
+at 817550 keyup 0D 1C
+at 818000 keydown 20 39 20
+at 818050 keyup 20 39
+at 818500 keydown 0D 1C 0D
+at 818550 keyup 0D 1C
+at 819000 keydown 20 39 20
+at 819050 keyup 20 39
+at 819500 keydown 0D 1C 0D
+at 819550 keyup 0D 1C
+at 820000 keydown 20 39 20
+at 820050 keyup 20 39
+at 820500 keydown 0D 1C 0D
+at 820550 keyup 0D 1C
+at 821000 keydown 20 39 20
+at 821050 keyup 20 39
+at 821500 keydown 0D 1C 0D
+at 821550 keyup 0D 1C
+at 822000 keydown 20 39 20
+at 822050 keyup 20 39
+at 822500 keydown 0D 1C 0D
+at 822550 keyup 0D 1C
+at 823000 keydown 20 39 20
+at 823050 keyup 20 39
+at 823500 keydown 0D 1C 0D
+at 823550 keyup 0D 1C
+at 824000 keydown 20 39 20
+at 824050 keyup 20 39
+at 824500 keydown 0D 1C 0D
+at 824550 keyup 0D 1C
+at 825000 keydown 20 39 20
+at 825050 keyup 20 39
+at 825500 keydown 0D 1C 0D
+at 825550 keyup 0D 1C
+at 826000 keydown 20 39 20
+at 826050 keyup 20 39
+at 826500 keydown 0D 1C 0D
+at 826550 keyup 0D 1C
+at 827000 keydown 20 39 20
+at 827050 keyup 20 39
+at 827500 keydown 0D 1C 0D
+at 827550 keyup 0D 1C
+at 828000 keydown 20 39 20
+at 828050 keyup 20 39
+at 828500 keydown 0D 1C 0D
+at 828550 keyup 0D 1C
+at 829000 keydown 20 39 20
+at 829050 keyup 20 39
+at 829500 keydown 0D 1C 0D
+at 829550 keyup 0D 1C
+at 830000 keydown 20 39 20
+at 830050 keyup 20 39
+at 830500 keydown 0D 1C 0D
+at 830550 keyup 0D 1C
+at 831000 keydown 20 39 20
+at 831050 keyup 20 39
+at 831500 keydown 0D 1C 0D
+at 831550 keyup 0D 1C
+at 832000 keydown 20 39 20
+at 832050 keyup 20 39
+at 832500 keydown 0D 1C 0D
+at 832550 keyup 0D 1C
+at 833000 keydown 20 39 20
+at 833050 keyup 20 39
+at 833500 keydown 0D 1C 0D
+at 833550 keyup 0D 1C
+at 834000 keydown 20 39 20
+at 834050 keyup 20 39
+at 834500 keydown 0D 1C 0D
+at 834550 keyup 0D 1C
+at 835000 keydown 20 39 20
+at 835050 keyup 20 39
+at 835500 keydown 0D 1C 0D
+at 835550 keyup 0D 1C
+at 836000 keydown 20 39 20
+at 836050 keyup 20 39
+at 836500 keydown 0D 1C 0D
+at 836550 keyup 0D 1C
+at 837000 keydown 20 39 20
+at 837050 keyup 20 39
+at 837500 keydown 0D 1C 0D
+at 837550 keyup 0D 1C
+at 838000 keydown 20 39 20
+at 838050 keyup 20 39
+at 838500 keydown 0D 1C 0D
+at 838550 keyup 0D 1C
+at 839000 keydown 20 39 20
+at 839050 keyup 20 39
+at 839500 keydown 0D 1C 0D
+at 839550 keyup 0D 1C
+at 840000 keydown 20 39 20
+at 840050 keyup 20 39
+at 840500 keydown 0D 1C 0D
+at 840550 keyup 0D 1C
+at 841000 keydown 20 39 20
+at 841050 keyup 20 39
+at 841500 keydown 0D 1C 0D
+at 841550 keyup 0D 1C
+at 842000 keydown 20 39 20
+at 842050 keyup 20 39
+at 842500 keydown 0D 1C 0D
+at 842550 keyup 0D 1C
+at 843000 keydown 20 39 20
+at 843050 keyup 20 39
+at 843500 keydown 0D 1C 0D
+at 843550 keyup 0D 1C
+at 844000 keydown 20 39 20
+at 844050 keyup 20 39
+at 844500 keydown 0D 1C 0D
+at 844550 keyup 0D 1C
+at 845000 keydown 20 39 20
+at 845050 keyup 20 39
+at 845500 keydown 0D 1C 0D
+at 845550 keyup 0D 1C
+at 846000 keydown 20 39 20
+at 846050 keyup 20 39
+at 846500 keydown 0D 1C 0D
+at 846550 keyup 0D 1C
+at 847000 keydown 20 39 20
+at 847050 keyup 20 39
+at 847500 keydown 0D 1C 0D
+at 847550 keyup 0D 1C
+at 848000 keydown 20 39 20
+at 848050 keyup 20 39
+at 848500 keydown 0D 1C 0D
+at 848550 keyup 0D 1C
+at 849000 keydown 20 39 20
+at 849050 keyup 20 39
+at 849500 keydown 0D 1C 0D
+at 849550 keyup 0D 1C
+at 850000 keydown 20 39 20
+at 850050 keyup 20 39
+at 850500 keydown 0D 1C 0D
+at 850550 keyup 0D 1C
+at 851000 keydown 20 39 20
+at 851050 keyup 20 39
+at 851500 keydown 0D 1C 0D
+at 851550 keyup 0D 1C
+at 852000 keydown 20 39 20
+at 852050 keyup 20 39
+at 852500 keydown 0D 1C 0D
+at 852550 keyup 0D 1C
+at 853000 keydown 20 39 20
+at 853050 keyup 20 39
+at 853500 keydown 0D 1C 0D
+at 853550 keyup 0D 1C
+at 854000 keydown 20 39 20
+at 854050 keyup 20 39
+at 854500 keydown 0D 1C 0D
+at 854550 keyup 0D 1C
+at 855000 keydown 20 39 20
+at 855050 keyup 20 39
+at 855500 keydown 0D 1C 0D
+at 855550 keyup 0D 1C
+at 856000 keydown 20 39 20
+at 856050 keyup 20 39
+at 856500 keydown 0D 1C 0D
+at 856550 keyup 0D 1C
+at 857000 keydown 20 39 20
+at 857050 keyup 20 39
+at 857500 keydown 0D 1C 0D
+at 857550 keyup 0D 1C
+at 858000 keydown 20 39 20
+at 858050 keyup 20 39
+at 858500 keydown 0D 1C 0D
+at 858550 keyup 0D 1C
+at 859000 keydown 20 39 20
+at 859050 keyup 20 39
+at 859500 keydown 0D 1C 0D
+at 859550 keyup 0D 1C
+at 860000 keydown 20 39 20
+at 860050 keyup 20 39
+at 860500 keydown 0D 1C 0D
+at 860550 keyup 0D 1C
+at 861000 keydown 20 39 20
+at 861050 keyup 20 39
+at 861500 keydown 0D 1C 0D
+at 861550 keyup 0D 1C
+at 862000 keydown 20 39 20
+at 862050 keyup 20 39
+at 862500 keydown 0D 1C 0D
+at 862550 keyup 0D 1C
+at 863000 keydown 20 39 20
+at 863050 keyup 20 39
+at 863500 keydown 0D 1C 0D
+at 863550 keyup 0D 1C
+at 864000 keydown 20 39 20
+at 864050 keyup 20 39
+at 864500 keydown 0D 1C 0D
+at 864550 keyup 0D 1C
+at 865000 keydown 20 39 20
+at 865050 keyup 20 39
+at 865500 keydown 0D 1C 0D
+at 865550 keyup 0D 1C
+at 866000 keydown 20 39 20
+at 866050 keyup 20 39
+at 866500 keydown 0D 1C 0D
+at 866550 keyup 0D 1C
+at 867000 keydown 20 39 20
+at 867050 keyup 20 39
+at 867500 keydown 0D 1C 0D
+at 867550 keyup 0D 1C
+at 868000 keydown 20 39 20
+at 868050 keyup 20 39
+at 868500 keydown 0D 1C 0D
+at 868550 keyup 0D 1C
+at 869000 keydown 20 39 20
+at 869050 keyup 20 39
+at 869500 keydown 0D 1C 0D
+at 869550 keyup 0D 1C
+at 870000 keydown 20 39 20
+at 870050 keyup 20 39
+at 870500 keydown 0D 1C 0D
+at 870550 keyup 0D 1C
+at 871000 keydown 20 39 20
+at 871050 keyup 20 39
+at 871500 keydown 0D 1C 0D
+at 871550 keyup 0D 1C
+at 872000 keydown 20 39 20
+at 872050 keyup 20 39
+at 872500 keydown 0D 1C 0D
+at 872550 keyup 0D 1C
+at 873000 keydown 20 39 20
+at 873050 keyup 20 39
+at 873500 keydown 0D 1C 0D
+at 873550 keyup 0D 1C
+at 874000 keydown 20 39 20
+at 874050 keyup 20 39
+at 874500 keydown 0D 1C 0D
+at 874550 keyup 0D 1C
+at 875000 keydown 20 39 20
+at 875050 keyup 20 39
+at 875500 keydown 0D 1C 0D
+at 875550 keyup 0D 1C
+at 876000 keydown 20 39 20
+at 876050 keyup 20 39
+at 876500 keydown 0D 1C 0D
+at 876550 keyup 0D 1C
+at 877000 keydown 20 39 20
+at 877050 keyup 20 39
+at 877500 keydown 0D 1C 0D
+at 877550 keyup 0D 1C
+at 878000 keydown 20 39 20
+at 878050 keyup 20 39
+at 878500 keydown 0D 1C 0D
+at 878550 keyup 0D 1C
+at 879000 keydown 20 39 20
+at 879050 keyup 20 39
+at 879500 keydown 0D 1C 0D
+at 879550 keyup 0D 1C
+at 880000 keydown 20 39 20
+at 880050 keyup 20 39
+at 880500 keydown 0D 1C 0D
+at 880550 keyup 0D 1C
+at 881000 keydown 20 39 20
+at 881050 keyup 20 39
+at 881500 keydown 0D 1C 0D
+at 881550 keyup 0D 1C
+at 882000 keydown 20 39 20
+at 882050 keyup 20 39
+at 882500 keydown 0D 1C 0D
+at 882550 keyup 0D 1C
+at 883000 keydown 20 39 20
+at 883050 keyup 20 39
+at 883500 keydown 0D 1C 0D
+at 883550 keyup 0D 1C
+at 884000 keydown 20 39 20
+at 884050 keyup 20 39
+at 884500 keydown 0D 1C 0D
+at 884550 keyup 0D 1C
+at 885000 keydown 20 39 20
+at 885050 keyup 20 39
+at 885500 keydown 0D 1C 0D
+at 885550 keyup 0D 1C
+at 886000 keydown 20 39 20
+at 886050 keyup 20 39
+at 886500 keydown 0D 1C 0D
+at 886550 keyup 0D 1C
+at 887000 keydown 20 39 20
+at 887050 keyup 20 39
+at 887500 keydown 0D 1C 0D
+at 887550 keyup 0D 1C
+at 888000 keydown 20 39 20
+at 888050 keyup 20 39
+at 888500 keydown 0D 1C 0D
+at 888550 keyup 0D 1C
+at 889000 keydown 20 39 20
+at 889050 keyup 20 39
+at 889500 keydown 0D 1C 0D
+at 889550 keyup 0D 1C
+at 890000 keydown 20 39 20
+at 890050 keyup 20 39
+at 890500 keydown 0D 1C 0D
+at 890550 keyup 0D 1C
+at 891000 keydown 20 39 20
+at 891050 keyup 20 39
+at 891500 keydown 0D 1C 0D
+at 891550 keyup 0D 1C
+at 892000 keydown 20 39 20
+at 892050 keyup 20 39
+at 892500 keydown 0D 1C 0D
+at 892550 keyup 0D 1C
+at 893000 keydown 20 39 20
+at 893050 keyup 20 39
+at 893500 keydown 0D 1C 0D
+at 893550 keyup 0D 1C
+at 894000 keydown 20 39 20
+at 894050 keyup 20 39
+at 894500 keydown 0D 1C 0D
+at 894550 keyup 0D 1C
+at 895000 keydown 20 39 20
+at 895050 keyup 20 39
+at 895500 keydown 0D 1C 0D
+at 895550 keyup 0D 1C
+at 896000 keydown 20 39 20
+at 896050 keyup 20 39
+at 896500 keydown 0D 1C 0D
+at 896550 keyup 0D 1C
+at 897000 keydown 20 39 20
+at 897050 keyup 20 39
+at 897500 keydown 0D 1C 0D
+at 897550 keyup 0D 1C
+at 898000 keydown 20 39 20
+at 898050 keyup 20 39
+at 898500 keydown 0D 1C 0D
+at 898550 keyup 0D 1C
+at 899000 keydown 20 39 20
+at 899050 keyup 20 39
+at 899500 keydown 0D 1C 0D
+at 899550 keyup 0D 1C
+at 900000 keydown 20 39 20
+at 900050 keyup 20 39
+at 900500 keydown 0D 1C 0D
+at 900550 keyup 0D 1C
+at 901000 keydown 20 39 20
+at 901050 keyup 20 39
+at 901500 keydown 0D 1C 0D
+at 901550 keyup 0D 1C
+at 902000 keydown 20 39 20
+at 902050 keyup 20 39
+at 902500 keydown 0D 1C 0D
+at 902550 keyup 0D 1C
+at 903000 keydown 20 39 20
+at 903050 keyup 20 39
+at 903500 keydown 0D 1C 0D
+at 903550 keyup 0D 1C
+at 904000 keydown 20 39 20
+at 904050 keyup 20 39
+at 904500 keydown 0D 1C 0D
+at 904550 keyup 0D 1C
+at 905000 keydown 20 39 20
+at 905050 keyup 20 39
+at 905500 keydown 0D 1C 0D
+at 905550 keyup 0D 1C
+at 906000 keydown 20 39 20
+at 906050 keyup 20 39
+at 906500 keydown 0D 1C 0D
+at 906550 keyup 0D 1C
+at 907000 keydown 20 39 20
+at 907050 keyup 20 39
+at 907500 keydown 0D 1C 0D
+at 907550 keyup 0D 1C
+at 908000 keydown 20 39 20
+at 908050 keyup 20 39
+at 908500 keydown 0D 1C 0D
+at 908550 keyup 0D 1C
+at 909000 keydown 20 39 20
+at 909050 keyup 20 39
+at 909500 keydown 0D 1C 0D
+at 909550 keyup 0D 1C
+at 910000 keydown 20 39 20
+at 910050 keyup 20 39
+at 910500 keydown 0D 1C 0D
+at 910550 keyup 0D 1C
+at 911000 keydown 20 39 20
+at 911050 keyup 20 39
+at 911500 keydown 0D 1C 0D
+at 911550 keyup 0D 1C
+at 912000 keydown 20 39 20
+at 912050 keyup 20 39
+at 912500 keydown 0D 1C 0D
+at 912550 keyup 0D 1C
+at 913000 keydown 20 39 20
+at 913050 keyup 20 39
+at 913500 keydown 0D 1C 0D
+at 913550 keyup 0D 1C
+at 914000 keydown 20 39 20
+at 914050 keyup 20 39
+at 914500 keydown 0D 1C 0D
+at 914550 keyup 0D 1C
+at 915000 keydown 20 39 20
+at 915050 keyup 20 39
+at 915500 keydown 0D 1C 0D
+at 915550 keyup 0D 1C
+at 916000 keydown 20 39 20
+at 916050 keyup 20 39
+at 916500 keydown 0D 1C 0D
+at 916550 keyup 0D 1C
+at 917000 keydown 20 39 20
+at 917050 keyup 20 39
+at 917500 keydown 0D 1C 0D
+at 917550 keyup 0D 1C
+at 918000 keydown 20 39 20
+at 918050 keyup 20 39
+at 918500 keydown 0D 1C 0D
+at 918550 keyup 0D 1C
+at 919000 keydown 20 39 20
+at 919050 keyup 20 39
+at 919500 keydown 0D 1C 0D
+at 919550 keyup 0D 1C
+at 920000 keydown 20 39 20
+at 920050 keyup 20 39
+at 920500 keydown 0D 1C 0D
+at 920550 keyup 0D 1C
+at 921000 keydown 20 39 20
+at 921050 keyup 20 39
+at 921500 keydown 0D 1C 0D
+at 921550 keyup 0D 1C
+at 922000 keydown 20 39 20
+at 922050 keyup 20 39
+at 922500 keydown 0D 1C 0D
+at 922550 keyup 0D 1C
+at 923000 keydown 20 39 20
+at 923050 keyup 20 39
+at 923500 keydown 0D 1C 0D
+at 923550 keyup 0D 1C
+at 924000 keydown 20 39 20
+at 924050 keyup 20 39
+at 924500 keydown 0D 1C 0D
+at 924550 keyup 0D 1C
+at 925000 keydown 20 39 20
+at 925050 keyup 20 39
+at 925500 keydown 0D 1C 0D
+at 925550 keyup 0D 1C
+at 926000 keydown 20 39 20
+at 926050 keyup 20 39
+at 926500 keydown 0D 1C 0D
+at 926550 keyup 0D 1C
+at 927000 keydown 20 39 20
+at 927050 keyup 20 39
+at 927500 keydown 0D 1C 0D
+at 927550 keyup 0D 1C
+at 928000 keydown 20 39 20
+at 928050 keyup 20 39
+at 928500 keydown 0D 1C 0D
+at 928550 keyup 0D 1C
+at 929000 keydown 20 39 20
+at 929050 keyup 20 39
+at 929500 keydown 0D 1C 0D
+at 929550 keyup 0D 1C
+at 930000 keydown 20 39 20
+at 930050 keyup 20 39
+at 930500 keydown 0D 1C 0D
+at 930550 keyup 0D 1C
+at 931000 keydown 20 39 20
+at 931050 keyup 20 39
+at 931500 keydown 0D 1C 0D
+at 931550 keyup 0D 1C
+at 932000 keydown 20 39 20
+at 932050 keyup 20 39
+at 932500 keydown 0D 1C 0D
+at 932550 keyup 0D 1C
+at 933000 keydown 20 39 20
+at 933050 keyup 20 39
+at 933500 keydown 0D 1C 0D
+at 933550 keyup 0D 1C
+at 934000 keydown 20 39 20
+at 934050 keyup 20 39
+at 934500 keydown 0D 1C 0D
+at 934550 keyup 0D 1C
+at 935000 keydown 20 39 20
+at 935050 keyup 20 39
+at 935500 keydown 0D 1C 0D
+at 935550 keyup 0D 1C
+at 936000 keydown 20 39 20
+at 936050 keyup 20 39
+at 936500 keydown 0D 1C 0D
+at 936550 keyup 0D 1C
+at 937000 keydown 20 39 20
+at 937050 keyup 20 39
+at 937500 keydown 0D 1C 0D
+at 937550 keyup 0D 1C
+at 938000 keydown 20 39 20
+at 938050 keyup 20 39
+at 938500 keydown 0D 1C 0D
+at 938550 keyup 0D 1C
+at 939000 keydown 20 39 20
+at 939050 keyup 20 39
+at 939500 keydown 0D 1C 0D
+at 939550 keyup 0D 1C
+at 940000 keydown 20 39 20
+at 940050 keyup 20 39
+at 940500 keydown 0D 1C 0D
+at 940550 keyup 0D 1C
+at 941000 keydown 20 39 20
+at 941050 keyup 20 39
+at 941500 keydown 0D 1C 0D
+at 941550 keyup 0D 1C
+at 942000 keydown 20 39 20
+at 942050 keyup 20 39
+at 942500 keydown 0D 1C 0D
+at 942550 keyup 0D 1C
+at 943000 keydown 20 39 20
+at 943050 keyup 20 39
+at 943500 keydown 0D 1C 0D
+at 943550 keyup 0D 1C
+at 944000 keydown 20 39 20
+at 944050 keyup 20 39
+at 944500 keydown 0D 1C 0D
+at 944550 keyup 0D 1C
+at 945000 keydown 20 39 20
+at 945050 keyup 20 39
+at 945500 keydown 0D 1C 0D
+at 945550 keyup 0D 1C
+at 946000 keydown 20 39 20
+at 946050 keyup 20 39
+at 946500 keydown 0D 1C 0D
+at 946550 keyup 0D 1C
+at 947000 keydown 20 39 20
+at 947050 keyup 20 39
+at 947500 keydown 0D 1C 0D
+at 947550 keyup 0D 1C
+at 948000 keydown 20 39 20
+at 948050 keyup 20 39
+at 948500 keydown 0D 1C 0D
+at 948550 keyup 0D 1C
+at 949000 keydown 20 39 20
+at 949050 keyup 20 39
+at 949500 keydown 0D 1C 0D
+at 949550 keyup 0D 1C
+at 950000 keydown 20 39 20
+at 950050 keyup 20 39
+at 950500 keydown 0D 1C 0D
+at 950550 keyup 0D 1C
+at 951000 keydown 20 39 20
+at 951050 keyup 20 39
+at 951500 keydown 0D 1C 0D
+at 951550 keyup 0D 1C
+at 952000 keydown 20 39 20
+at 952050 keyup 20 39
+at 952500 keydown 0D 1C 0D
+at 952550 keyup 0D 1C
+at 953000 keydown 20 39 20
+at 953050 keyup 20 39
+at 953500 keydown 0D 1C 0D
+at 953550 keyup 0D 1C
+at 954000 keydown 20 39 20
+at 954050 keyup 20 39
+at 954500 keydown 0D 1C 0D
+at 954550 keyup 0D 1C
+at 955000 keydown 20 39 20
+at 955050 keyup 20 39
+at 955500 keydown 0D 1C 0D
+at 955550 keyup 0D 1C
+at 956000 keydown 20 39 20
+at 956050 keyup 20 39
+at 956500 keydown 0D 1C 0D
+at 956550 keyup 0D 1C
+at 957000 keydown 20 39 20
+at 957050 keyup 20 39
+at 957500 keydown 0D 1C 0D
+at 957550 keyup 0D 1C
+at 958000 keydown 20 39 20
+at 958050 keyup 20 39
+at 958500 keydown 0D 1C 0D
+at 958550 keyup 0D 1C
+at 959000 keydown 20 39 20
+at 959050 keyup 20 39
+at 959500 keydown 0D 1C 0D
+at 959550 keyup 0D 1C
+at 960000 keydown 20 39 20
+at 960050 keyup 20 39
+at 960500 keydown 0D 1C 0D
+at 960550 keyup 0D 1C
+at 961000 keydown 20 39 20
+at 961050 keyup 20 39
+at 961500 keydown 0D 1C 0D
+at 961550 keyup 0D 1C
+at 962000 keydown 20 39 20
+at 962050 keyup 20 39
+at 962500 keydown 0D 1C 0D
+at 962550 keyup 0D 1C
+at 963000 keydown 20 39 20
+at 963050 keyup 20 39
+at 963500 keydown 0D 1C 0D
+at 963550 keyup 0D 1C
+at 964000 keydown 20 39 20
+at 964050 keyup 20 39
+at 964500 keydown 0D 1C 0D
+at 964550 keyup 0D 1C
+at 965000 keydown 20 39 20
+at 965050 keyup 20 39
+at 965500 keydown 0D 1C 0D
+at 965550 keyup 0D 1C
+at 966000 keydown 20 39 20
+at 966050 keyup 20 39
+at 966500 keydown 0D 1C 0D
+at 966550 keyup 0D 1C
+at 967000 keydown 20 39 20
+at 967050 keyup 20 39
+at 967500 keydown 0D 1C 0D
+at 967550 keyup 0D 1C
+at 968000 keydown 20 39 20
+at 968050 keyup 20 39
+at 968500 keydown 0D 1C 0D
+at 968550 keyup 0D 1C
+at 969000 keydown 20 39 20
+at 969050 keyup 20 39
+at 969500 keydown 0D 1C 0D
+at 969550 keyup 0D 1C
+at 970000 keydown 20 39 20
+at 970050 keyup 20 39
+at 970500 keydown 0D 1C 0D
+at 970550 keyup 0D 1C
+at 971000 keydown 20 39 20
+at 971050 keyup 20 39
+at 971500 keydown 0D 1C 0D
+at 971550 keyup 0D 1C
+at 972000 keydown 20 39 20
+at 972050 keyup 20 39
+at 972500 keydown 0D 1C 0D
+at 972550 keyup 0D 1C
+at 973000 keydown 20 39 20
+at 973050 keyup 20 39
+at 973500 keydown 0D 1C 0D
+at 973550 keyup 0D 1C
+at 974000 keydown 20 39 20
+at 974050 keyup 20 39
+at 974500 keydown 0D 1C 0D
+at 974550 keyup 0D 1C
+at 975000 keydown 20 39 20
+at 975050 keyup 20 39
+at 975500 keydown 0D 1C 0D
+at 975550 keyup 0D 1C
+at 976000 keydown 20 39 20
+at 976050 keyup 20 39
+at 976500 keydown 0D 1C 0D
+at 976550 keyup 0D 1C
+at 977000 keydown 20 39 20
+at 977050 keyup 20 39
+at 977500 keydown 0D 1C 0D
+at 977550 keyup 0D 1C
+at 978000 keydown 20 39 20
+at 978050 keyup 20 39
+at 978500 keydown 0D 1C 0D
+at 978550 keyup 0D 1C
+at 979000 keydown 20 39 20
+at 979050 keyup 20 39
+at 979500 keydown 0D 1C 0D
+at 979550 keyup 0D 1C
+at 980000 keydown 20 39 20
+at 980050 keyup 20 39
+at 980500 keydown 0D 1C 0D
+at 980550 keyup 0D 1C
+at 981000 keydown 20 39 20
+at 981050 keyup 20 39
+at 981500 keydown 0D 1C 0D
+at 981550 keyup 0D 1C
+at 982000 keydown 20 39 20
+at 982050 keyup 20 39
+at 982500 keydown 0D 1C 0D
+at 982550 keyup 0D 1C
+at 983000 keydown 20 39 20
+at 983050 keyup 20 39
+at 983500 keydown 0D 1C 0D
+at 983550 keyup 0D 1C
+at 984000 keydown 20 39 20
+at 984050 keyup 20 39
+at 984500 keydown 0D 1C 0D
+at 984550 keyup 0D 1C
+at 985000 keydown 20 39 20
+at 985050 keyup 20 39
+at 985500 keydown 0D 1C 0D
+at 985550 keyup 0D 1C
+at 986000 keydown 20 39 20
+at 986050 keyup 20 39
+at 986500 keydown 0D 1C 0D
+at 986550 keyup 0D 1C
+at 987000 keydown 20 39 20
+at 987050 keyup 20 39
+at 987500 keydown 0D 1C 0D
+at 987550 keyup 0D 1C
+at 988000 keydown 20 39 20
+at 988050 keyup 20 39
+at 988500 keydown 0D 1C 0D
+at 988550 keyup 0D 1C
+at 989000 keydown 20 39 20
+at 989050 keyup 20 39
+at 989500 keydown 0D 1C 0D
+at 989550 keyup 0D 1C
+at 990000 keydown 20 39 20
+at 990050 keyup 20 39
+at 990500 keydown 0D 1C 0D
+at 990550 keyup 0D 1C
+at 991000 keydown 20 39 20
+at 991050 keyup 20 39
+at 991500 keydown 0D 1C 0D
+at 991550 keyup 0D 1C
+at 992000 keydown 20 39 20
+at 992050 keyup 20 39
+at 992500 keydown 0D 1C 0D
+at 992550 keyup 0D 1C
+at 993000 keydown 20 39 20
+at 993050 keyup 20 39
+at 993500 keydown 0D 1C 0D
+at 993550 keyup 0D 1C
+at 994000 keydown 20 39 20
+at 994050 keyup 20 39
+at 994500 keydown 0D 1C 0D
+at 994550 keyup 0D 1C
+at 995000 keydown 20 39 20
+at 995050 keyup 20 39
+at 995500 keydown 0D 1C 0D
+at 995550 keyup 0D 1C
+at 996000 keydown 20 39 20
+at 996050 keyup 20 39
+at 996500 keydown 0D 1C 0D
+at 996550 keyup 0D 1C
+at 997000 keydown 20 39 20
+at 997050 keyup 20 39
+at 997500 keydown 0D 1C 0D
+at 997550 keyup 0D 1C
+at 998000 keydown 20 39 20
+at 998050 keyup 20 39
+at 998500 keydown 0D 1C 0D
+at 998550 keyup 0D 1C
+at 999000 keydown 20 39 20
+at 999050 keyup 20 39
+at 999500 keydown 0D 1C 0D
+at 999550 keyup 0D 1C
+at 1000000 keydown 20 39 20
+at 1000050 keyup 20 39
+at 1000500 keydown 0D 1C 0D
+at 1000550 keyup 0D 1C
+at 1001000 keydown 20 39 20
+at 1001050 keyup 20 39
+at 1001500 keydown 0D 1C 0D
+at 1001550 keyup 0D 1C
+at 1002000 keydown 20 39 20
+at 1002050 keyup 20 39
+at 1002500 keydown 0D 1C 0D
+at 1002550 keyup 0D 1C
+at 1003000 keydown 20 39 20
+at 1003050 keyup 20 39
+at 1003500 keydown 0D 1C 0D
+at 1003550 keyup 0D 1C
+at 1004000 keydown 20 39 20
+at 1004050 keyup 20 39
+at 1004500 keydown 0D 1C 0D
+at 1004550 keyup 0D 1C
+at 1005000 keydown 20 39 20
+at 1005050 keyup 20 39
+at 1005500 keydown 0D 1C 0D
+at 1005550 keyup 0D 1C
+at 1006000 keydown 20 39 20
+at 1006050 keyup 20 39
+at 1006500 keydown 0D 1C 0D
+at 1006550 keyup 0D 1C
+at 1007000 keydown 20 39 20
+at 1007050 keyup 20 39
+at 1007500 keydown 0D 1C 0D
+at 1007550 keyup 0D 1C
+at 1008000 keydown 20 39 20
+at 1008050 keyup 20 39
+at 1008500 keydown 0D 1C 0D
+at 1008550 keyup 0D 1C
+at 1009000 keydown 20 39 20
+at 1009050 keyup 20 39
+at 1009500 keydown 0D 1C 0D
+at 1009550 keyup 0D 1C
+at 1010000 keydown 20 39 20
+at 1010050 keyup 20 39
+at 1010500 keydown 0D 1C 0D
+at 1010550 keyup 0D 1C
+at 1011000 keydown 20 39 20
+at 1011050 keyup 20 39
+at 1011500 keydown 0D 1C 0D
+at 1011550 keyup 0D 1C
+at 1012000 keydown 20 39 20
+at 1012050 keyup 20 39
+at 1012500 keydown 0D 1C 0D
+at 1012550 keyup 0D 1C
+at 1013000 keydown 20 39 20
+at 1013050 keyup 20 39
+at 1013500 keydown 0D 1C 0D
+at 1013550 keyup 0D 1C
+at 1014000 keydown 20 39 20
+at 1014050 keyup 20 39
+at 1014500 keydown 0D 1C 0D
+at 1014550 keyup 0D 1C
+at 1015000 keydown 20 39 20
+at 1015050 keyup 20 39
+at 1015500 keydown 0D 1C 0D
+at 1015550 keyup 0D 1C
+at 1016000 keydown 20 39 20
+at 1016050 keyup 20 39
+at 1016500 keydown 0D 1C 0D
+at 1016550 keyup 0D 1C
+at 1017000 keydown 20 39 20
+at 1017050 keyup 20 39
+at 1017500 keydown 0D 1C 0D
+at 1017550 keyup 0D 1C
+at 1018000 keydown 20 39 20
+at 1018050 keyup 20 39
+at 1018500 keydown 0D 1C 0D
+at 1018550 keyup 0D 1C
+at 1019000 keydown 20 39 20
+at 1019050 keyup 20 39
+at 1019500 keydown 0D 1C 0D
+at 1019550 keyup 0D 1C
+at 1020000 keydown 20 39 20
+at 1020050 keyup 20 39
+at 1020500 keydown 0D 1C 0D
+at 1020550 keyup 0D 1C
+at 1021000 keydown 20 39 20
+at 1021050 keyup 20 39
+at 1021500 keydown 0D 1C 0D
+at 1021550 keyup 0D 1C
+at 1022000 keydown 20 39 20
+at 1022050 keyup 20 39
+at 1022500 keydown 0D 1C 0D
+at 1022550 keyup 0D 1C
+at 1023000 keydown 20 39 20
+at 1023050 keyup 20 39
+at 1023500 keydown 0D 1C 0D
+at 1023550 keyup 0D 1C
+at 1024000 keydown 20 39 20
+at 1024050 keyup 20 39
+at 1024500 keydown 0D 1C 0D
+at 1024550 keyup 0D 1C
+at 1025000 keydown 20 39 20
+at 1025050 keyup 20 39
+at 1025500 keydown 0D 1C 0D
+at 1025550 keyup 0D 1C
+at 1026000 keydown 20 39 20
+at 1026050 keyup 20 39
+at 1026500 keydown 0D 1C 0D
+at 1026550 keyup 0D 1C
+at 1027000 keydown 20 39 20
+at 1027050 keyup 20 39
+at 1027500 keydown 0D 1C 0D
+at 1027550 keyup 0D 1C
+at 1028000 keydown 20 39 20
+at 1028050 keyup 20 39
+at 1028500 keydown 0D 1C 0D
+at 1028550 keyup 0D 1C
+at 1029000 keydown 20 39 20
+at 1029050 keyup 20 39
+at 1029500 keydown 0D 1C 0D
+at 1029550 keyup 0D 1C
+at 1030000 keydown 20 39 20
+at 1030050 keyup 20 39
+at 1030500 keydown 0D 1C 0D
+at 1030550 keyup 0D 1C
+at 1031000 keydown 20 39 20
+at 1031050 keyup 20 39
+at 1031500 keydown 0D 1C 0D
+at 1031550 keyup 0D 1C
+at 1032000 keydown 20 39 20
+at 1032050 keyup 20 39
+at 1032500 keydown 0D 1C 0D
+at 1032550 keyup 0D 1C
+at 1033000 keydown 20 39 20
+at 1033050 keyup 20 39
+at 1033500 keydown 0D 1C 0D
+at 1033550 keyup 0D 1C
+at 1034000 keydown 20 39 20
+at 1034050 keyup 20 39
+at 1034500 keydown 0D 1C 0D
+at 1034550 keyup 0D 1C
+at 1035000 keydown 20 39 20
+at 1035050 keyup 20 39
+at 1035500 keydown 0D 1C 0D
+at 1035550 keyup 0D 1C
+at 1036000 keydown 20 39 20
+at 1036050 keyup 20 39
+at 1036500 keydown 0D 1C 0D
+at 1036550 keyup 0D 1C
+at 1037000 keydown 20 39 20
+at 1037050 keyup 20 39
+at 1037500 keydown 0D 1C 0D
+at 1037550 keyup 0D 1C
+at 1038000 keydown 20 39 20
+at 1038050 keyup 20 39
+at 1038500 keydown 0D 1C 0D
+at 1038550 keyup 0D 1C
+at 1039000 keydown 20 39 20
+at 1039050 keyup 20 39
+at 1039500 keydown 0D 1C 0D
+at 1039550 keyup 0D 1C
+at 1040000 keydown 20 39 20
+at 1040050 keyup 20 39
+at 1040500 keydown 0D 1C 0D
+at 1040550 keyup 0D 1C
+at 1041000 keydown 20 39 20
+at 1041050 keyup 20 39
+at 1041500 keydown 0D 1C 0D
+at 1041550 keyup 0D 1C
+at 1042000 keydown 20 39 20
+at 1042050 keyup 20 39
+at 1042500 keydown 0D 1C 0D
+at 1042550 keyup 0D 1C
+at 1043000 keydown 20 39 20
+at 1043050 keyup 20 39
+at 1043500 keydown 0D 1C 0D
+at 1043550 keyup 0D 1C
+at 1044000 keydown 20 39 20
+at 1044050 keyup 20 39
+at 1044500 keydown 0D 1C 0D
+at 1044550 keyup 0D 1C
+at 1045000 keydown 20 39 20
+at 1045050 keyup 20 39
+at 1045500 keydown 0D 1C 0D
+at 1045550 keyup 0D 1C
+at 1046000 keydown 20 39 20
+at 1046050 keyup 20 39
+at 1046500 keydown 0D 1C 0D
+at 1046550 keyup 0D 1C
+at 1047000 keydown 20 39 20
+at 1047050 keyup 20 39
+at 1047500 keydown 0D 1C 0D
+at 1047550 keyup 0D 1C
+at 1048000 keydown 20 39 20
+at 1048050 keyup 20 39
+at 1048500 keydown 0D 1C 0D
+at 1048550 keyup 0D 1C
+at 1049000 keydown 20 39 20
+at 1049050 keyup 20 39
+at 1049500 keydown 0D 1C 0D
+at 1049550 keyup 0D 1C
+at 1050000 keydown 20 39 20
+at 1050050 keyup 20 39
+at 1050500 keydown 0D 1C 0D
+at 1050550 keyup 0D 1C
+at 1051000 keydown 20 39 20
+at 1051050 keyup 20 39
+at 1051500 keydown 0D 1C 0D
+at 1051550 keyup 0D 1C
+at 1052000 keydown 20 39 20
+at 1052050 keyup 20 39
+at 1052500 keydown 0D 1C 0D
+at 1052550 keyup 0D 1C
+at 1053000 keydown 20 39 20
+at 1053050 keyup 20 39
+at 1053500 keydown 0D 1C 0D
+at 1053550 keyup 0D 1C
+at 1054000 keydown 20 39 20
+at 1054050 keyup 20 39
+at 1054500 keydown 0D 1C 0D
+at 1054550 keyup 0D 1C
+at 1055000 keydown 20 39 20
+at 1055050 keyup 20 39
+at 1055500 keydown 0D 1C 0D
+at 1055550 keyup 0D 1C
+at 1056000 keydown 20 39 20
+at 1056050 keyup 20 39
+at 1056500 keydown 0D 1C 0D
+at 1056550 keyup 0D 1C
+at 1057000 keydown 20 39 20
+at 1057050 keyup 20 39
+at 1057500 keydown 0D 1C 0D
+at 1057550 keyup 0D 1C
+at 1058000 keydown 20 39 20
+at 1058050 keyup 20 39
+at 1058500 keydown 0D 1C 0D
+at 1058550 keyup 0D 1C
+at 1059000 keydown 20 39 20
+at 1059050 keyup 20 39
+at 1059500 keydown 0D 1C 0D
+at 1059550 keyup 0D 1C
+at 1060000 keydown 20 39 20
+at 1060050 keyup 20 39
+at 1060500 keydown 0D 1C 0D
+at 1060550 keyup 0D 1C
+at 1061000 keydown 20 39 20
+at 1061050 keyup 20 39
+at 1061500 keydown 0D 1C 0D
+at 1061550 keyup 0D 1C
+at 1062000 keydown 20 39 20
+at 1062050 keyup 20 39
+at 1062500 keydown 0D 1C 0D
+at 1062550 keyup 0D 1C
+at 1063000 keydown 20 39 20
+at 1063050 keyup 20 39
+at 1063500 keydown 0D 1C 0D
+at 1063550 keyup 0D 1C
+at 1064000 keydown 20 39 20
+at 1064050 keyup 20 39
+at 1064500 keydown 0D 1C 0D
+at 1064550 keyup 0D 1C
+at 1065000 keydown 20 39 20
+at 1065050 keyup 20 39
+at 1065500 keydown 0D 1C 0D
+at 1065550 keyup 0D 1C
+at 1066000 keydown 20 39 20
+at 1066050 keyup 20 39
+at 1066500 keydown 0D 1C 0D
+at 1066550 keyup 0D 1C
+at 1067000 keydown 20 39 20
+at 1067050 keyup 20 39
+at 1067500 keydown 0D 1C 0D
+at 1067550 keyup 0D 1C
+at 1068000 keydown 20 39 20
+at 1068050 keyup 20 39
+at 1068500 keydown 0D 1C 0D
+at 1068550 keyup 0D 1C
+at 1069000 keydown 20 39 20
+at 1069050 keyup 20 39
+at 1069500 keydown 0D 1C 0D
+at 1069550 keyup 0D 1C
+at 1070000 keydown 20 39 20
+at 1070050 keyup 20 39
+at 1070500 keydown 0D 1C 0D
+at 1070550 keyup 0D 1C
+at 1071000 keydown 20 39 20
+at 1071050 keyup 20 39
+at 1071500 keydown 0D 1C 0D
+at 1071550 keyup 0D 1C
+at 1072000 keydown 20 39 20
+at 1072050 keyup 20 39
+at 1072500 keydown 0D 1C 0D
+at 1072550 keyup 0D 1C
+at 1073000 keydown 20 39 20
+at 1073050 keyup 20 39
+at 1073500 keydown 0D 1C 0D
+at 1073550 keyup 0D 1C
+at 1074000 keydown 20 39 20
+at 1074050 keyup 20 39
+at 1074500 keydown 0D 1C 0D
+at 1074550 keyup 0D 1C
+at 1075000 keydown 20 39 20
+at 1075050 keyup 20 39
+at 1075500 keydown 0D 1C 0D
+at 1075550 keyup 0D 1C
+at 1076000 keydown 20 39 20
+at 1076050 keyup 20 39
+at 1076500 keydown 0D 1C 0D
+at 1076550 keyup 0D 1C
+at 1077000 keydown 20 39 20
+at 1077050 keyup 20 39
+at 1077500 keydown 0D 1C 0D
+at 1077550 keyup 0D 1C
+at 1078000 keydown 20 39 20
+at 1078050 keyup 20 39
+at 1078500 keydown 0D 1C 0D
+at 1078550 keyup 0D 1C
+at 1079000 keydown 20 39 20
+at 1079050 keyup 20 39
+at 1079500 keydown 0D 1C 0D
+at 1079550 keyup 0D 1C
+at 1080000 keydown 20 39 20
+at 1080050 keyup 20 39
+at 1080500 keydown 0D 1C 0D
+at 1080550 keyup 0D 1C
+at 1081000 keydown 20 39 20
+at 1081050 keyup 20 39
+at 1081500 keydown 0D 1C 0D
+at 1081550 keyup 0D 1C
+at 1082000 keydown 20 39 20
+at 1082050 keyup 20 39
+at 1082500 keydown 0D 1C 0D
+at 1082550 keyup 0D 1C
+at 1083000 keydown 20 39 20
+at 1083050 keyup 20 39
+at 1083500 keydown 0D 1C 0D
+at 1083550 keyup 0D 1C
+at 1084000 keydown 20 39 20
+at 1084050 keyup 20 39
+at 1084500 keydown 0D 1C 0D
+at 1084550 keyup 0D 1C
+at 1085000 keydown 20 39 20
+at 1085050 keyup 20 39
+at 1085500 keydown 0D 1C 0D
+at 1085550 keyup 0D 1C
+at 1086000 keydown 20 39 20
+at 1086050 keyup 20 39
+at 1086500 keydown 0D 1C 0D
+at 1086550 keyup 0D 1C
+at 1087000 keydown 20 39 20
+at 1087050 keyup 20 39
+at 1087500 keydown 0D 1C 0D
+at 1087550 keyup 0D 1C
+at 1088000 keydown 20 39 20
+at 1088050 keyup 20 39
+at 1088500 keydown 0D 1C 0D
+at 1088550 keyup 0D 1C
+at 1089000 keydown 20 39 20
+at 1089050 keyup 20 39
+at 1089500 keydown 0D 1C 0D
+at 1089550 keyup 0D 1C
+at 1090000 keydown 20 39 20
+at 1090050 keyup 20 39
+at 1090500 keydown 0D 1C 0D
+at 1090550 keyup 0D 1C
+at 1091000 keydown 20 39 20
+at 1091050 keyup 20 39
+at 1091500 keydown 0D 1C 0D
+at 1091550 keyup 0D 1C
+at 1092000 keydown 20 39 20
+at 1092050 keyup 20 39
+at 1092500 keydown 0D 1C 0D
+at 1092550 keyup 0D 1C
+at 1093000 keydown 20 39 20
+at 1093050 keyup 20 39
+at 1093500 keydown 0D 1C 0D
+at 1093550 keyup 0D 1C
+at 1094000 keydown 20 39 20
+at 1094050 keyup 20 39
+at 1094500 keydown 0D 1C 0D
+at 1094550 keyup 0D 1C
+at 1095000 keydown 20 39 20
+at 1095050 keyup 20 39
+at 1095500 keydown 0D 1C 0D
+at 1095550 keyup 0D 1C
+at 1096000 keydown 20 39 20
+at 1096050 keyup 20 39
+at 1096500 keydown 0D 1C 0D
+at 1096550 keyup 0D 1C
+at 1097000 keydown 20 39 20
+at 1097050 keyup 20 39
+at 1097500 keydown 0D 1C 0D
+at 1097550 keyup 0D 1C
+at 1098000 keydown 20 39 20
+at 1098050 keyup 20 39
+at 1098500 keydown 0D 1C 0D
+at 1098550 keyup 0D 1C
+at 1099000 keydown 20 39 20
+at 1099050 keyup 20 39
+at 1099500 keydown 0D 1C 0D
+at 1099550 keyup 0D 1C
+at 1100000 keydown 20 39 20
+at 1100050 keyup 20 39
+at 1100500 keydown 0D 1C 0D
+at 1100550 keyup 0D 1C
+at 1101000 keydown 20 39 20
+at 1101050 keyup 20 39
+at 1101500 keydown 0D 1C 0D
+at 1101550 keyup 0D 1C
+at 1102000 keydown 20 39 20
+at 1102050 keyup 20 39
+at 1102500 keydown 0D 1C 0D
+at 1102550 keyup 0D 1C
+at 1103000 keydown 20 39 20
+at 1103050 keyup 20 39
+at 1103500 keydown 0D 1C 0D
+at 1103550 keyup 0D 1C
+at 1104000 keydown 20 39 20
+at 1104050 keyup 20 39
+at 1104500 keydown 0D 1C 0D
+at 1104550 keyup 0D 1C
+at 1105000 keydown 20 39 20
+at 1105050 keyup 20 39
+at 1105500 keydown 0D 1C 0D
+at 1105550 keyup 0D 1C
+at 1106000 keydown 20 39 20
+at 1106050 keyup 20 39
+at 1106500 keydown 0D 1C 0D
+at 1106550 keyup 0D 1C
+at 1107000 keydown 20 39 20
+at 1107050 keyup 20 39
+at 1107500 keydown 0D 1C 0D
+at 1107550 keyup 0D 1C
+at 1108000 keydown 20 39 20
+at 1108050 keyup 20 39
+at 1108500 keydown 0D 1C 0D
+at 1108550 keyup 0D 1C
+at 1109000 keydown 20 39 20
+at 1109050 keyup 20 39
+at 1109500 keydown 0D 1C 0D
+at 1109550 keyup 0D 1C
+at 1110000 keydown 20 39 20
+at 1110050 keyup 20 39
+at 1110500 keydown 0D 1C 0D
+at 1110550 keyup 0D 1C
+at 1111000 keydown 20 39 20
+at 1111050 keyup 20 39
+at 1111500 keydown 0D 1C 0D
+at 1111550 keyup 0D 1C
+at 1112000 keydown 20 39 20
+at 1112050 keyup 20 39
+at 1112500 keydown 0D 1C 0D
+at 1112550 keyup 0D 1C
+at 1113000 keydown 20 39 20
+at 1113050 keyup 20 39
+at 1113500 keydown 0D 1C 0D
+at 1113550 keyup 0D 1C
+at 1114000 keydown 20 39 20
+at 1114050 keyup 20 39
+at 1114500 keydown 0D 1C 0D
+at 1114550 keyup 0D 1C
+at 1115000 keydown 20 39 20
+at 1115050 keyup 20 39
+at 1115500 keydown 0D 1C 0D
+at 1115550 keyup 0D 1C
+at 1116000 keydown 20 39 20
+at 1116050 keyup 20 39
+at 1116500 keydown 0D 1C 0D
+at 1116550 keyup 0D 1C
+at 1117000 keydown 20 39 20
+at 1117050 keyup 20 39
+at 1117500 keydown 0D 1C 0D
+at 1117550 keyup 0D 1C
+at 1118000 keydown 20 39 20
+at 1118050 keyup 20 39
+at 1118500 keydown 0D 1C 0D
+at 1118550 keyup 0D 1C
+at 1119000 keydown 20 39 20
+at 1119050 keyup 20 39
+at 1119500 keydown 0D 1C 0D
+at 1119550 keyup 0D 1C
+at 1120000 keydown 20 39 20
+at 1120050 keyup 20 39
+at 1120500 keydown 0D 1C 0D
+at 1120550 keyup 0D 1C
+at 1121000 keydown 20 39 20
+at 1121050 keyup 20 39
+at 1121500 keydown 0D 1C 0D
+at 1121550 keyup 0D 1C
+at 1122000 keydown 20 39 20
+at 1122050 keyup 20 39
+at 1122500 keydown 0D 1C 0D
+at 1122550 keyup 0D 1C
+at 1123000 keydown 20 39 20
+at 1123050 keyup 20 39
+at 1123500 keydown 0D 1C 0D
+at 1123550 keyup 0D 1C
+at 1124000 keydown 20 39 20
+at 1124050 keyup 20 39
+at 1124500 keydown 0D 1C 0D
+at 1124550 keyup 0D 1C
+at 1125000 keydown 20 39 20
+at 1125050 keyup 20 39
+at 1125500 keydown 0D 1C 0D
+at 1125550 keyup 0D 1C
+at 1126000 keydown 20 39 20
+at 1126050 keyup 20 39
+at 1126500 keydown 0D 1C 0D
+at 1126550 keyup 0D 1C
+at 1127000 keydown 20 39 20
+at 1127050 keyup 20 39
+at 1127500 keydown 0D 1C 0D
+at 1127550 keyup 0D 1C
+at 1128000 keydown 20 39 20
+at 1128050 keyup 20 39
+at 1128500 keydown 0D 1C 0D
+at 1128550 keyup 0D 1C
+at 1129000 keydown 20 39 20
+at 1129050 keyup 20 39
+at 1129500 keydown 0D 1C 0D
+at 1129550 keyup 0D 1C
+at 1130000 keydown 20 39 20
+at 1130050 keyup 20 39
+at 1130500 keydown 0D 1C 0D
+at 1130550 keyup 0D 1C
+at 1131000 keydown 20 39 20
+at 1131050 keyup 20 39
+at 1131500 keydown 0D 1C 0D
+at 1131550 keyup 0D 1C
+at 1132000 keydown 20 39 20
+at 1132050 keyup 20 39
+at 1132500 keydown 0D 1C 0D
+at 1132550 keyup 0D 1C
+at 1133000 keydown 20 39 20
+at 1133050 keyup 20 39
+at 1133500 keydown 0D 1C 0D
+at 1133550 keyup 0D 1C
+at 1134000 keydown 20 39 20
+at 1134050 keyup 20 39
+at 1134500 keydown 0D 1C 0D
+at 1134550 keyup 0D 1C
+at 1135000 keydown 20 39 20
+at 1135050 keyup 20 39
+at 1135500 keydown 0D 1C 0D
+at 1135550 keyup 0D 1C
+at 1136000 keydown 20 39 20
+at 1136050 keyup 20 39
+at 1136500 keydown 0D 1C 0D
+at 1136550 keyup 0D 1C
+at 1137000 keydown 20 39 20
+at 1137050 keyup 20 39
+at 1137500 keydown 0D 1C 0D
+at 1137550 keyup 0D 1C
+at 1138000 keydown 20 39 20
+at 1138050 keyup 20 39
+at 1138500 keydown 0D 1C 0D
+at 1138550 keyup 0D 1C
+at 1139000 keydown 20 39 20
+at 1139050 keyup 20 39
+at 1139500 keydown 0D 1C 0D
+at 1139550 keyup 0D 1C
+at 1140000 keydown 20 39 20
+at 1140050 keyup 20 39
+at 1140500 keydown 0D 1C 0D
+at 1140550 keyup 0D 1C
+at 1141000 keydown 20 39 20
+at 1141050 keyup 20 39
+at 1141500 keydown 0D 1C 0D
+at 1141550 keyup 0D 1C
+at 1142000 keydown 20 39 20
+at 1142050 keyup 20 39
+at 1142500 keydown 0D 1C 0D
+at 1142550 keyup 0D 1C
+at 1143000 keydown 20 39 20
+at 1143050 keyup 20 39
+at 1143500 keydown 0D 1C 0D
+at 1143550 keyup 0D 1C
+at 1144000 keydown 20 39 20
+at 1144050 keyup 20 39
+at 1144500 keydown 0D 1C 0D
+at 1144550 keyup 0D 1C
+at 1145000 keydown 20 39 20
+at 1145050 keyup 20 39
+at 1145500 keydown 0D 1C 0D
+at 1145550 keyup 0D 1C
+at 1146000 keydown 20 39 20
+at 1146050 keyup 20 39
+at 1146500 keydown 0D 1C 0D
+at 1146550 keyup 0D 1C
+at 1147000 keydown 20 39 20
+at 1147050 keyup 20 39
+at 1147500 keydown 0D 1C 0D
+at 1147550 keyup 0D 1C
+at 1148000 keydown 20 39 20
+at 1148050 keyup 20 39
+at 1148500 keydown 0D 1C 0D
+at 1148550 keyup 0D 1C
+at 1149000 keydown 20 39 20
+at 1149050 keyup 20 39
+at 1149500 keydown 0D 1C 0D
+at 1149550 keyup 0D 1C
+at 1150000 keydown 20 39 20
+at 1150050 keyup 20 39
+at 1150500 keydown 0D 1C 0D
+at 1150550 keyup 0D 1C
+at 1151000 keydown 20 39 20
+at 1151050 keyup 20 39
+at 1151500 keydown 0D 1C 0D
+at 1151550 keyup 0D 1C
+at 1152000 keydown 20 39 20
+at 1152050 keyup 20 39
+at 1152500 keydown 0D 1C 0D
+at 1152550 keyup 0D 1C
+at 1153000 keydown 20 39 20
+at 1153050 keyup 20 39
+at 1153500 keydown 0D 1C 0D
+at 1153550 keyup 0D 1C
+at 1154000 keydown 20 39 20
+at 1154050 keyup 20 39
+at 1154500 keydown 0D 1C 0D
+at 1154550 keyup 0D 1C
+at 1155000 keydown 20 39 20
+at 1155050 keyup 20 39
+at 1155500 keydown 0D 1C 0D
+at 1155550 keyup 0D 1C
+at 1156000 keydown 20 39 20
+at 1156050 keyup 20 39
+at 1156500 keydown 0D 1C 0D
+at 1156550 keyup 0D 1C
+at 1157000 keydown 20 39 20
+at 1157050 keyup 20 39
+at 1157500 keydown 0D 1C 0D
+at 1157550 keyup 0D 1C
+at 1158000 keydown 20 39 20
+at 1158050 keyup 20 39
+at 1158500 keydown 0D 1C 0D
+at 1158550 keyup 0D 1C
+at 1159000 keydown 20 39 20
+at 1159050 keyup 20 39
+at 1159500 keydown 0D 1C 0D
+at 1159550 keyup 0D 1C
+at 1160000 keydown 20 39 20
+at 1160050 keyup 20 39
+at 1160500 keydown 0D 1C 0D
+at 1160550 keyup 0D 1C
+at 1161000 keydown 20 39 20
+at 1161050 keyup 20 39
+at 1161500 keydown 0D 1C 0D
+at 1161550 keyup 0D 1C
+at 1162000 keydown 20 39 20
+at 1162050 keyup 20 39
+at 1162500 keydown 0D 1C 0D
+at 1162550 keyup 0D 1C
+at 1163000 keydown 20 39 20
+at 1163050 keyup 20 39
+at 1163500 keydown 0D 1C 0D
+at 1163550 keyup 0D 1C
+at 1164000 keydown 20 39 20
+at 1164050 keyup 20 39
+at 1164500 keydown 0D 1C 0D
+at 1164550 keyup 0D 1C
+at 1165000 keydown 20 39 20
+at 1165050 keyup 20 39
+at 1165500 keydown 0D 1C 0D
+at 1165550 keyup 0D 1C
+at 1166000 keydown 20 39 20
+at 1166050 keyup 20 39
+at 1166500 keydown 0D 1C 0D
+at 1166550 keyup 0D 1C
+at 1167000 keydown 20 39 20
+at 1167050 keyup 20 39
+at 1167500 keydown 0D 1C 0D
+at 1167550 keyup 0D 1C
+at 1168000 keydown 20 39 20
+at 1168050 keyup 20 39
+at 1168500 keydown 0D 1C 0D
+at 1168550 keyup 0D 1C
+at 1169000 keydown 20 39 20
+at 1169050 keyup 20 39
+at 1169500 keydown 0D 1C 0D
+at 1169550 keyup 0D 1C
+at 1170000 keydown 20 39 20
+at 1170050 keyup 20 39
+at 1170500 keydown 0D 1C 0D
+at 1170550 keyup 0D 1C
+at 1171000 keydown 20 39 20
+at 1171050 keyup 20 39
+at 1171500 keydown 0D 1C 0D
+at 1171550 keyup 0D 1C
+at 1172000 keydown 20 39 20
+at 1172050 keyup 20 39
+at 1172500 keydown 0D 1C 0D
+at 1172550 keyup 0D 1C
+at 1173000 keydown 20 39 20
+at 1173050 keyup 20 39
+at 1173500 keydown 0D 1C 0D
+at 1173550 keyup 0D 1C
+at 1174000 keydown 20 39 20
+at 1174050 keyup 20 39
+at 1174500 keydown 0D 1C 0D
+at 1174550 keyup 0D 1C
+at 1175000 keydown 20 39 20
+at 1175050 keyup 20 39
+at 1175500 keydown 0D 1C 0D
+at 1175550 keyup 0D 1C
+at 1176000 keydown 20 39 20
+at 1176050 keyup 20 39
+at 1176500 keydown 0D 1C 0D
+at 1176550 keyup 0D 1C
+at 1177000 keydown 20 39 20
+at 1177050 keyup 20 39
+at 1177500 keydown 0D 1C 0D
+at 1177550 keyup 0D 1C
+at 1178000 keydown 20 39 20
+at 1178050 keyup 20 39
+at 1178500 keydown 0D 1C 0D
+at 1178550 keyup 0D 1C
+at 1179000 keydown 20 39 20
+at 1179050 keyup 20 39
+at 1179500 keydown 0D 1C 0D
+at 1179550 keyup 0D 1C
+at 1180000 keydown 20 39 20
+at 1180050 keyup 20 39
+at 1180500 keydown 0D 1C 0D
+at 1180550 keyup 0D 1C
+at 1181000 keydown 20 39 20
+at 1181050 keyup 20 39
+at 1181500 keydown 0D 1C 0D
+at 1181550 keyup 0D 1C
+at 1182000 keydown 20 39 20
+at 1182050 keyup 20 39
+at 1182500 keydown 0D 1C 0D
+at 1182550 keyup 0D 1C
+at 1183000 keydown 20 39 20
+at 1183050 keyup 20 39
+at 1183500 keydown 0D 1C 0D
+at 1183550 keyup 0D 1C
+at 1184000 keydown 20 39 20
+at 1184050 keyup 20 39
+at 1184500 keydown 0D 1C 0D
+at 1184550 keyup 0D 1C
+at 1185000 keydown 20 39 20
+at 1185050 keyup 20 39
+at 1185500 keydown 0D 1C 0D
+at 1185550 keyup 0D 1C
+at 1186000 keydown 20 39 20
+at 1186050 keyup 20 39
+at 1186500 keydown 0D 1C 0D
+at 1186550 keyup 0D 1C
+at 1187000 keydown 20 39 20
+at 1187050 keyup 20 39
+at 1187500 keydown 0D 1C 0D
+at 1187550 keyup 0D 1C
+at 1188000 keydown 20 39 20
+at 1188050 keyup 20 39
+at 1188500 keydown 0D 1C 0D
+at 1188550 keyup 0D 1C
+at 1189000 keydown 20 39 20
+at 1189050 keyup 20 39
+at 1189500 keydown 0D 1C 0D
+at 1189550 keyup 0D 1C
+at 1190000 keydown 20 39 20
+at 1190050 keyup 20 39
+at 1190500 keydown 0D 1C 0D
+at 1190550 keyup 0D 1C
+at 1191000 keydown 20 39 20
+at 1191050 keyup 20 39
+at 1191500 keydown 0D 1C 0D
+at 1191550 keyup 0D 1C
+at 1192000 keydown 20 39 20
+at 1192050 keyup 20 39
+at 1192500 keydown 0D 1C 0D
+at 1192550 keyup 0D 1C
+at 1193000 keydown 20 39 20
+at 1193050 keyup 20 39
+at 1193500 keydown 0D 1C 0D
+at 1193550 keyup 0D 1C
+at 1194000 keydown 20 39 20
+at 1194050 keyup 20 39
+at 1194500 keydown 0D 1C 0D
+at 1194550 keyup 0D 1C
+at 1195000 keydown 20 39 20
+at 1195050 keyup 20 39
+at 1195500 keydown 0D 1C 0D
+at 1195550 keyup 0D 1C
+at 1196000 keydown 20 39 20
+at 1196050 keyup 20 39
+at 1196500 keydown 0D 1C 0D
+at 1196550 keyup 0D 1C
+at 1197000 keydown 20 39 20
+at 1197050 keyup 20 39
+at 1197500 keydown 0D 1C 0D
+at 1197550 keyup 0D 1C
+at 1198000 keydown 20 39 20
+at 1198050 keyup 20 39
+at 1198500 keydown 0D 1C 0D
+at 1198550 keyup 0D 1C
+at 1199000 keydown 20 39 20
+at 1199050 keyup 20 39
+at 1199500 keydown 0D 1C 0D
+at 1199550 keyup 0D 1C
+at 1200000 keydown 20 39 20
+at 1200050 keyup 20 39
+at 1200500 keydown 0D 1C 0D
+at 1200550 keyup 0D 1C
+at 1201000 keydown 20 39 20
+at 1201050 keyup 20 39
+at 1201500 keydown 0D 1C 0D
+at 1201550 keyup 0D 1C
+at 1202000 keydown 20 39 20
+at 1202050 keyup 20 39
+at 1202500 keydown 0D 1C 0D
+at 1202550 keyup 0D 1C
+at 1203000 keydown 20 39 20
+at 1203050 keyup 20 39
+at 1203500 keydown 0D 1C 0D
+at 1203550 keyup 0D 1C
+at 1204000 keydown 20 39 20
+at 1204050 keyup 20 39
+at 1204500 keydown 0D 1C 0D
+at 1204550 keyup 0D 1C
+at 1205000 keydown 20 39 20
+at 1205050 keyup 20 39
+at 1205500 keydown 0D 1C 0D
+at 1205550 keyup 0D 1C
+at 1206000 keydown 20 39 20
+at 1206050 keyup 20 39
+at 1206500 keydown 0D 1C 0D
+at 1206550 keyup 0D 1C
+at 1207000 keydown 20 39 20
+at 1207050 keyup 20 39
+at 1207500 keydown 0D 1C 0D
+at 1207550 keyup 0D 1C
+at 1208000 keydown 20 39 20
+at 1208050 keyup 20 39
+at 1208500 keydown 0D 1C 0D
+at 1208550 keyup 0D 1C
+at 1209000 keydown 20 39 20
+at 1209050 keyup 20 39
+at 1209500 keydown 0D 1C 0D
+at 1209550 keyup 0D 1C
+at 1210000 keydown 20 39 20
+at 1210050 keyup 20 39
+at 1210500 keydown 0D 1C 0D
+at 1210550 keyup 0D 1C
+at 1211000 keydown 20 39 20
+at 1211050 keyup 20 39
+at 1211500 keydown 0D 1C 0D
+at 1211550 keyup 0D 1C
+at 1212000 keydown 20 39 20
+at 1212050 keyup 20 39
+at 1212500 keydown 0D 1C 0D
+at 1212550 keyup 0D 1C
+at 1213000 keydown 20 39 20
+at 1213050 keyup 20 39
+at 1213500 keydown 0D 1C 0D
+at 1213550 keyup 0D 1C
+at 1214000 keydown 20 39 20
+at 1214050 keyup 20 39
+at 1214500 keydown 0D 1C 0D
+at 1214550 keyup 0D 1C
+at 1215000 keydown 20 39 20
+at 1215050 keyup 20 39
+at 1215500 keydown 0D 1C 0D
+at 1215550 keyup 0D 1C
+at 1216000 keydown 20 39 20
+at 1216050 keyup 20 39
+at 1216500 keydown 0D 1C 0D
+at 1216550 keyup 0D 1C
+at 1217000 keydown 20 39 20
+at 1217050 keyup 20 39
+at 1217500 keydown 0D 1C 0D
+at 1217550 keyup 0D 1C
+at 1218000 keydown 20 39 20
+at 1218050 keyup 20 39
+at 1218500 keydown 0D 1C 0D
+at 1218550 keyup 0D 1C
+at 1219000 keydown 20 39 20
+at 1219050 keyup 20 39
+at 1219500 keydown 0D 1C 0D
+at 1219550 keyup 0D 1C
+at 1220000 keydown 20 39 20
+at 1220050 keyup 20 39
+at 1220500 keydown 0D 1C 0D
+at 1220550 keyup 0D 1C
+at 1221000 keydown 20 39 20
+at 1221050 keyup 20 39
+at 1221500 keydown 0D 1C 0D
+at 1221550 keyup 0D 1C
+at 1222000 keydown 20 39 20
+at 1222050 keyup 20 39
+at 1222500 keydown 0D 1C 0D
+at 1222550 keyup 0D 1C
+at 1223000 keydown 20 39 20
+at 1223050 keyup 20 39
+at 1223500 keydown 0D 1C 0D
+at 1223550 keyup 0D 1C
+at 1224000 keydown 20 39 20
+at 1224050 keyup 20 39
+at 1224500 keydown 0D 1C 0D
+at 1224550 keyup 0D 1C
+at 1225000 keydown 20 39 20
+at 1225050 keyup 20 39
+at 1225500 keydown 0D 1C 0D
+at 1225550 keyup 0D 1C
+at 1226000 keydown 20 39 20
+at 1226050 keyup 20 39
+at 1226500 keydown 0D 1C 0D
+at 1226550 keyup 0D 1C
+at 1227000 keydown 20 39 20
+at 1227050 keyup 20 39
+at 1227500 keydown 0D 1C 0D
+at 1227550 keyup 0D 1C
+at 1228000 keydown 20 39 20
+at 1228050 keyup 20 39
+at 1228500 keydown 0D 1C 0D
+at 1228550 keyup 0D 1C
+at 1229000 keydown 20 39 20
+at 1229050 keyup 20 39
+at 1229500 keydown 0D 1C 0D
+at 1229550 keyup 0D 1C
+at 1230000 keydown 20 39 20
+at 1230050 keyup 20 39
+at 1230500 keydown 0D 1C 0D
+at 1230550 keyup 0D 1C
+at 1231000 keydown 20 39 20
+at 1231050 keyup 20 39
+at 1231500 keydown 0D 1C 0D
+at 1231550 keyup 0D 1C
+at 1232000 keydown 20 39 20
+at 1232050 keyup 20 39
+at 1232500 keydown 0D 1C 0D
+at 1232550 keyup 0D 1C
+at 1233000 keydown 20 39 20
+at 1233050 keyup 20 39
+at 1233500 keydown 0D 1C 0D
+at 1233550 keyup 0D 1C
+at 1234000 keydown 20 39 20
+at 1234050 keyup 20 39
+at 1234500 keydown 0D 1C 0D
+at 1234550 keyup 0D 1C
+at 1235000 keydown 20 39 20
+at 1235050 keyup 20 39
+at 1235500 keydown 0D 1C 0D
+at 1235550 keyup 0D 1C
+at 1236000 keydown 20 39 20
+at 1236050 keyup 20 39
+at 1236500 keydown 0D 1C 0D
+at 1236550 keyup 0D 1C
+at 1237000 keydown 20 39 20
+at 1237050 keyup 20 39
+at 1237500 keydown 0D 1C 0D
+at 1237550 keyup 0D 1C
+at 1238000 keydown 20 39 20
+at 1238050 keyup 20 39
+at 1238500 keydown 0D 1C 0D
+at 1238550 keyup 0D 1C
+at 1239000 keydown 20 39 20
+at 1239050 keyup 20 39
+at 1239500 keydown 0D 1C 0D
+at 1239550 keyup 0D 1C
+at 1240000 keydown 20 39 20
+at 1240050 keyup 20 39
+at 1240500 keydown 0D 1C 0D
+at 1240550 keyup 0D 1C
+at 1241000 keydown 20 39 20
+at 1241050 keyup 20 39
+at 1241500 keydown 0D 1C 0D
+at 1241550 keyup 0D 1C
+at 1242000 keydown 20 39 20
+at 1242050 keyup 20 39
+at 1242500 keydown 0D 1C 0D
+at 1242550 keyup 0D 1C
+at 1243000 keydown 20 39 20
+at 1243050 keyup 20 39
+at 1243500 keydown 0D 1C 0D
+at 1243550 keyup 0D 1C
+at 1244000 keydown 20 39 20
+at 1244050 keyup 20 39
+at 1244500 keydown 0D 1C 0D
+at 1244550 keyup 0D 1C
+at 1245000 keydown 20 39 20
+at 1245050 keyup 20 39
+at 1245500 keydown 0D 1C 0D
+at 1245550 keyup 0D 1C
+at 1246000 keydown 20 39 20
+at 1246050 keyup 20 39
+at 1246500 keydown 0D 1C 0D
+at 1246550 keyup 0D 1C
+at 1247000 keydown 20 39 20
+at 1247050 keyup 20 39
+at 1247500 keydown 0D 1C 0D
+at 1247550 keyup 0D 1C
+at 1248000 keydown 20 39 20
+at 1248050 keyup 20 39
+at 1248500 keydown 0D 1C 0D
+at 1248550 keyup 0D 1C
+at 1249000 keydown 20 39 20
+at 1249050 keyup 20 39
+at 1249500 keydown 0D 1C 0D
+at 1249550 keyup 0D 1C
+at 1250000 keydown 20 39 20
+at 1250050 keyup 20 39
+at 1250500 keydown 0D 1C 0D
+at 1250550 keyup 0D 1C
+at 1251000 keydown 20 39 20
+at 1251050 keyup 20 39
+at 1251500 keydown 0D 1C 0D
+at 1251550 keyup 0D 1C
+at 1252000 keydown 20 39 20
+at 1252050 keyup 20 39
+at 1252500 keydown 0D 1C 0D
+at 1252550 keyup 0D 1C
+at 1253000 keydown 20 39 20
+at 1253050 keyup 20 39
+at 1253500 keydown 0D 1C 0D
+at 1253550 keyup 0D 1C
+at 1254000 keydown 20 39 20
+at 1254050 keyup 20 39
+at 1254500 keydown 0D 1C 0D
+at 1254550 keyup 0D 1C
+at 1255000 keydown 20 39 20
+at 1255050 keyup 20 39
+at 1255500 keydown 0D 1C 0D
+at 1255550 keyup 0D 1C
+at 1256000 keydown 20 39 20
+at 1256050 keyup 20 39
+at 1256500 keydown 0D 1C 0D
+at 1256550 keyup 0D 1C
+at 1257000 keydown 20 39 20
+at 1257050 keyup 20 39
+at 1257500 keydown 0D 1C 0D
+at 1257550 keyup 0D 1C
+at 1258000 keydown 20 39 20
+at 1258050 keyup 20 39
+at 1258500 keydown 0D 1C 0D
+at 1258550 keyup 0D 1C
+at 1259000 keydown 20 39 20
+at 1259050 keyup 20 39
+at 1259500 keydown 0D 1C 0D
+at 1259550 keyup 0D 1C
+at 1260000 keydown 20 39 20
+at 1260050 keyup 20 39
+at 1260500 keydown 0D 1C 0D
+at 1260550 keyup 0D 1C
+at 1261000 keydown 20 39 20
+at 1261050 keyup 20 39
+at 1261500 keydown 0D 1C 0D
+at 1261550 keyup 0D 1C
+at 1262000 keydown 20 39 20
+at 1262050 keyup 20 39
+at 1262500 keydown 0D 1C 0D
+at 1262550 keyup 0D 1C
+at 1263000 keydown 20 39 20
+at 1263050 keyup 20 39
+at 1263500 keydown 0D 1C 0D
+at 1263550 keyup 0D 1C
+at 1264000 keydown 20 39 20
+at 1264050 keyup 20 39
+at 1264500 keydown 0D 1C 0D
+at 1264550 keyup 0D 1C
+at 1265000 keydown 20 39 20
+at 1265050 keyup 20 39
+at 1265500 keydown 0D 1C 0D
+at 1265550 keyup 0D 1C
+at 1266000 keydown 20 39 20
+at 1266050 keyup 20 39
+at 1266500 keydown 0D 1C 0D
+at 1266550 keyup 0D 1C
+at 1267000 keydown 20 39 20
+at 1267050 keyup 20 39
+at 1267500 keydown 0D 1C 0D
+at 1267550 keyup 0D 1C
+at 1268000 keydown 20 39 20
+at 1268050 keyup 20 39
+at 1268500 keydown 0D 1C 0D
+at 1268550 keyup 0D 1C
+at 1269000 keydown 20 39 20
+at 1269050 keyup 20 39
+at 1269500 keydown 0D 1C 0D
+at 1269550 keyup 0D 1C
+at 1270000 keydown 20 39 20
+at 1270050 keyup 20 39
+at 1270500 keydown 0D 1C 0D
+at 1270550 keyup 0D 1C
+at 1271000 keydown 20 39 20
+at 1271050 keyup 20 39
+at 1271500 keydown 0D 1C 0D
+at 1271550 keyup 0D 1C
+at 1272000 keydown 20 39 20
+at 1272050 keyup 20 39
+at 1272500 keydown 0D 1C 0D
+at 1272550 keyup 0D 1C
+at 1273000 keydown 20 39 20
+at 1273050 keyup 20 39
+at 1273500 keydown 0D 1C 0D
+at 1273550 keyup 0D 1C
+at 1274000 keydown 20 39 20
+at 1274050 keyup 20 39
+at 1274500 keydown 0D 1C 0D
+at 1274550 keyup 0D 1C
+at 1275000 keydown 20 39 20
+at 1275050 keyup 20 39
+at 1275500 keydown 0D 1C 0D
+at 1275550 keyup 0D 1C
+at 1276000 keydown 20 39 20
+at 1276050 keyup 20 39
+at 1276500 keydown 0D 1C 0D
+at 1276550 keyup 0D 1C
+at 1277000 keydown 20 39 20
+at 1277050 keyup 20 39
+at 1277500 keydown 0D 1C 0D
+at 1277550 keyup 0D 1C
+at 1278000 keydown 20 39 20
+at 1278050 keyup 20 39
+at 1278500 keydown 0D 1C 0D
+at 1278550 keyup 0D 1C
+at 1279000 keydown 20 39 20
+at 1279050 keyup 20 39
+at 1279500 keydown 0D 1C 0D
+at 1279550 keyup 0D 1C
+at 1280000 keydown 20 39 20
+at 1280050 keyup 20 39
+at 1280500 keydown 0D 1C 0D
+at 1280550 keyup 0D 1C
+at 1281000 keydown 20 39 20
+at 1281050 keyup 20 39
+at 1281500 keydown 0D 1C 0D
+at 1281550 keyup 0D 1C
+at 1282000 keydown 20 39 20
+at 1282050 keyup 20 39
+at 1282500 keydown 0D 1C 0D
+at 1282550 keyup 0D 1C
+at 1283000 keydown 20 39 20
+at 1283050 keyup 20 39
+at 1283500 keydown 0D 1C 0D
+at 1283550 keyup 0D 1C
+at 1284000 keydown 20 39 20
+at 1284050 keyup 20 39
+at 1284500 keydown 0D 1C 0D
+at 1284550 keyup 0D 1C
+at 1285000 keydown 20 39 20
+at 1285050 keyup 20 39
+at 1285500 keydown 0D 1C 0D
+at 1285550 keyup 0D 1C
+at 1286000 keydown 20 39 20
+at 1286050 keyup 20 39
+at 1286500 keydown 0D 1C 0D
+at 1286550 keyup 0D 1C
+at 1287000 keydown 20 39 20
+at 1287050 keyup 20 39
+at 1287500 keydown 0D 1C 0D
+at 1287550 keyup 0D 1C
+at 1288000 keydown 20 39 20
+at 1288050 keyup 20 39
+at 1288500 keydown 0D 1C 0D
+at 1288550 keyup 0D 1C
+at 1289000 keydown 20 39 20
+at 1289050 keyup 20 39
+at 1289500 keydown 0D 1C 0D
+at 1289550 keyup 0D 1C
+at 1290000 keydown 20 39 20
+at 1290050 keyup 20 39
+at 1290500 keydown 0D 1C 0D
+at 1290550 keyup 0D 1C
+at 1291000 keydown 20 39 20
+at 1291050 keyup 20 39
+at 1291500 keydown 0D 1C 0D
+at 1291550 keyup 0D 1C
+at 1292000 keydown 20 39 20
+at 1292050 keyup 20 39
+at 1292500 keydown 0D 1C 0D
+at 1292550 keyup 0D 1C
+at 1293000 keydown 20 39 20
+at 1293050 keyup 20 39
+at 1293500 keydown 0D 1C 0D
+at 1293550 keyup 0D 1C
+at 1294000 keydown 20 39 20
+at 1294050 keyup 20 39
+at 1294500 keydown 0D 1C 0D
+at 1294550 keyup 0D 1C
+at 1295000 keydown 20 39 20
+at 1295050 keyup 20 39
+at 1295500 keydown 0D 1C 0D
+at 1295550 keyup 0D 1C
+at 1296000 keydown 20 39 20
+at 1296050 keyup 20 39
+at 1296500 keydown 0D 1C 0D
+at 1296550 keyup 0D 1C
+at 1297000 keydown 20 39 20
+at 1297050 keyup 20 39
+at 1297500 keydown 0D 1C 0D
+at 1297550 keyup 0D 1C
+at 1298000 keydown 20 39 20
+at 1298050 keyup 20 39
+at 1298500 keydown 0D 1C 0D
+at 1298550 keyup 0D 1C
+at 1299000 keydown 20 39 20
+at 1299050 keyup 20 39
+at 1299500 keydown 0D 1C 0D
+at 1299550 keyup 0D 1C
+at 1300000 keydown 20 39 20
+at 1300050 keyup 20 39
+at 1300500 keydown 0D 1C 0D
+at 1300550 keyup 0D 1C
+at 1301000 keydown 20 39 20
+at 1301050 keyup 20 39
+at 1301500 keydown 0D 1C 0D
+at 1301550 keyup 0D 1C
+at 1302000 keydown 20 39 20
+at 1302050 keyup 20 39
+at 1302500 keydown 0D 1C 0D
+at 1302550 keyup 0D 1C
+at 1303000 keydown 20 39 20
+at 1303050 keyup 20 39
+at 1303500 keydown 0D 1C 0D
+at 1303550 keyup 0D 1C
+at 1304000 keydown 20 39 20
+at 1304050 keyup 20 39
+at 1304500 keydown 0D 1C 0D
+at 1304550 keyup 0D 1C
+at 1305000 keydown 20 39 20
+at 1305050 keyup 20 39
+at 1305500 keydown 0D 1C 0D
+at 1305550 keyup 0D 1C
+at 1306000 keydown 20 39 20
+at 1306050 keyup 20 39
+at 1306500 keydown 0D 1C 0D
+at 1306550 keyup 0D 1C
+at 1307000 keydown 20 39 20
+at 1307050 keyup 20 39
+at 1307500 keydown 0D 1C 0D
+at 1307550 keyup 0D 1C
+at 1308000 keydown 20 39 20
+at 1308050 keyup 20 39
+at 1308500 keydown 0D 1C 0D
+at 1308550 keyup 0D 1C
+at 1309000 keydown 20 39 20
+at 1309050 keyup 20 39
+at 1309500 keydown 0D 1C 0D
+at 1309550 keyup 0D 1C
+at 1310000 keydown 20 39 20
+at 1310050 keyup 20 39
+at 1310500 keydown 0D 1C 0D
+at 1310550 keyup 0D 1C
+at 1311000 keydown 20 39 20
+at 1311050 keyup 20 39
+at 1311500 keydown 0D 1C 0D
+at 1311550 keyup 0D 1C
+at 1312000 keydown 20 39 20
+at 1312050 keyup 20 39
+at 1312500 keydown 0D 1C 0D
+at 1312550 keyup 0D 1C
+at 1313000 keydown 20 39 20
+at 1313050 keyup 20 39
+at 1313500 keydown 0D 1C 0D
+at 1313550 keyup 0D 1C
+at 1314000 keydown 20 39 20
+at 1314050 keyup 20 39
+at 1314500 keydown 0D 1C 0D
+at 1314550 keyup 0D 1C
+at 1315000 keydown 20 39 20
+at 1315050 keyup 20 39
+at 1315500 keydown 0D 1C 0D
+at 1315550 keyup 0D 1C
+at 1316000 keydown 20 39 20
+at 1316050 keyup 20 39
+at 1316500 keydown 0D 1C 0D
+at 1316550 keyup 0D 1C
+at 1317000 keydown 20 39 20
+at 1317050 keyup 20 39
+at 1317500 keydown 0D 1C 0D
+at 1317550 keyup 0D 1C
+at 1318000 keydown 20 39 20
+at 1318050 keyup 20 39
+at 1318500 keydown 0D 1C 0D
+at 1318550 keyup 0D 1C
+at 1319000 keydown 20 39 20
+at 1319050 keyup 20 39
+at 1319500 keydown 0D 1C 0D
+at 1319550 keyup 0D 1C
+at 1320000 keydown 20 39 20
+at 1320050 keyup 20 39
+at 1320500 keydown 0D 1C 0D
+at 1320550 keyup 0D 1C
+at 1321000 keydown 20 39 20
+at 1321050 keyup 20 39
+at 1321500 keydown 0D 1C 0D
+at 1321550 keyup 0D 1C
+at 1322000 keydown 20 39 20
+at 1322050 keyup 20 39
+at 1322500 keydown 0D 1C 0D
+at 1322550 keyup 0D 1C
+at 1323000 keydown 20 39 20
+at 1323050 keyup 20 39
+at 1323500 keydown 0D 1C 0D
+at 1323550 keyup 0D 1C
+at 1324000 keydown 20 39 20
+at 1324050 keyup 20 39
+at 1324500 keydown 0D 1C 0D
+at 1324550 keyup 0D 1C
+at 1325000 keydown 20 39 20
+at 1325050 keyup 20 39
+at 1325500 keydown 0D 1C 0D
+at 1325550 keyup 0D 1C
+at 1326000 keydown 20 39 20
+at 1326050 keyup 20 39
+at 1326500 keydown 0D 1C 0D
+at 1326550 keyup 0D 1C
+at 1327000 keydown 20 39 20
+at 1327050 keyup 20 39
+at 1327500 keydown 0D 1C 0D
+at 1327550 keyup 0D 1C
+at 1328000 keydown 20 39 20
+at 1328050 keyup 20 39
+at 1328500 keydown 0D 1C 0D
+at 1328550 keyup 0D 1C
+at 1329000 keydown 20 39 20
+at 1329050 keyup 20 39
+at 1329500 keydown 0D 1C 0D
+at 1329550 keyup 0D 1C
+at 1330000 keydown 20 39 20
+at 1330050 keyup 20 39
+at 1330500 keydown 0D 1C 0D
+at 1330550 keyup 0D 1C
+at 1331000 keydown 20 39 20
+at 1331050 keyup 20 39
+at 1331500 keydown 0D 1C 0D
+at 1331550 keyup 0D 1C
+at 1332000 keydown 20 39 20
+at 1332050 keyup 20 39
+at 1332500 keydown 0D 1C 0D
+at 1332550 keyup 0D 1C
+at 1333000 keydown 20 39 20
+at 1333050 keyup 20 39
+at 1333500 keydown 0D 1C 0D
+at 1333550 keyup 0D 1C
+at 1334000 keydown 20 39 20
+at 1334050 keyup 20 39
+at 1334500 keydown 0D 1C 0D
+at 1334550 keyup 0D 1C
+at 1335000 keydown 20 39 20
+at 1335050 keyup 20 39
+at 1335500 keydown 0D 1C 0D
+at 1335550 keyup 0D 1C
+at 1336000 keydown 20 39 20
+at 1336050 keyup 20 39
+at 1336500 keydown 0D 1C 0D
+at 1336550 keyup 0D 1C
+at 1337000 keydown 20 39 20
+at 1337050 keyup 20 39
+at 1337500 keydown 0D 1C 0D
+at 1337550 keyup 0D 1C
+at 1338000 keydown 20 39 20
+at 1338050 keyup 20 39
+at 1338500 keydown 0D 1C 0D
+at 1338550 keyup 0D 1C
+at 1339000 keydown 20 39 20
+at 1339050 keyup 20 39
+at 1339500 keydown 0D 1C 0D
+at 1339550 keyup 0D 1C
+at 1340000 keydown 20 39 20
+at 1340050 keyup 20 39
+at 1340500 keydown 0D 1C 0D
+at 1340550 keyup 0D 1C
+at 1341000 keydown 20 39 20
+at 1341050 keyup 20 39
+at 1341500 keydown 0D 1C 0D
+at 1341550 keyup 0D 1C
+at 1342000 keydown 20 39 20
+at 1342050 keyup 20 39
+at 1342500 keydown 0D 1C 0D
+at 1342550 keyup 0D 1C
+at 1343000 keydown 20 39 20
+at 1343050 keyup 20 39
+at 1343500 keydown 0D 1C 0D
+at 1343550 keyup 0D 1C
+at 1344000 keydown 20 39 20
+at 1344050 keyup 20 39
+at 1344500 keydown 0D 1C 0D
+at 1344550 keyup 0D 1C
+at 1345000 keydown 20 39 20
+at 1345050 keyup 20 39
+at 1345500 keydown 0D 1C 0D
+at 1345550 keyup 0D 1C
+at 1346000 keydown 20 39 20
+at 1346050 keyup 20 39
+at 1346500 keydown 0D 1C 0D
+at 1346550 keyup 0D 1C
+at 1347000 keydown 20 39 20
+at 1347050 keyup 20 39
+at 1347500 keydown 0D 1C 0D
+at 1347550 keyup 0D 1C
+at 1348000 keydown 20 39 20
+at 1348050 keyup 20 39
+at 1348500 keydown 0D 1C 0D
+at 1348550 keyup 0D 1C
+at 1349000 keydown 20 39 20
+at 1349050 keyup 20 39
+at 1349500 keydown 0D 1C 0D
+at 1349550 keyup 0D 1C
+at 1350000 keydown 20 39 20
+at 1350050 keyup 20 39
+at 1350500 keydown 0D 1C 0D
+at 1350550 keyup 0D 1C
+at 1351000 keydown 20 39 20
+at 1351050 keyup 20 39
+at 1351500 keydown 0D 1C 0D
+at 1351550 keyup 0D 1C
+at 1352000 keydown 20 39 20
+at 1352050 keyup 20 39
+at 1352500 keydown 0D 1C 0D
+at 1352550 keyup 0D 1C
+at 1353000 keydown 20 39 20
+at 1353050 keyup 20 39
+at 1353500 keydown 0D 1C 0D
+at 1353550 keyup 0D 1C
+at 1354000 keydown 20 39 20
+at 1354050 keyup 20 39
+at 1354500 keydown 0D 1C 0D
+at 1354550 keyup 0D 1C
+at 1355000 keydown 20 39 20
+at 1355050 keyup 20 39
+at 1355500 keydown 0D 1C 0D
+at 1355550 keyup 0D 1C
+at 1356000 keydown 20 39 20
+at 1356050 keyup 20 39
+at 1356500 keydown 0D 1C 0D
+at 1356550 keyup 0D 1C
+at 1357000 keydown 20 39 20
+at 1357050 keyup 20 39
+at 1357500 keydown 0D 1C 0D
+at 1357550 keyup 0D 1C
+at 1358000 keydown 20 39 20
+at 1358050 keyup 20 39
+at 1358500 keydown 0D 1C 0D
+at 1358550 keyup 0D 1C
+at 1359000 keydown 20 39 20
+at 1359050 keyup 20 39
+at 1359500 keydown 0D 1C 0D
+at 1359550 keyup 0D 1C
+at 1360000 keydown 20 39 20
+at 1360050 keyup 20 39
+at 1360500 keydown 0D 1C 0D
+at 1360550 keyup 0D 1C
+at 1361000 keydown 20 39 20
+at 1361050 keyup 20 39
+at 1361500 keydown 0D 1C 0D
+at 1361550 keyup 0D 1C
+at 1362000 keydown 20 39 20
+at 1362050 keyup 20 39
+at 1362500 keydown 0D 1C 0D
+at 1362550 keyup 0D 1C
+at 1363000 keydown 20 39 20
+at 1363050 keyup 20 39
+at 1363500 keydown 0D 1C 0D
+at 1363550 keyup 0D 1C
+at 1364000 keydown 20 39 20
+at 1364050 keyup 20 39
+at 1364500 keydown 0D 1C 0D
+at 1364550 keyup 0D 1C
+at 1365000 keydown 20 39 20
+at 1365050 keyup 20 39
+at 1365500 keydown 0D 1C 0D
+at 1365550 keyup 0D 1C
+at 1366000 keydown 20 39 20
+at 1366050 keyup 20 39
+at 1366500 keydown 0D 1C 0D
+at 1366550 keyup 0D 1C
+at 1367000 keydown 20 39 20
+at 1367050 keyup 20 39
+at 1367500 keydown 0D 1C 0D
+at 1367550 keyup 0D 1C
+at 1368000 keydown 20 39 20
+at 1368050 keyup 20 39
+at 1368500 keydown 0D 1C 0D
+at 1368550 keyup 0D 1C
+at 1369000 keydown 20 39 20
+at 1369050 keyup 20 39
+at 1369500 keydown 0D 1C 0D
+at 1369550 keyup 0D 1C
+at 1370000 keydown 20 39 20
+at 1370050 keyup 20 39
+at 1370500 keydown 0D 1C 0D
+at 1370550 keyup 0D 1C
+at 1371000 keydown 20 39 20
+at 1371050 keyup 20 39
+at 1371500 keydown 0D 1C 0D
+at 1371550 keyup 0D 1C
+at 1372000 keydown 20 39 20
+at 1372050 keyup 20 39
+at 1372500 keydown 0D 1C 0D
+at 1372550 keyup 0D 1C
+at 1373000 keydown 20 39 20
+at 1373050 keyup 20 39
+at 1373500 keydown 0D 1C 0D
+at 1373550 keyup 0D 1C
+at 1374000 keydown 20 39 20
+at 1374050 keyup 20 39
+at 1374500 keydown 0D 1C 0D
+at 1374550 keyup 0D 1C
+at 1375000 keydown 20 39 20
+at 1375050 keyup 20 39
+at 1375500 keydown 0D 1C 0D
+at 1375550 keyup 0D 1C
+at 1376000 keydown 20 39 20
+at 1376050 keyup 20 39
+at 1376500 keydown 0D 1C 0D
+at 1376550 keyup 0D 1C
+at 1377000 keydown 20 39 20
+at 1377050 keyup 20 39
+at 1377500 keydown 0D 1C 0D
+at 1377550 keyup 0D 1C
+at 1378000 keydown 20 39 20
+at 1378050 keyup 20 39
+at 1378500 keydown 0D 1C 0D
+at 1378550 keyup 0D 1C
+at 1379000 keydown 20 39 20
+at 1379050 keyup 20 39
+at 1379500 keydown 0D 1C 0D
+at 1379550 keyup 0D 1C
+at 1380000 keydown 20 39 20
+at 1380050 keyup 20 39
+at 1380500 keydown 0D 1C 0D
+at 1380550 keyup 0D 1C
+at 1381000 keydown 20 39 20
+at 1381050 keyup 20 39
+at 1381500 keydown 0D 1C 0D
+at 1381550 keyup 0D 1C
+at 1382000 keydown 20 39 20
+at 1382050 keyup 20 39
+at 1382500 keydown 0D 1C 0D
+at 1382550 keyup 0D 1C
+at 1383000 keydown 20 39 20
+at 1383050 keyup 20 39
+at 1383500 keydown 0D 1C 0D
+at 1383550 keyup 0D 1C
+at 1384000 keydown 20 39 20
+at 1384050 keyup 20 39
+at 1384500 keydown 0D 1C 0D
+at 1384550 keyup 0D 1C
+at 1385000 keydown 20 39 20
+at 1385050 keyup 20 39
+at 1385500 keydown 0D 1C 0D
+at 1385550 keyup 0D 1C
+at 1386000 keydown 20 39 20
+at 1386050 keyup 20 39
+at 1386500 keydown 0D 1C 0D
+at 1386550 keyup 0D 1C
+at 1387000 keydown 20 39 20
+at 1387050 keyup 20 39
+at 1387500 keydown 0D 1C 0D
+at 1387550 keyup 0D 1C
+at 1388000 keydown 20 39 20
+at 1388050 keyup 20 39
+at 1388500 keydown 0D 1C 0D
+at 1388550 keyup 0D 1C
+at 1389000 keydown 20 39 20
+at 1389050 keyup 20 39
+at 1389500 keydown 0D 1C 0D
+at 1389550 keyup 0D 1C
+at 1390000 keydown 20 39 20
+at 1390050 keyup 20 39
+at 1390500 keydown 0D 1C 0D
+at 1390550 keyup 0D 1C
+at 1391000 keydown 20 39 20
+at 1391050 keyup 20 39
+at 1391500 keydown 0D 1C 0D
+at 1391550 keyup 0D 1C
+at 1392000 keydown 20 39 20
+at 1392050 keyup 20 39
+at 1392500 keydown 0D 1C 0D
+at 1392550 keyup 0D 1C
+at 1393000 keydown 20 39 20
+at 1393050 keyup 20 39
+at 1393500 keydown 0D 1C 0D
+at 1393550 keyup 0D 1C
+at 1394000 keydown 20 39 20
+at 1394050 keyup 20 39
+at 1394500 keydown 0D 1C 0D
+at 1394550 keyup 0D 1C
+at 1395000 keydown 20 39 20
+at 1395050 keyup 20 39
+at 1395500 keydown 0D 1C 0D
+at 1395550 keyup 0D 1C
+at 1396000 keydown 20 39 20
+at 1396050 keyup 20 39
+at 1396500 keydown 0D 1C 0D
+at 1396550 keyup 0D 1C
+at 1397000 keydown 20 39 20
+at 1397050 keyup 20 39
+at 1397500 keydown 0D 1C 0D
+at 1397550 keyup 0D 1C
+at 1398000 keydown 20 39 20
+at 1398050 keyup 20 39
+at 1398500 keydown 0D 1C 0D
+at 1398550 keyup 0D 1C
+at 1399000 keydown 20 39 20
+at 1399050 keyup 20 39
+at 1399500 keydown 0D 1C 0D
+at 1399550 keyup 0D 1C
+at 1400000 keydown 20 39 20
+at 1400050 keyup 20 39
+at 1400500 keydown 0D 1C 0D
+at 1400550 keyup 0D 1C
+at 1401000 keydown 20 39 20
+at 1401050 keyup 20 39
+at 1401500 keydown 0D 1C 0D
+at 1401550 keyup 0D 1C
+at 1402000 keydown 20 39 20
+at 1402050 keyup 20 39
+at 1402500 keydown 0D 1C 0D
+at 1402550 keyup 0D 1C
+at 1403000 keydown 20 39 20
+at 1403050 keyup 20 39
+at 1403500 keydown 0D 1C 0D
+at 1403550 keyup 0D 1C
+at 1404000 keydown 20 39 20
+at 1404050 keyup 20 39
+at 1404500 keydown 0D 1C 0D
+at 1404550 keyup 0D 1C
+at 1405000 keydown 20 39 20
+at 1405050 keyup 20 39
+at 1405500 keydown 0D 1C 0D
+at 1405550 keyup 0D 1C
+at 1406000 keydown 20 39 20
+at 1406050 keyup 20 39
+at 1406500 keydown 0D 1C 0D
+at 1406550 keyup 0D 1C
+at 1407000 keydown 20 39 20
+at 1407050 keyup 20 39
+at 1407500 keydown 0D 1C 0D
+at 1407550 keyup 0D 1C
+at 1408000 keydown 20 39 20
+at 1408050 keyup 20 39
+at 1408500 keydown 0D 1C 0D
+at 1408550 keyup 0D 1C
+at 1409000 keydown 20 39 20
+at 1409050 keyup 20 39
+at 1409500 keydown 0D 1C 0D
+at 1409550 keyup 0D 1C
+at 1410000 keydown 20 39 20
+at 1410050 keyup 20 39
+at 1410500 keydown 0D 1C 0D
+at 1410550 keyup 0D 1C
+at 1411000 keydown 20 39 20
+at 1411050 keyup 20 39
+at 1411500 keydown 0D 1C 0D
+at 1411550 keyup 0D 1C
+at 1412000 keydown 20 39 20
+at 1412050 keyup 20 39
+at 1412500 keydown 0D 1C 0D
+at 1412550 keyup 0D 1C
+at 1413000 keydown 20 39 20
+at 1413050 keyup 20 39
+at 1413500 keydown 0D 1C 0D
+at 1413550 keyup 0D 1C
+at 1414000 keydown 20 39 20
+at 1414050 keyup 20 39
+at 1414500 keydown 0D 1C 0D
+at 1414550 keyup 0D 1C
+at 1415000 keydown 20 39 20
+at 1415050 keyup 20 39
+at 1415500 keydown 0D 1C 0D
+at 1415550 keyup 0D 1C
+at 1416000 keydown 20 39 20
+at 1416050 keyup 20 39
+at 1416500 keydown 0D 1C 0D
+at 1416550 keyup 0D 1C
+at 1417000 keydown 20 39 20
+at 1417050 keyup 20 39
+at 1417500 keydown 0D 1C 0D
+at 1417550 keyup 0D 1C
+at 1418000 keydown 20 39 20
+at 1418050 keyup 20 39
+at 1418500 keydown 0D 1C 0D
+at 1418550 keyup 0D 1C
+at 1419000 keydown 20 39 20
+at 1419050 keyup 20 39
+at 1419500 keydown 0D 1C 0D
+at 1419550 keyup 0D 1C
+at 1420000 keydown 20 39 20
+at 1420050 keyup 20 39
+at 1420500 keydown 0D 1C 0D
+at 1420550 keyup 0D 1C
+at 1421000 keydown 20 39 20
+at 1421050 keyup 20 39
+at 1421500 keydown 0D 1C 0D
+at 1421550 keyup 0D 1C
+at 1422000 keydown 20 39 20
+at 1422050 keyup 20 39
+at 1422500 keydown 0D 1C 0D
+at 1422550 keyup 0D 1C
+at 1423000 keydown 20 39 20
+at 1423050 keyup 20 39
+at 1423500 keydown 0D 1C 0D
+at 1423550 keyup 0D 1C
+at 1424000 keydown 20 39 20
+at 1424050 keyup 20 39
+at 1424500 keydown 0D 1C 0D
+at 1424550 keyup 0D 1C
+at 1425000 keydown 20 39 20
+at 1425050 keyup 20 39
+at 1425500 keydown 0D 1C 0D
+at 1425550 keyup 0D 1C
+at 1426000 keydown 20 39 20
+at 1426050 keyup 20 39
+at 1426500 keydown 0D 1C 0D
+at 1426550 keyup 0D 1C
+at 1427000 keydown 20 39 20
+at 1427050 keyup 20 39
+at 1427500 keydown 0D 1C 0D
+at 1427550 keyup 0D 1C
+at 1428000 keydown 20 39 20
+at 1428050 keyup 20 39
+at 1428500 keydown 0D 1C 0D
+at 1428550 keyup 0D 1C
+at 1429000 keydown 20 39 20
+at 1429050 keyup 20 39
+at 1429500 keydown 0D 1C 0D
+at 1429550 keyup 0D 1C
+at 1430000 keydown 20 39 20
+at 1430050 keyup 20 39
+at 1430500 keydown 0D 1C 0D
+at 1430550 keyup 0D 1C
+at 1431000 keydown 20 39 20
+at 1431050 keyup 20 39
+at 1431500 keydown 0D 1C 0D
+at 1431550 keyup 0D 1C
+at 1432000 keydown 20 39 20
+at 1432050 keyup 20 39
+at 1432500 keydown 0D 1C 0D
+at 1432550 keyup 0D 1C
+at 1433000 keydown 20 39 20
+at 1433050 keyup 20 39
+at 1433500 keydown 0D 1C 0D
+at 1433550 keyup 0D 1C
+at 1434000 keydown 20 39 20
+at 1434050 keyup 20 39
+at 1434500 keydown 0D 1C 0D
+at 1434550 keyup 0D 1C
+at 1435000 keydown 20 39 20
+at 1435050 keyup 20 39
+at 1435500 keydown 0D 1C 0D
+at 1435550 keyup 0D 1C
+at 1436000 keydown 20 39 20
+at 1436050 keyup 20 39
+at 1436500 keydown 0D 1C 0D
+at 1436550 keyup 0D 1C
+at 1437000 keydown 20 39 20
+at 1437050 keyup 20 39
+at 1437500 keydown 0D 1C 0D
+at 1437550 keyup 0D 1C
+at 1438000 keydown 20 39 20
+at 1438050 keyup 20 39
+at 1438500 keydown 0D 1C 0D
+at 1438550 keyup 0D 1C
+at 1439000 keydown 20 39 20
+at 1439050 keyup 20 39
+at 1439500 keydown 0D 1C 0D
+at 1439550 keyup 0D 1C
+at 1440000 keydown 20 39 20
+at 1440050 keyup 20 39
+at 1440500 keydown 0D 1C 0D
+at 1440550 keyup 0D 1C
+at 1441000 keydown 20 39 20
+at 1441050 keyup 20 39
+at 1441500 keydown 0D 1C 0D
+at 1441550 keyup 0D 1C
+at 1442000 keydown 20 39 20
+at 1442050 keyup 20 39
+at 1442500 keydown 0D 1C 0D
+at 1442550 keyup 0D 1C
+at 1443000 keydown 20 39 20
+at 1443050 keyup 20 39
+at 1443500 keydown 0D 1C 0D
+at 1443550 keyup 0D 1C
+at 1444000 keydown 20 39 20
+at 1444050 keyup 20 39
+at 1444500 keydown 0D 1C 0D
+at 1444550 keyup 0D 1C
+at 1445000 keydown 20 39 20
+at 1445050 keyup 20 39
+at 1445500 keydown 0D 1C 0D
+at 1445550 keyup 0D 1C
+at 1446000 keydown 20 39 20
+at 1446050 keyup 20 39
+at 1446500 keydown 0D 1C 0D
+at 1446550 keyup 0D 1C
+at 1447000 keydown 20 39 20
+at 1447050 keyup 20 39
+at 1447500 keydown 0D 1C 0D
+at 1447550 keyup 0D 1C
+at 1448000 keydown 20 39 20
+at 1448050 keyup 20 39
+at 1448500 keydown 0D 1C 0D
+at 1448550 keyup 0D 1C
+at 1449000 keydown 20 39 20
+at 1449050 keyup 20 39
+at 1449500 keydown 0D 1C 0D
+at 1449550 keyup 0D 1C
+at 1450000 keydown 20 39 20
+at 1450050 keyup 20 39
+at 1450500 keydown 0D 1C 0D
+at 1450550 keyup 0D 1C
+at 1451000 keydown 20 39 20
+at 1451050 keyup 20 39
+at 1451500 keydown 0D 1C 0D
+at 1451550 keyup 0D 1C
+at 1452000 keydown 20 39 20
+at 1452050 keyup 20 39
+at 1452500 keydown 0D 1C 0D
+at 1452550 keyup 0D 1C
+at 1453000 keydown 20 39 20
+at 1453050 keyup 20 39
+at 1453500 keydown 0D 1C 0D
+at 1453550 keyup 0D 1C
+at 1454000 keydown 20 39 20
+at 1454050 keyup 20 39
+at 1454500 keydown 0D 1C 0D
+at 1454550 keyup 0D 1C
+at 1455000 keydown 20 39 20
+at 1455050 keyup 20 39
+at 1455500 keydown 0D 1C 0D
+at 1455550 keyup 0D 1C
+at 1456000 keydown 20 39 20
+at 1456050 keyup 20 39
+at 1456500 keydown 0D 1C 0D
+at 1456550 keyup 0D 1C
+at 1457000 keydown 20 39 20
+at 1457050 keyup 20 39
+at 1457500 keydown 0D 1C 0D
+at 1457550 keyup 0D 1C
+at 1458000 keydown 20 39 20
+at 1458050 keyup 20 39
+at 1458500 keydown 0D 1C 0D
+at 1458550 keyup 0D 1C
+at 1459000 keydown 20 39 20
+at 1459050 keyup 20 39
+at 1459500 keydown 0D 1C 0D
+at 1459550 keyup 0D 1C
+at 1460000 keydown 20 39 20
+at 1460050 keyup 20 39
+at 1460500 keydown 0D 1C 0D
+at 1460550 keyup 0D 1C
+at 1461000 keydown 20 39 20
+at 1461050 keyup 20 39
+at 1461500 keydown 0D 1C 0D
+at 1461550 keyup 0D 1C
+at 1462000 keydown 20 39 20
+at 1462050 keyup 20 39
+at 1462500 keydown 0D 1C 0D
+at 1462550 keyup 0D 1C
+at 1463000 keydown 20 39 20
+at 1463050 keyup 20 39
+at 1463500 keydown 0D 1C 0D
+at 1463550 keyup 0D 1C
+at 1464000 keydown 20 39 20
+at 1464050 keyup 20 39
+at 1464500 keydown 0D 1C 0D
+at 1464550 keyup 0D 1C
+at 1465000 keydown 20 39 20
+at 1465050 keyup 20 39
+at 1465500 keydown 0D 1C 0D
+at 1465550 keyup 0D 1C
+at 1466000 keydown 20 39 20
+at 1466050 keyup 20 39
+at 1466500 keydown 0D 1C 0D
+at 1466550 keyup 0D 1C
+at 1467000 keydown 20 39 20
+at 1467050 keyup 20 39
+at 1467500 keydown 0D 1C 0D
+at 1467550 keyup 0D 1C
+at 1468000 keydown 20 39 20
+at 1468050 keyup 20 39
+at 1468500 keydown 0D 1C 0D
+at 1468550 keyup 0D 1C
+at 1469000 keydown 20 39 20
+at 1469050 keyup 20 39
+at 1469500 keydown 0D 1C 0D
+at 1469550 keyup 0D 1C
+at 1470000 keydown 20 39 20
+at 1470050 keyup 20 39
+at 1470500 keydown 0D 1C 0D
+at 1470550 keyup 0D 1C
+at 1471000 keydown 20 39 20
+at 1471050 keyup 20 39
+at 1471500 keydown 0D 1C 0D
+at 1471550 keyup 0D 1C
+at 1472000 keydown 20 39 20
+at 1472050 keyup 20 39
+at 1472500 keydown 0D 1C 0D
+at 1472550 keyup 0D 1C
+at 1473000 keydown 20 39 20
+at 1473050 keyup 20 39
+at 1473500 keydown 0D 1C 0D
+at 1473550 keyup 0D 1C
+at 1474000 keydown 20 39 20
+at 1474050 keyup 20 39
+at 1474500 keydown 0D 1C 0D
+at 1474550 keyup 0D 1C
+at 1475000 keydown 20 39 20
+at 1475050 keyup 20 39
+at 1475500 keydown 0D 1C 0D
+at 1475550 keyup 0D 1C
+at 1476000 keydown 20 39 20
+at 1476050 keyup 20 39
+at 1476500 keydown 0D 1C 0D
+at 1476550 keyup 0D 1C
+at 1477000 keydown 20 39 20
+at 1477050 keyup 20 39
+at 1477500 keydown 0D 1C 0D
+at 1477550 keyup 0D 1C
+at 1478000 keydown 20 39 20
+at 1478050 keyup 20 39
+at 1478500 keydown 0D 1C 0D
+at 1478550 keyup 0D 1C
+at 1479000 keydown 20 39 20
+at 1479050 keyup 20 39
+at 1479500 keydown 0D 1C 0D
+at 1479550 keyup 0D 1C
+at 1480000 keydown 20 39 20
+at 1480050 keyup 20 39
+at 1480500 keydown 0D 1C 0D
+at 1480550 keyup 0D 1C
+at 1481000 keydown 20 39 20
+at 1481050 keyup 20 39
+at 1481500 keydown 0D 1C 0D
+at 1481550 keyup 0D 1C
+at 1482000 keydown 20 39 20
+at 1482050 keyup 20 39
+at 1482500 keydown 0D 1C 0D
+at 1482550 keyup 0D 1C
+at 1483000 keydown 20 39 20
+at 1483050 keyup 20 39
+at 1483500 keydown 0D 1C 0D
+at 1483550 keyup 0D 1C
+at 1484000 keydown 20 39 20
+at 1484050 keyup 20 39
+at 1484500 keydown 0D 1C 0D
+at 1484550 keyup 0D 1C
+at 1485000 keydown 20 39 20
+at 1485050 keyup 20 39
+at 1485500 keydown 0D 1C 0D
+at 1485550 keyup 0D 1C
+at 1486000 keydown 20 39 20
+at 1486050 keyup 20 39
+at 1486500 keydown 0D 1C 0D
+at 1486550 keyup 0D 1C
+at 1487000 keydown 20 39 20
+at 1487050 keyup 20 39
+at 1487500 keydown 0D 1C 0D
+at 1487550 keyup 0D 1C
+at 1488000 keydown 20 39 20
+at 1488050 keyup 20 39
+at 1488500 keydown 0D 1C 0D
+at 1488550 keyup 0D 1C
+at 1489000 keydown 20 39 20
+at 1489050 keyup 20 39
+at 1489500 keydown 0D 1C 0D
+at 1489550 keyup 0D 1C
+at 1490000 keydown 20 39 20
+at 1490050 keyup 20 39
+at 1490500 keydown 0D 1C 0D
+at 1490550 keyup 0D 1C
+at 1491000 keydown 20 39 20
+at 1491050 keyup 20 39
+at 1491500 keydown 0D 1C 0D
+at 1491550 keyup 0D 1C
+at 1492000 keydown 20 39 20
+at 1492050 keyup 20 39
+at 1492500 keydown 0D 1C 0D
+at 1492550 keyup 0D 1C
+at 1493000 keydown 20 39 20
+at 1493050 keyup 20 39
+at 1493500 keydown 0D 1C 0D
+at 1493550 keyup 0D 1C
+at 1494000 keydown 20 39 20
+at 1494050 keyup 20 39
+at 1494500 keydown 0D 1C 0D
+at 1494550 keyup 0D 1C
+at 1495000 keydown 20 39 20
+at 1495050 keyup 20 39
+at 1495500 keydown 0D 1C 0D
+at 1495550 keyup 0D 1C
+at 1496000 keydown 20 39 20
+at 1496050 keyup 20 39
+at 1496500 keydown 0D 1C 0D
+at 1496550 keyup 0D 1C
+at 1497000 keydown 20 39 20
+at 1497050 keyup 20 39
+at 1497500 keydown 0D 1C 0D
+at 1497550 keyup 0D 1C
+at 1498000 keydown 20 39 20
+at 1498050 keyup 20 39
+at 1498500 keydown 0D 1C 0D
+at 1498550 keyup 0D 1C
+at 1499000 keydown 20 39 20
+at 1499050 keyup 20 39
+at 1499500 keydown 0D 1C 0D
+at 1499550 keyup 0D 1C

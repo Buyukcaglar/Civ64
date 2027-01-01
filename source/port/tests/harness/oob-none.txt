@@ -1,0 +1,1 @@
+# out-of-range allowlist with no sites (test.cmd: the stub core's oob mode must fail with it)

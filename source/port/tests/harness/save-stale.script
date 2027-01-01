@@ -1,0 +1,15 @@
+# Scenario S2b (phase 3b, prompt section 9): load CAE3540B.SAV and save over it at once (Ctrl+S,
+# both file dialogs answered CAE3540B.SAV).  The new image (14 281 bytes) is shorter than the file
+# (14 283), and CivSaveGame opens without O_TRUNC (10F8:0393), so the last 2 bytes stay: the stale
+# tail.  Run with --file-answer CAE3540B.SAV --file-answer CAE3540B.SAV; then load-stale.script.
+hwnd 2004
+at 22000 char 6C
+at 22500 char 0D
+# At about 23.2 s the map (0x2018), World Map and Status windows are open and the game waits for
+# orders.  Ctrl+S to the map window: ACCELERATOR 128 gives WM_COMMAND 101 (Save Game); the Save As
+# dialog is answered with the second --file-answer.
+hwnd 2018
+at 25000 keydown 11 1D
+at 25050 keydown 53 1F
+at 25100 keyup 53 1F
+at 25150 keyup 11 1D

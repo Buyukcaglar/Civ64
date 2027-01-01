@@ -1,0 +1,424 @@
+# Win7Port/tools/win7-imports.txt - the functions civ64.exe may import from Windows (dll!function).
+# Each one exists on Windows 7 SP1 x64 (checked 2026-10-24 against the functions' documented minimum
+# versions: all Windows XP, Vista or 7).  check_imports.py fails the build on any import not listed here:
+# check the new function's minimum Windows version before adding it, or route it through win7_compat.h.
+# Never add: GetDpiForWindow, AdjustWindowRectExForDpi, GetSystemMetricsForDpi, SystemParametersInfoForDpi
+# (user32, Windows 10 1607).
+# Added 2026-10-29 for the Options dialog of branch codex-graphics-ports (36 imports, all Windows 2000/XP
+# functions; SHGetPathFromIDListEx Vista).  comctl32 #410/#412/#413 are SetWindowSubclass, RemoveWindowSubclass
+# and DefSubclassProc (Windows XP), imported by ordinal; the system32 comctl32 5.82 that both manifests load
+# (no Common Controls 6 dependency) exports them, checked on Windows 11, not on a Windows 7 machine.
+# Added 2026-10-29 for the GameData ZIPs (a ZIP entry's MS-DOS time in the listing): DosDateTimeToFileTime and
+# LocalFileTimeToFileTime, both Windows 2000.
+# Added 2026-10-29 for the Options dialog's path tooltips (OPT-STATE-002): GetDlgCtrlID and lstrcmpiW, both
+# Windows 2000.
+# Added 2026-10-29 for the OS native game menu (OPT-DISPLAY-NATIVE-MENU, docs/native-menu-record.md): CreateMenu,
+# SetMenu, GetMenu, GetMenuItemInfoW, GetMenuBarInfo, EndMenu, SetTimer, KillTimer, GetWindowDC, MapWindowPoints
+# (user32) and GetTickCount (kernel32), all Windows 2000; DrawThemeTextEx (uxtheme), Windows Vista. The dark bar
+# that uses DrawThemeTextEx never draws on Windows 7 (no dark app mode there), but the import must resolve.
+# Added 2026-10-29 for the streaming audio source (OPT-AUDIO-IBM-04, port docs/dos-audio-ibm-record.md): CreateEventW,
+# CreateThread, InitializeCriticalSection, SetEvent and SetThreadPriority (kernel32), all Windows 2000/XP.
+# Added 2026-10-30 for libmt32emu (OPT-AUDIO-MT32-03, port third_party/README.md): MSVC 14.4x's C++ standard
+# library that its sources pull in (the iostreams' locale, the standard mutex): AcquireSRWLockExclusive,
+# ReleaseSRWLockExclusive, SleepConditionVariableSRW, WakeAllConditionVariable, CompareStringEx, GetLocaleInfoEx
+# and LCMapStringEx, all Windows Vista; DecodePointer, Windows XP SP2; FormatMessageA and GetTimeZoneInformation,
+# Windows 2000 (kernel32).
+# Added 2026-11-02 for the OS native game windows (OPT-DISPLAY-NATIVE-WINDOWS-01..05, port
+# docs/native-windows-record.md): ClientToScreen, EqualRect, GetForegroundWindow and IntersectRect (user32), all
+# Windows 2000.  In the same build, from other uncommitted port work (host_win32.c's font glyphs, win64's
+# civ64_locate.c and civ64_main.c): AddFontMemResourceEx, RemoveFontMemResourceEx, GetCharWidth32W, SetTextAlign
+# and TextOutW (gdi32), GetShortPathNameW and GlobalMemoryStatusEx (kernel32), all Windows 2000.
+# Added 2026-11-03 for the native game menu on the CIVILIZATION host window (NW-14, port
+# docs/native-windows-record.md 13): GetActiveWindow and SetActiveWindow (user32), both Windows 2000.
+# Added 2026-11-03 for the CIVILIZATION map window as the stage (NW-08, port docs/native-windows-record.md 14):
+# ExcludeClipRect, SetStretchBltMode and StretchBlt (gdi32), GetScrollBarInfo and ShowScrollBar (user32), all
+# Windows 2000.
+# Added 2026-11-03 for the OS native windows' titles, magnetic edges and themed scroll bars (NW-09, port
+# docs/native-windows-record.md 15): DwmGetColorizationColor and DwmGetWindowAttribute (dwmapi), IsAppThemed and
+# SetWindowThemeAttribute (uxtheme), all Windows Vista (IsAppThemed XP); UpdateLayeredWindow (user32), Windows 2000.
+# Added 2026-11-03 for the compact title strip of the OS native windows (NW-09b, port docs/native-windows-record.md
+# 15): CombineRgn, CreateRectRgn, CreateRectRgnIndirect, GetTextFaceW, GetTextMetricsW (gdi32), IsRectEmpty and
+# SetRectEmpty (user32), all Windows 2000.
+# Added 2026-11-04 for the Amiga and Atari ST panels as OS native windows (NW-10, port
+# docs/native-windows-record.md 16): MonitorFromRect (user32), Windows 2000.
+# Added 2026-11-05 for Modern's compose on several cores (MODERN-24, port docs/modern-performance.md 12,
+# platform/win32/host_par.inc): GetActiveProcessorCount (kernel32), Windows 7; GetEnvironmentVariableA
+# (kernel32, the CIV64_THREADS variable), Windows 2000.  The pool's CreateThread and SRW lock / condition
+# variable functions were already listed.  MODERN-23's speed log had added GetSystemTime and GetThreadTimes
+# (kernel32, host_win32.c), Windows 2000 and XP.
+# Added 2026-11-14 (found by MODERN-58's Win7 build; imported since MODERN-41..57): GetProcessAffinityMask
+# (Windows XP), WakeConditionVariable (Vista) and SHGetPathFromIDListW (Windows 2000; the mod kit's folder
+# picker, MODERN-57).
+# Added 2026-11-16 for the Save States (FORUM-63 state63, port docs/forum-63-record.md): CreateProcessW, OpenEventW,
+# FileTimeToSystemTime and SystemTimeToTzSpecificLocalTime (kernel32), AllowSetForegroundWindow and ModifyMenuW
+# (user32), all Windows 2000.
+advapi32.dll!RegGetValueW
+comctl32.dll!#410
+comctl32.dll!#412
+comctl32.dll!#413
+comctl32.dll!InitCommonControlsEx
+comdlg32.dll!GetOpenFileNameW
+dwmapi.dll!DwmGetColorizationColor
+dwmapi.dll!DwmGetWindowAttribute
+dwmapi.dll!DwmSetWindowAttribute
+gdi32.dll!AddFontMemResourceEx
+gdi32.dll!BitBlt
+gdi32.dll!CombineRgn
+gdi32.dll!CreateBitmap
+gdi32.dll!CreateCompatibleBitmap
+gdi32.dll!CreateCompatibleDC
+gdi32.dll!CreateDIBSection
+gdi32.dll!CreateFontIndirectW
+gdi32.dll!CreateFontW
+gdi32.dll!CreatePen
+gdi32.dll!CreateRectRgn
+gdi32.dll!CreateRectRgnIndirect
+gdi32.dll!CreateRoundRectRgn
+gdi32.dll!CreateSolidBrush
+gdi32.dll!DeleteDC
+gdi32.dll!DeleteObject
+gdi32.dll!Ellipse
+gdi32.dll!EnumFontFamiliesExW
+gdi32.dll!ExcludeClipRect
+gdi32.dll!ExtCreatePen
+gdi32.dll!ExtSelectClipRgn
+gdi32.dll!GdiFlush
+gdi32.dll!GetCharWidth32W
+gdi32.dll!GetDeviceCaps
+gdi32.dll!GetStockObject
+gdi32.dll!GetTextExtentPoint32W
+gdi32.dll!GetTextFaceW
+gdi32.dll!GetTextMetricsW
+gdi32.dll!LineTo
+gdi32.dll!MoveToEx
+gdi32.dll!PolyBezier
+gdi32.dll!Polyline
+gdi32.dll!Rectangle
+gdi32.dll!RemoveFontMemResourceEx
+gdi32.dll!RestoreDC
+gdi32.dll!RoundRect
+gdi32.dll!SaveDC
+gdi32.dll!SelectObject
+gdi32.dll!SetBkColor
+gdi32.dll!SetBkMode
+gdi32.dll!SetStretchBltMode
+gdi32.dll!SetTextAlign
+gdi32.dll!SetTextColor
+gdi32.dll!StretchBlt
+gdi32.dll!TextOutW
+kernel32.dll!AcquireSRWLockExclusive
+kernel32.dll!CloseHandle
+kernel32.dll!CompareStringEx
+kernel32.dll!CompareStringOrdinal
+kernel32.dll!CompareStringW
+kernel32.dll!CopyFileExW
+kernel32.dll!CreateDirectoryW
+kernel32.dll!CreateEventW
+kernel32.dll!CreateFileMappingW
+kernel32.dll!CreateFileW
+kernel32.dll!CreateMutexW
+kernel32.dll!CreateProcessW
+kernel32.dll!CreateThread
+kernel32.dll!CreateWaitableTimerExW
+kernel32.dll!DecodePointer
+kernel32.dll!DeleteCriticalSection
+kernel32.dll!DeleteFileW
+kernel32.dll!DosDateTimeToFileTime
+kernel32.dll!EncodePointer
+kernel32.dll!EnterCriticalSection
+kernel32.dll!EnumSystemLocalesW
+kernel32.dll!ExitProcess
+kernel32.dll!FindClose
+kernel32.dll!FindFirstFileExW
+kernel32.dll!FindFirstFileW
+kernel32.dll!FileTimeToSystemTime
+kernel32.dll!FindNextFileW
+kernel32.dll!FindResourceW
+kernel32.dll!FlsAlloc
+kernel32.dll!FlsFree
+kernel32.dll!FlsGetValue
+kernel32.dll!FlsSetValue
+kernel32.dll!FlushFileBuffers
+kernel32.dll!FormatMessageA
+kernel32.dll!FreeEnvironmentStringsW
+kernel32.dll!FreeLibrary
+kernel32.dll!GetACP
+kernel32.dll!GetActiveProcessorCount
+kernel32.dll!GetCPInfo
+kernel32.dll!GetCommandLineA
+kernel32.dll!GetCommandLineW
+kernel32.dll!GetConsoleMode
+kernel32.dll!GetConsoleOutputCP
+kernel32.dll!GetCurrentProcess
+kernel32.dll!GetCurrentProcessId
+kernel32.dll!GetCurrentThread
+kernel32.dll!GetCurrentThreadId
+kernel32.dll!GetDateFormatW
+kernel32.dll!GetEnvironmentStringsW
+kernel32.dll!GetEnvironmentVariableA
+kernel32.dll!GetEnvironmentVariableW
+kernel32.dll!GetFileAttributesW
+kernel32.dll!GetFileInformationByHandle
+kernel32.dll!GetFileSizeEx
+kernel32.dll!GetFileType
+kernel32.dll!GetFinalPathNameByHandleW
+kernel32.dll!GetFullPathNameW
+kernel32.dll!GetLastError
+kernel32.dll!GetLocalTime
+kernel32.dll!GetLocaleInfoEx
+kernel32.dll!GetLocaleInfoW
+kernel32.dll!GetModuleFileNameW
+kernel32.dll!GetModuleHandleExW
+kernel32.dll!GetModuleHandleW
+kernel32.dll!GetOEMCP
+kernel32.dll!GetProcAddress
+kernel32.dll!GetProcessAffinityMask
+kernel32.dll!GetProcessHeap
+kernel32.dll!GetProcessTimes
+kernel32.dll!GetShortPathNameW
+kernel32.dll!GetStartupInfoW
+kernel32.dll!GetStdHandle
+kernel32.dll!GetStringTypeW
+kernel32.dll!GetSystemTime
+kernel32.dll!GetSystemTimeAsFileTime
+kernel32.dll!GetTempPathW
+kernel32.dll!GetThreadTimes
+kernel32.dll!GetTickCount
+kernel32.dll!GetTickCount64
+kernel32.dll!GetTimeFormatW
+kernel32.dll!GetTimeZoneInformation
+kernel32.dll!GetUserDefaultLCID
+kernel32.dll!GetWindowsDirectoryW
+kernel32.dll!GlobalMemoryStatusEx
+kernel32.dll!HeapAlloc
+kernel32.dll!HeapFree
+kernel32.dll!HeapReAlloc
+kernel32.dll!HeapSize
+kernel32.dll!InitializeCriticalSection
+kernel32.dll!InitializeCriticalSectionAndSpinCount
+kernel32.dll!InitializeCriticalSectionEx
+kernel32.dll!InitializeSListHead
+kernel32.dll!InterlockedFlushSList
+kernel32.dll!InterlockedPushEntrySList
+kernel32.dll!IsDebuggerPresent
+kernel32.dll!IsProcessorFeaturePresent
+kernel32.dll!IsThreadAFiber
+kernel32.dll!IsValidCodePage
+kernel32.dll!IsValidLocale
+kernel32.dll!LCMapStringEx
+kernel32.dll!LCMapStringW
+kernel32.dll!LeaveCriticalSection
+kernel32.dll!LoadLibraryExW
+kernel32.dll!LoadResource
+kernel32.dll!LocalFileTimeToFileTime
+kernel32.dll!LocalFree
+kernel32.dll!LockResource
+kernel32.dll!MapViewOfFile
+kernel32.dll!MoveFileExW
+kernel32.dll!MulDiv
+kernel32.dll!MultiByteToWideChar
+kernel32.dll!OpenFileMappingW
+kernel32.dll!OpenEventW
+kernel32.dll!OpenProcess
+kernel32.dll!OutputDebugStringA
+kernel32.dll!OutputDebugStringW
+kernel32.dll!QueryFullProcessImageNameW
+kernel32.dll!QueryPerformanceCounter
+kernel32.dll!QueryPerformanceFrequency
+kernel32.dll!RaiseException
+kernel32.dll!ReadConsoleW
+kernel32.dll!ReadFile
+kernel32.dll!ReleaseSRWLockExclusive
+kernel32.dll!RemoveDirectoryW
+kernel32.dll!RtlCaptureContext
+kernel32.dll!RtlLookupFunctionEntry
+kernel32.dll!RtlPcToFileHeader
+kernel32.dll!RtlUnwind
+kernel32.dll!RtlUnwindEx
+kernel32.dll!RtlVirtualUnwind
+kernel32.dll!SetConsoleCtrlHandler
+kernel32.dll!SetEndOfFile
+kernel32.dll!SetEnvironmentVariableW
+kernel32.dll!SetEvent
+kernel32.dll!SetFileAttributesW
+kernel32.dll!SetFilePointerEx
+kernel32.dll!SetLastError
+kernel32.dll!SetStdHandle
+kernel32.dll!SetThreadPriority
+kernel32.dll!SetUnhandledExceptionFilter
+kernel32.dll!SetWaitableTimer
+kernel32.dll!SizeofResource
+kernel32.dll!Sleep
+kernel32.dll!SleepConditionVariableSRW
+kernel32.dll!SystemTimeToTzSpecificLocalTime
+kernel32.dll!TerminateProcess
+kernel32.dll!TlsAlloc
+kernel32.dll!TlsFree
+kernel32.dll!TlsGetValue
+kernel32.dll!TlsSetValue
+kernel32.dll!UnhandledExceptionFilter
+kernel32.dll!UnmapViewOfFile
+kernel32.dll!VirtualProtect
+kernel32.dll!WaitForSingleObject
+kernel32.dll!WakeAllConditionVariable
+kernel32.dll!WakeConditionVariable
+kernel32.dll!WideCharToMultiByte
+kernel32.dll!WriteConsoleW
+kernel32.dll!WriteFile
+kernel32.dll!lstrcmpW
+kernel32.dll!lstrcmpiW
+kernel32.dll!lstrlenW
+msimg32.dll!AlphaBlend
+ole32.dll!CoCreateInstance
+ole32.dll!CoInitializeEx
+ole32.dll!CoTaskMemFree
+ole32.dll!CoUninitialize
+shell32.dll!CommandLineToArgvW
+shell32.dll!SHBrowseForFolderW
+shell32.dll!SHGetKnownFolderPath
+shell32.dll!SHGetPathFromIDListEx
+shell32.dll!SHGetPathFromIDListW
+shell32.dll!ShellExecuteW
+user32.dll!AdjustWindowRectEx
+user32.dll!AllowSetForegroundWindow
+user32.dll!AppendMenuW
+user32.dll!BeginPaint
+user32.dll!CheckMenuItem
+user32.dll!CheckMenuRadioItem
+user32.dll!ClientToScreen
+user32.dll!CreateDialogIndirectParamW
+user32.dll!CreateIconFromResourceEx
+user32.dll!CreateIconIndirect
+user32.dll!CreateMenu
+user32.dll!CreatePopupMenu
+user32.dll!CreateWindowExW
+user32.dll!DefWindowProcW
+user32.dll!DeleteMenu
+user32.dll!DestroyCursor
+user32.dll!DestroyIcon
+user32.dll!DestroyMenu
+user32.dll!DestroyWindow
+user32.dll!DialogBoxIndirectParamW
+user32.dll!DispatchMessageW
+user32.dll!DrawFocusRect
+user32.dll!DrawFrameControl
+user32.dll!DrawTextW
+user32.dll!EnableMenuItem
+user32.dll!EnableWindow
+user32.dll!EndDialog
+user32.dll!EndMenu
+user32.dll!EndPaint
+user32.dll!EnumDisplayMonitors
+user32.dll!EnumDisplaySettingsW
+user32.dll!EnumWindows
+user32.dll!EqualRect
+user32.dll!FillRect
+user32.dll!FrameRect
+user32.dll!GetActiveWindow
+user32.dll!GetCapture
+user32.dll!GetClassNameW
+user32.dll!GetClientRect
+user32.dll!GetCursorPos
+user32.dll!GetDC
+user32.dll!GetDlgCtrlID
+user32.dll!GetDlgItem
+user32.dll!GetDlgItemTextW
+user32.dll!GetFocus
+user32.dll!GetForegroundWindow
+user32.dll!GetKeyState
+user32.dll!GetLastActivePopup
+user32.dll!GetMenu
+user32.dll!GetMenuBarInfo
+user32.dll!GetMenuItemCount
+user32.dll!GetMenuItemInfoW
+user32.dll!GetMenuState
+user32.dll!GetMessageTime
+user32.dll!GetMonitorInfoW
+user32.dll!GetScrollBarInfo
+user32.dll!GetScrollInfo
+user32.dll!GetSysColor
+user32.dll!GetSysColorBrush
+user32.dll!GetSystemMenu
+user32.dll!GetSystemMetrics
+user32.dll!GetWindow
+user32.dll!GetWindowDC
+user32.dll!GetWindowLongPtrW
+user32.dll!GetWindowPlacement
+user32.dll!GetWindowRect
+user32.dll!GetWindowTextW
+user32.dll!GetWindowThreadProcessId
+user32.dll!InflateRect
+user32.dll!IntersectRect
+user32.dll!InvalidateRect
+user32.dll!IsIconic
+user32.dll!IsRectEmpty
+user32.dll!IsWindowEnabled
+user32.dll!IsWindowVisible
+user32.dll!KillTimer
+user32.dll!LoadCursorW
+user32.dll!LoadIconW
+user32.dll!LoadImageW
+user32.dll!MapDialogRect
+user32.dll!MapWindowPoints
+user32.dll!MessageBeep
+user32.dll!MessageBoxW
+user32.dll!ModifyMenuW
+user32.dll!MonitorFromPoint
+user32.dll!MonitorFromRect
+user32.dll!MonitorFromWindow
+user32.dll!MsgWaitForMultipleObjects
+user32.dll!OffsetRect
+user32.dll!PeekMessageW
+user32.dll!PostMessageW
+user32.dll!PtInRect
+user32.dll!RedrawWindow
+user32.dll!RegisterClassExW
+user32.dll!ReleaseCapture
+user32.dll!ReleaseDC
+user32.dll!ScreenToClient
+user32.dll!SendDlgItemMessageW
+user32.dll!SendMessageW
+user32.dll!SetActiveWindow
+user32.dll!SetCapture
+user32.dll!SetCursor
+user32.dll!SetDlgItemTextW
+user32.dll!SetFocus
+user32.dll!SetForegroundWindow
+user32.dll!SetMenu
+user32.dll!SetMenuDefaultItem
+user32.dll!SetMenuItemInfoW
+user32.dll!SetRect
+user32.dll!SetRectEmpty
+user32.dll!SetScrollInfo
+user32.dll!SetTimer
+user32.dll!SetWindowLongPtrW
+user32.dll!SetWindowPlacement
+user32.dll!SetWindowPos
+user32.dll!SetWindowTextW
+user32.dll!ShowScrollBar
+user32.dll!ShowWindow
+user32.dll!ShowWindowAsync
+user32.dll!SystemParametersInfoW
+user32.dll!TrackMouseEvent
+user32.dll!TranslateMessage
+user32.dll!UpdateLayeredWindow
+user32.dll!UpdateWindow
+user32.dll!WindowFromPoint
+uxtheme.dll!CloseThemeData
+uxtheme.dll!DrawThemeBackground
+uxtheme.dll!DrawThemeTextEx
+uxtheme.dll!IsAppThemed
+uxtheme.dll!OpenThemeData
+uxtheme.dll!SetWindowTheme
+uxtheme.dll!SetWindowThemeAttribute
+winmm.dll!PlaySoundW
+winmm.dll!timeBeginPeriod
+winmm.dll!timeEndPeriod
+winmm.dll!waveOutClose
+winmm.dll!waveOutOpen
+winmm.dll!waveOutPause
+winmm.dll!waveOutPrepareHeader
+winmm.dll!waveOutReset
+winmm.dll!waveOutRestart
+winmm.dll!waveOutUnprepareHeader
+winmm.dll!waveOutWrite

@@ -1,0 +1,134 @@
+#                      features.map - how features.py recognises each docs/FEATURES.md row in the event trace
+#                      (harness.c "the event trace"; features.py's docstring gives the line format).  Rows are named
+#                      after FEATURES.md: title.*, dialog.N, cmd.N, screen.*.  Marks (mark NAME) are statement
+#                      markers given to the harness by tests/harness/features.marks.
+
+#                      ---- Title menu, intro and Birth ----------------------------------------------------------------
+title.intro            sound OPENING.WAV
+title.menu             dialog 139
+title.new-game         mark new-game
+title.load             mark load-game
+title.earth            mark earth
+title.customize        dialog 143
+title.hall-of-fame     mark hall-of-fame
+title.quit             mark quit
+title.birth            mark birth
+
+#                      ---- Dialog templates opened by the game -----------------------------------------------------------
+dialog.129             dialog 129
+dialog.130             dialog 130
+dialog.131             dialog 131
+dialog.135             dialog 135
+dialog.136             dialog 136
+dialog.137             dialog 137
+dialog.139             dialog 139
+dialog.140             dialog 140
+dialog.141             dialog 141
+dialog.142             dialog 142
+dialog.143             dialog 143
+dialog.144             dialog 144
+dialog.145             dialog 145
+dialog.146             dialog 146
+dialog.147             dialog 147
+dialog.148             dialog 148
+dialog.149             dialog 149
+dialog.151             dialog 151
+dialog.666             dialog 666
+
+#                      ---- MENU 128 and ACCELERATOR 128 ----------------------------------------------------------------
+cmd.101                command 101
+cmd.102                command 102
+cmd.103                command 103
+cmd.104                command 104
+cmd.105                command 105
+cmd.106                command 106
+cmd.107                command 107
+cmd.108                command 108
+cmd.109                command 109
+cmd.110                command 110
+cmd.111                command 111
+cmd.112                command 112
+cmd.113                command 113
+cmd.114                command 114
+cmd.115                command 115
+cmd.201                command 201
+cmd.202                command 202
+cmd.203                command 203
+cmd.204                command 204
+cmd.205                command 205
+cmd.207                command 207
+cmd.208                command 208
+cmd.301                command 301
+cmd.302                command 302
+cmd.303                command 303
+cmd.304                command 304
+cmd.305                command 305
+cmd.306                command 306
+cmd.307                command 307
+cmd.308                command 308
+cmd.309                command 309
+cmd.310                command 310
+cmd.311                command 311
+cmd.312                command 312
+cmd.313                command 313
+cmd.315                command 315
+cmd.316                command 316
+cmd.318                command 318
+cmd.401                command 401
+cmd.402                command 402
+cmd.403                command 403
+cmd.404                command 404
+cmd.405                command 405
+cmd.406                command 406
+cmd.501                command 501
+cmd.502                command 502
+cmd.503                command 503
+cmd.504                command 504
+cmd.505                command 505
+cmd.506                command 506
+cmd.601                command 601
+cmd.602                command 602
+cmd.603                command 603
+cmd.604                command 604
+cmd.605                command 605
+cmd.606                command 606
+cmd.701                command 701
+cmd.702                command 702
+cmd.703                command 703
+cmd.704                command 704
+cmd.705                command 705
+cmd.706                command 706
+cmd.707                command 707
+cmd.708                command 708
+cmd.709                command 709
+cmd.801                command 801
+cmd.803                command 803
+
+#                      ---- Windows, screens and effects -----------------------------------------------------------------
+screen.map             window CIVILIZATION
+screen.city            mark city-screen
+screen.advisors        command 401
+screen.advisors        command 402
+screen.advisors        command 403
+screen.advisors        command 404
+screen.advisors        command 405
+screen.advisors        command 406
+screen.advisors        command 501
+screen.advisors        command 502
+screen.advisors        command 503
+screen.advisors        command 505
+screen.civilopedia     command 601
+screen.civilopedia     command 602
+screen.civilopedia     command 603
+screen.civilopedia     command 604
+screen.civilopedia     command 605
+screen.civilopedia     command 606
+screen.diplomacy       dialog 142
+screen.newspaper       mark newspaper
+screen.spaceship       mark spaceship
+screen.replay          mark replay
+screen.palace          mark palace
+screen.hall-of-fame    mark hall-of-fame
+screen.end-game        mark end-game
+screen.palette         mark palette-cycle
+screen.sound           sound OPENING.WAV

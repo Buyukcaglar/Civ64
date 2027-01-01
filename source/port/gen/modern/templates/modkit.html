@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>civ64 Modern mod kit</title>
+<style>
+:root{--bg:#f4f1ea;--fg:#1d1b18;--muted:#6b655c;--card:#fffdf8;--line:#d9d2c4;--accent:#1f6f6b;--warn:#a35a00;
+--err:#b0262c;--ok:#2d7a3a;--chip:#ebe5d8;--shadow:0 1px 2px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e9e6df;--muted:#9a958c;--card:#1f2226;--line:#33373d;
+--accent:#5cc2b9;--warn:#f0a040;--err:#ff6b6b;--ok:#6bcf7f;--chip:#2a2e33;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+header{padding:20px 24px 8px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:18px;margin:0 0 10px}
+p{margin:6px 0}
+main{padding:0 24px 40px;max-width:1500px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0;
+box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=search],select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:7px;
+background:var(--bg);color:var(--fg)}
+input[type=search]{min-width:260px;flex:1}
+button,.btn{font:inherit;padding:7px 14px;border-radius:7px;border:1px solid var(--accent);background:var(--accent);
+color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+#drop{border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;margin:10px 0}
+#drop.over{border-color:var(--accent)}
+.counts{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
+.count{padding:6px 12px;border-radius:7px;background:var(--chip)}
+.count b{font-size:18px}
+.e{color:var(--err)}.w{color:var(--warn)}.o{color:var(--ok)}
+details{margin:6px 0}
+summary{cursor:pointer;font-weight:600}
+ul.msgs{margin:6px 0 6px 18px;padding:0;max-height:340px;overflow:auto}
+ul.msgs li{margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--chip);border-radius:4px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--ok)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:12px}
+.card{border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--bg);display:flex;flex-direction:column;
+gap:6px;min-width:0}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pic{background:repeating-conic-gradient(var(--chip) 0 25%,transparent 0 50%) 0 0/16px 16px;border:1px solid var(--line);
+border-radius:6px;height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.pic img{max-width:100%;max-height:100%;image-rendering:pixelated;cursor:zoom-in}
+.pic .lab{position:absolute;left:4px;top:2px;font-size:11px;color:var(--muted);background:var(--bg);padding:0 4px;
+border-radius:3px}
+.pic .none{font-size:12px;color:var(--muted);padding:6px;text-align:center}
+.name{font-weight:600}
+.id{font:12px ui-monospace,Consolas,monospace;color:var(--muted);word-break:break-all}
+.desc{font-size:13px}
+.meta{font-size:12px;color:var(--muted)}
+.meta code{font:12px ui-monospace,Consolas,monospace;color:var(--fg);word-break:break-all}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:var(--chip);margin-right:4px}
+.badge.ok{background:var(--ok);color:#fff}.badge.missing{background:var(--warn);color:#fff}
+.badge.problem{background:var(--err);color:#fff}.badge.opt{background:var(--chip)}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px}
+#more{margin:14px auto;display:block}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;z-index:9}
+#zoom[hidden]{display:none}
+#zoom img{max-width:94vw;max-height:94vh;image-rendering:pixelated;background:#888}
+@media (max-width:600px){header,main{padding-left:16px;padding-right:16px}#grid{grid-template-columns:1fr}
+input[type=search]{min-width:0}}
+</style>
+</head>
+<body>
+<header>
+<h1>civ64 Modern mod kit</h1>
+<p class="muted">Everything a Modern graphics pack for civ64 can replace, with the Windows picture it stands for and
+where the game shows it, and a check for packs you make.</p>
+</header>
+<main>
+<section>
+<h2>How a Modern pack works</h2>
+<p>A pack is a folder or a ZIP with a <code>manifest.json</code> and PNG images (the format:
+<code>"format": "civ64-modern-pack", "version": 1</code>; sections <code>assets</code>, <code>terrain</code>,
+<code>glyphs</code>, <code>materials</code>, <code>chrome</code>, <code>cursors</code>, <code>exe</code>,
+<code>startup</code>, <code>rules</code>). Each item below names the section and key that replaces it and a file
+name you may use. Draw at the recommended size or larger; the game scales the art.</p>
+<p>The file names follow the folder layout every pack uses: <code>manifest.json</code> at the pack's root, each
+picture in the folder of its category there (<code>unit/</code>, <code>leader/</code>, <code>pedia/</code>,
+<code>city-view/</code> and so on, as the items name them), animation frames in <code>anim/</code>, the terrain
+sheet in <code>terrain/</code>, font atlases in <code>glyphs/</code>, and <code>chrome/</code>, <code>cursors/</code>,
+<code>exe/</code>, <code>startup/</code> and <code>style/</code> for those sections. The manifest names every file,
+so other paths work too.</p>
+<p><b>Nothing is required.</b> Whatever your pack leaves out, civ64 draws with the Windows original, so a pack may
+replace a single unit. The check below lists what is missing as a warning, never as an error.</p>
+<p class="muted">The pictures here were made by civ64 from your own copy of the game: they are for your reference
+and are not to be shared. "Context" shows the item on a game screen; to collect more, show another screen in civ64
+and choose <i>Add screen to mod kit</i> in the window menu, then reload this page.</p>
+</section>
+
+<section id="check">
+<h2>Check a pack</h2>
+<div id="drop">Drop a pack's folder or ZIP here, or
+<label class="btn">Choose ZIP&hellip;<input id="zipin" type="file" accept=".zip" hidden></label>
+<label class="btn">Choose folder&hellip;<input id="dirin" type="file" webkitdirectory hidden></label></div>
+<div id="status" class="muted">No pack checked yet.</div>
+<div id="result"></div>
+</section>
+
+<section>
+<h2>Catalog</h2>
+<div class="row">
+<input id="q" type="search" placeholder="Search names, ids, descriptions">
+<select id="cat"><option value="">All categories</option></select>
+<select id="sec"><option value="">All sections</option></select>
+<select id="st"><option value="">All items</option><option value="need">Used by the game</option>
+<option value="opt">Optional or unused</option><option value="missing">Missing in the checked pack</option>
+<option value="ok">In the checked pack</option><option value="problem">With problems</option></select>
+</div>
+<p id="summary" class="muted"></p>
+<div id="grid"></div>
+<button id="more" class="ghost" hidden>Show more</button>
+</section>
+</main>
+<div id="zoom" hidden><img alt=""></div>
+<script>window.PKIT_CATALOG=/*PKIT_CATALOG*/;</script>
+<script id="pkit-validator">
+/* The pack check: pure functions, no page (tests run them in node).  A "file system" is
+ * {list(): [path], size(path), head(path, n) -> Promise<Uint8Array>, text(path) -> Promise<string>}. */
+var PKIT = (function () {
+  'use strict';
+  var SIG = [137, 80, 78, 71, 13, 10, 26, 10];
+  var EXTRA_OK = /(^|\/)(readme|license|licence|credits|changelog)[^/]*$|\.(md|txt|pdf|html?)$/i;
+  function norm(p) { return String(p).replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+/g, '/'); }
+  function safePath(p) {
+    if (typeof p !== 'string' || !p) return false;
+    var n = norm(p);
+    if (n.charAt(0) === '/' || /^[A-Za-z]:/.test(n)) return false;
+    return n.split('/').indexOf('..') < 0;
+  }
+  function u32(b, o) { return ((b[o] << 24) >>> 0) + (b[o + 1] << 16) + (b[o + 2] << 8) + b[o + 3]; }
+
+  /* a folder's files: [{path, size, slice(a, b) -> Blob-like with arrayBuffer()}] */
+  function listFS(files) {
+    var map = new Map();
+    files.forEach(function (f) { map.set(norm(f.path).toLowerCase(), f); });
+    return {
+      list: function () { return Array.from(map.values()).map(function (f) { return norm(f.path); }); },
+      has: function (p) { return map.has(norm(p).toLowerCase()); },
+      size: function (p) { var f = map.get(norm(p).toLowerCase()); return f ? f.size : -1; },
+      head: function (p, n) {
+        var f = map.get(norm(p).toLowerCase());
+        if (!f) return Promise.resolve(null);
+        return f.slice(0, n).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+      },
+      text: function (p) {
+        var f = map.get(norm(p).toLowerCase());
+        if (!f) return Promise.resolve(null);
+        return f.slice(0, f.size).arrayBuffer().then(function (b) { return new TextDecoder().decode(b); });
+      }
+    };
+  }
+
+  /* a ZIP (a Blob): its central directory (ZIP64 too); entries stored or deflated, read on demand */
+  function zipFS(blob) {
+    function rd(a, b) { return blob.slice(a, b).arrayBuffer().then(function (x) { return new Uint8Array(x); }); }
+    function le16(b, o) { return b[o] | (b[o + 1] << 8); }
+    function le32(b, o) { return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16)) + b[o + 3] * 16777216; }
+    function le64(b, o) { return le32(b, o) + le32(b, o + 4) * 4294967296; }
+    var size = blob.size, tailLen = Math.min(size, 65557 + 20);
+    return rd(size - tailLen, size).then(function (t) {
+      var i = -1, k;
+      for (k = t.length - 22; k >= 0; k--) if (le32(t, k) === 0x06054b50) { i = k; break; }
+      if (i < 0) throw new Error('not a ZIP file (no end of central directory)');
+      var count = le16(t, i + 10), cdSize = le32(t, i + 12), cdOff = le32(t, i + 16);
+      var p64 = function () {
+        if (i < 20 || le32(t, i - 20) !== 0x07064b50) return Promise.resolve();
+        var at = le64(t, i - 20 + 8);
+        return rd(at, at + 56).then(function (e) {
+          if (le32(e, 0) !== 0x06064b50) return;
+          count = le64(e, 32); cdSize = le64(e, 40); cdOff = le64(e, 48);
+        });
+      };
+      return p64().then(function () { return rd(cdOff, cdOff + cdSize); }).then(function (cd) {
+        var map = new Map(), o = 0, n;
+        for (n = 0; n < count && o + 46 <= cd.length; n++) {
+          if (le32(cd, o) !== 0x02014b50) throw new Error('a damaged central directory');
+          var method = le16(cd, o + 10), csize = le32(cd, o + 20), usize = le32(cd, o + 24);
+          var nl = le16(cd, o + 28), xl = le16(cd, o + 30), cl = le16(cd, o + 32), off = le32(cd, o + 42);
+          var name = new TextDecoder().decode(cd.subarray(o + 46, o + 46 + nl));
+          var x = o + 46 + nl, xe = x + xl;
+          while (x + 4 <= xe) {
+            var id = le16(cd, x), len = le16(cd, x + 2), q = x + 4;
+            if (id === 1) {
+              if (usize === 0xFFFFFFFF) { usize = le64(cd, q); q += 8; }
+              if (csize === 0xFFFFFFFF) { csize = le64(cd, q); q += 8; }
+              if (off === 0xFFFFFFFF) { off = le64(cd, q); q += 8; }
+            }
+            x += 4 + len;
+          }
+          if (!/\/$/.test(name)) map.set(norm(name).toLowerCase(), {path: norm(name), method: method, csize: csize,
+                                                                    size: usize, off: off});
+          o += 46 + nl + xl + cl;
+        }
+        function start(e) {
+          return rd(e.off, e.off + 30).then(function (h) { return e.off + 30 + le16(h, 26) + le16(h, 28); });
+        }
+        function stream(e, limit) {
+          return start(e).then(function (s) {
+            var part = blob.slice(s, s + e.csize);
+            if (e.method === 0) return part.slice(0, Math.min(limit, e.size)).arrayBuffer()
+              .then(function (b) { return new Uint8Array(b); });
+            if (e.method !== 8) throw new Error('compression method ' + e.method);
+            var rs = part.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+            var chunks = [], got = 0;
+            function pump() {
+              return rs.read().then(function (r) {
+                if (r.done) return;
+                chunks.push(r.value); got += r.value.length;
+                if (got >= limit) { rs.cancel().catch(function () {}); return; }
+                return pump();
+              });
+            }
+            return pump().then(function () {
+              var out = new Uint8Array(Math.min(got, limit)), at = 0;
+              chunks.forEach(function (c) { var m = Math.min(c.length, out.length - at); out.set(c.subarray(0, m), at); at += m; });
+              return out;
+            });
+          });
+        }
+        return {
+          list: function () { return Array.from(map.values()).map(function (e) { return e.path; }); },
+          has: function (p) { return map.has(norm(p).toLowerCase()); },
+          size: function (p) { var e = map.get(norm(p).toLowerCase()); return e ? e.size : -1; },
+          head: function (p, n) {
+            var e = map.get(norm(p).toLowerCase());
+            return e ? stream(e, n).catch(function () { return null; }) : Promise.resolve(null);
+          },
+          text: function (p) {
+            var e = map.get(norm(p).toLowerCase());
+            return e ? stream(e, e.size).then(function (b) { return new TextDecoder().decode(b); }) : Promise.resolve(null);
+          }
+        };
+      });
+    });
+  }
+
+  /* the check: {errors, warnings, infos (each [text]), status (Map id -> {s: ok|missing|problem, why}), cats} */
+  function validate(fs, catalog) {
+    var R = {errors: [], warnings: [], infos: [], status: new Map(), cats: {}, root: '', files: 0};
+    var items = catalog.items, byId = new Map();
+    items.forEach(function (it) { byId.set(it.id, it); });
+    var paths = fs.list();
+    R.files = paths.length;
+    var mans = paths.filter(function (p) { return /(^|\/)manifest\.json$/i.test(p); })
+      .sort(function (a, b) { return a.split('/').length - b.split('/').length || a.length - b.length; });
+    if (!mans.length) { R.errors.push('No manifest.json: civ64 does not take this as a Modern pack.'); return Promise.resolve(R); }
+    var root = mans[0].replace(/manifest\.json$/i, '');
+    R.root = root;
+    var used = new Set([mans[0].toLowerCase()]);
+    var dims = new Map();
+    function at(rel) { return root + norm(rel); }
+    function png(rel, where) {
+      /* -> Promise<{w,h}|null>: the file's size, or null with a warning */
+      if (!safePath(rel)) { R.warnings.push(where + ': "' + rel + '" is not a safe relative path; civ64 skips it.'); return Promise.resolve(null); }
+      var p = at(rel), key = p.toLowerCase();
+      used.add(key);
+      if (dims.has(key)) return dims.get(key);
+      var pr = fs.has(p) ? fs.head(p, 24).then(function (h) {
+        if (!h || h.length < 24) { R.warnings.push(where + ': ' + rel + ' cannot be read.'); return null; }
+        for (var i = 0; i < 8; i++) if (h[i] !== SIG[i]) { R.warnings.push(where + ': ' + rel + ' is not a PNG file.'); return null; }
+        if (String.fromCharCode(h[12], h[13], h[14], h[15]) !== 'IHDR') { R.warnings.push(where + ': ' + rel + ' is not a PNG file.'); return null; }
+        return {w: u32(h, 16), h: u32(h, 20)};
+      }) : Promise.resolve((R.warnings.push(where + ': the file ' + rel + ' is missing.'), null));
+      dims.set(key, pr);
+      return pr;
+    }
+    function exists(rel, where) {
+      if (!safePath(rel)) { R.warnings.push(where + ': "' + rel + '" is not a safe relative path; civ64 skips it.'); return false; }
+      used.add(at(rel).toLowerCase());
+      if (!fs.has(at(rel))) { R.warnings.push(where + ': the file ' + rel + ' is missing.'); return false; }
+      return true;
+    }
+    function mark(id, s, why) {
+      var o = R.status.get(id);
+      if (s === 'ok' || !o) R.status.set(id, {s: s, why: why || ''});
+    }
+    return fs.text(mans[0]).then(function (txt) {
+      var m;
+      try { m = JSON.parse(txt.replace(/^﻿/, '')); } catch (e) {
+        R.errors.push('manifest.json is not valid JSON (' + e.message + '): civ64 refuses the whole pack.'); return R;
+      }
+      if (!m || typeof m !== 'object' || Array.isArray(m)) { R.errors.push('manifest.json is not a JSON object: civ64 refuses the pack.'); return R; }
+      if (m.format !== 'civ64-modern-pack') R.errors.push('manifest.json\'s "format" is not "civ64-modern-pack": civ64 does not list it as a Modern pack.');
+      if (m.version !== 1) R.warnings.push('manifest.json\'s "version" is ' + JSON.stringify(m.version) + ', not 1: later fields may be ignored.');
+      var jobs = [];
+      function arr(name) {
+        var v = m[name];
+        if (v === undefined) return [];
+        if (!Array.isArray(v)) { R.warnings.push('"' + name + '" is not an array; civ64 ignores it.'); return []; }
+        return v;
+      }
+      /* ---- assets ---- */
+      var catPics = new Map();
+      items.forEach(function (it) {
+        if (it.s !== 'assets' || !it.r) return;
+        if (!catPics.has(it.pic)) catPics.set(it.pic, []);
+        catPics.get(it.pic).push(it);
+      });
+      function picSize(pic) {
+        var l = catPics.get(pic) || [], w = 0, h = 0;
+        l.forEach(function (it) { w = Math.max(w, it.r[0] + it.r[2]); h = Math.max(h, it.r[1] + it.r[3]); });
+        return w ? [w, h] : null;
+      }
+      arr('assets').forEach(function (a, i) {
+        var where = 'assets[' + i + ']' + (a && a.id ? ' (' + a.id + ')' : '');
+        if (!a || typeof a !== 'object') { R.warnings.push(where + ': not an object; skipped.'); return; }
+        if (typeof a.pic !== 'number') { R.warnings.push(where + ': no picture id "pic"; skipped.'); return; }
+        if (typeof a.file !== 'string') { R.warnings.push(where + ': no "file"; skipped.'); return; }
+        var whole = !(a.w > 0 && a.h > 0);   // as civ64 reads it: no rectangle, or a side of 0, is the whole picture
+        var rect = whole ? (function () { var s = picSize(a.pic); return s ? [0, 0, s[0], s[1]] : null; })() : [a.x, a.y, a.w, a.h];
+        var hits = (catPics.get(a.pic) || []).filter(function (it) {
+          return whole || (it.r[0] >= a.x && it.r[1] >= a.y && it.r[0] + it.r[2] <= a.x + a.w && it.r[1] + it.r[3] <= a.y + a.h);
+        });
+        if (!hits.length) R.infos.push(where + ': picture ' + a.pic + (whole ? '' : ' rectangle ' + rect.join(', ')) +
+                                       ' holds no rectangle of this catalog (drawn if the game draws there).');
+        jobs.push(png(a.file, where).then(function (d) {
+          if (!d) { hits.forEach(function (it) { mark(it.id, 'problem', where + ': its file cannot be used'); }); return; }
+          var ok = true, o = typeof a.overflow === 'number' && !whole ? a.overflow : 0;
+          if (rect) {
+            var bw = rect[2] + 2 * o, bh = rect[3] + 2 * o, sx = a.scale_x !== undefined ? a.scale_x : a.scale,
+                sy = a.scale_y !== undefined ? a.scale_y : a.scale;
+            if (typeof sx === 'number' && typeof sy === 'number') {
+              var ew = Math.round(bw * sx), eh = Math.round(bh * sy);
+              if (Math.abs(ew - d.w) > Math.max(1, ew * 0.005) || Math.abs(eh - d.h) > Math.max(1, eh * 0.005)) {
+                R.warnings.push(where + ': ' + a.file + ' is ' + d.w + ' x ' + d.h + ', its scale gives ' + ew + ' x ' + eh + '.');
+                ok = false;
+              }
+            } else {
+              var fx = d.w / bw, fy = d.h / bh;
+              if (Math.abs(fx - fy) > 0.02 * Math.max(fx, fy)) {
+                R.warnings.push(where + ': ' + a.file + ' (' + d.w + ' x ' + d.h + ') does not keep the rectangle\'s shape (' +
+                                bw + ' x ' + bh + '); give scale_x and scale_y if that is meant.');
+                ok = false;
+              } else if (fx < 1) {
+                R.infos.push(where + ': ' + a.file + ' is smaller than the original rectangle.');
+              }
+            }
+          }
+          hits.forEach(function (it) { mark(it.id, 'ok', ok ? '' : where + ': see its size warning'); });
+        }));
+        if (typeof a.tint === 'string') jobs.push(Promise.all([png(a.file, where), png(a.tint, where + ' tint')]).then(function (x) {
+          if (x[0] && x[1] && (x[0].w !== x[1].w || x[0].h !== x[1].h)) R.warnings.push(where + ': the tint mask is not the image\'s size.');
+        }));
+        if (a.frames && Array.isArray(a.frames.files)) a.frames.files.forEach(function (f) { jobs.push(png(f, where + ' frame')); });
+      });
+      /* ---- terrain ---- */
+      if (m.terrain !== undefined) {
+        var t = m.terrain, cell = typeof t.cell === 'number' && t.cell > 0 ? t.cell : 128;
+        if (typeof t.sheet === 'string') {
+          jobs.push(png(t.sheet, 'terrain.sheet').then(function (d) {
+            var tc = items.filter(function (it) { return it.s === 'terrain' && it.cell; });
+            if (!d) { tc.forEach(function (it) { mark(it.id, 'problem', 'the terrain sheet cannot be used'); }); return; }
+            if (d.w !== 16 * cell || d.h !== 15 * cell) R.warnings.push('terrain.sheet is ' + d.w + ' x ' + d.h + '; with cell ' + cell +
+              ' it must be ' + 16 * cell + ' x ' + 15 * cell + ' (16 columns, 15 rows), or the squares are read from the wrong places.');
+            tc.forEach(function (it) { mark(it.id, 'ok'); });
+          }));
+        } else R.warnings.push('terrain: no "sheet"; the map squares show the Windows terrain.');
+        (Array.isArray(t.animated) ? t.animated : []).forEach(function (an, i) {
+          var fl = an && an.frames && Array.isArray(an.frames.files) ? an.frames.files : [];
+          if (!fl.length) R.warnings.push('terrain.animated[' + i + ']: no frames; skipped.');
+          fl.forEach(function (f) { jobs.push(png(f, 'terrain.animated[' + i + ']')); });
+          if (fl.length) mark('terrain/water-frames', 'ok');
+        });
+        (Array.isArray(t.overrides) ? t.overrides : []).forEach(function (ov, i) {
+          if (ov && typeof ov.file === 'string') jobs.push(png(ov.file, 'terrain.overrides[' + i + ']'));
+        });
+      }
+      /* ---- glyphs, materials, chrome, cursors, exe ---- */
+      arr('glyphs').forEach(function (g, i) {
+        var where = 'glyphs[' + i + ']' + (g && g.face ? ' (' + g.face + ')' : '');
+        if (!g || typeof g.face !== 'string') { R.warnings.push(where + ': no "face"; skipped.'); return; }
+        var ok = true;
+        if (typeof g.atlas === 'string') { jobs.push(png(g.atlas, where)); if (typeof g.cells === 'string') ok = exists(g.cells, where) && ok; }
+        else if (typeof g.font_file === 'string') ok = exists(g.font_file, where);
+        else { R.warnings.push(where + ': neither "atlas" nor "font_file"; skipped.'); return; }
+        items.forEach(function (it) { if (it.s === 'glyphs' && (g.face === '*' || it.f === g.face)) mark(it.id, ok ? 'ok' : 'problem', where); });
+        if (g.face !== '*' && !items.some(function (it) { return it.s === 'glyphs' && it.f === g.face; }) && !/^face\/\d+$/.test(g.face))
+          R.infos.push(where + ': no font of this catalog is named "' + g.face + '".');
+      });
+      arr('materials').forEach(function (mt, i) {
+        var where = 'materials[' + i + ']';
+        if (!mt || typeof mt.index !== 'number' || mt.index < 0 || mt.index > 255) { R.warnings.push(where + ': no palette index 0..255; skipped.'); return; }
+        if (typeof mt.file !== 'string') { R.warnings.push(where + ': no "file"; skipped.'); return; }
+        jobs.push(png(mt.file, where).then(function (d) {
+          items.forEach(function (it) { if (it.s === 'materials' && it.f === mt.index) mark(it.id, d ? 'ok' : 'problem', where); });
+        }));
+      });
+      var elements = new Set(items.filter(function (it) { return it.s === 'chrome'; }).map(function (it) { return it.f; }));
+      arr('chrome').forEach(function (c, i) {
+        var where = 'chrome[' + i + ']' + (c && c.element ? ' (' + c.element + ')' : '');
+        if (!c || typeof c.element !== 'string' || typeof c.file !== 'string') { R.warnings.push(where + ': no element or file; skipped.'); return; }
+        if (!elements.has(c.element)) R.warnings.push(where + ': civ64 has no chrome element "' + c.element + '".');
+        if (c.slice !== undefined && !(Array.isArray(c.slice) && c.slice.length === 4)) R.warnings.push(where + ': "slice" must be [left, top, right, bottom].');
+        jobs.push(png(c.file, where).then(function (d) { mark('chrome/' + c.element, d ? 'ok' : 'problem', where); }));
+      });
+      arr('cursors').forEach(function (c, i) {
+        var where = 'cursors[' + i + ']' + (c && c.cursor ? ' (' + c.cursor + ')' : '');
+        if (!c || typeof c.cursor !== 'string' || typeof c.file !== 'string') { R.warnings.push(where + ': no cursor or file; skipped.'); return; }
+        var hits = items.filter(function (it) { return it.s === 'cursors' && it.f === c.cursor; });
+        if (!hits.length) R.infos.push(where + ': no cursor of this catalog is named "' + c.cursor + '".');
+        jobs.push(png(c.file, where).then(function (d) { hits.forEach(function (it) { mark(it.id, d ? 'ok' : 'problem', where); }); }));
+        if (c.frames && Array.isArray(c.frames.files)) c.frames.files.forEach(function (f) { jobs.push(png(f, where + ' frame')); });
+      });
+      arr('exe').forEach(function (x, i) {
+        var where = 'exe[' + i + ']';
+        if (!x || typeof x.resource !== 'string' || typeof x.file !== 'string') { R.warnings.push(where + ': no resource or file; skipped.'); return; }
+        var hit = items.filter(function (it) { return it.s === 'exe' && it.f === x.resource; });
+        if (!hit.length) R.infos.push(where + ': civ64 never shows "' + x.resource + '" (only the icon).');
+        jobs.push(png(x.file, where).then(function (d) { hit.forEach(function (it) { mark(it.id, d ? 'ok' : 'problem', where); }); }));
+      });
+      /* ---- startup and the game style ---- */
+      if (m.startup !== undefined) {
+        var st = m.startup || {};
+        (Array.isArray(st.images) ? st.images : []).forEach(function (im, i) {
+          var where = 'startup.images[' + i + ']' + (im && im.role ? ' (' + im.role + ')' : '');
+          if (!im || typeof im.role !== 'string' || typeof im.file !== 'string') { R.warnings.push(where + ': no role or file; skipped.'); return; }
+          var hit = items.filter(function (it) { return it.s === 'startup' && it.f === im.role; });
+          if (!hit.length) R.infos.push(where + ': civ64 does not draw the role "' + im.role + '" (ignored).');
+          jobs.push(png(im.file, where).then(function (d) { hit.forEach(function (it) { mark(it.id, d ? 'ok' : 'problem', where); }); }));
+        });
+        (Array.isArray(st.fonts) ? st.fonts : []).forEach(function (f, i) {
+          var where = 'startup.fonts[' + i + ']';
+          if (!f || typeof f.px !== 'number' || typeof f.file !== 'string' || typeof f.cells !== 'string') { R.warnings.push(where + ': needs px, file and cells; skipped.'); return; }
+          var ok = exists(f.cells, where);
+          jobs.push(png(f.file, where).then(function (d) {
+            items.forEach(function (it) { if (it.s === 'startup' && it.f === f.px) mark(it.id, d && ok ? 'ok' : 'problem', where); });
+          }));
+        });
+      }
+      arr('rules').forEach(function (r, i) {
+        var where = 'rules[' + i + ']';
+        if (!r || typeof r.match !== 'object' || typeof r.file !== 'string') { R.warnings.push(where + ': needs "match" and "file"; skipped.'); return; }
+        jobs.push(png(r.file, where));
+      });
+      return Promise.all(jobs).then(function () {
+        /* the missing ones (warnings), the files nothing names (information), the summary */
+        var miss = {};
+        items.forEach(function (it) {
+          var c = R.cats[it.c] || (R.cats[it.c] = {need: 0, ok: 0, opt: 0, optok: 0});
+          var s = R.status.get(it.id);
+          if (!s) R.status.set(it.id, s = {s: 'missing', why: ''});
+          if (it.k) { c.need++; if (s.s === 'ok') c.ok++; else (miss[it.c] = miss[it.c] || []).push(it); }
+          else { c.opt++; if (s.s === 'ok') c.optok++; }
+        });
+        Object.keys(miss).forEach(function (c) {
+          var l = miss[c];
+          R.warnings.push(l.length + ' ' + (((catalog.cats || {})[c] || [c])[0]) + ' item' + (l.length > 1 ? 's' : '') +
+                          ' missing (civ64 draws the Windows original): ' + l.slice(0, 12).map(function (it) { return it.id; }).join(', ') +
+                          (l.length > 12 ? ', ...' : '') + '.');
+        });
+        var unused = paths.filter(function (p) {
+          var k = p.toLowerCase();
+          return k.indexOf(root.toLowerCase()) === 0 && !used.has(k) && !EXTRA_OK.test(p);
+        });
+        if (unused.length) R.infos.push(unused.length + ' file' + (unused.length > 1 ? 's' : '') + ' of the pack no manifest entry names: ' +
+                                        unused.slice(0, 30).join(', ') + (unused.length > 30 ? ', ...' : '') + '.');
+        if (R.status.get('style/menubar') && R.status.get('style/menubar').s !== 'ok' ||
+            R.status.get('style/sidebar') && R.status.get('style/sidebar').s !== 'ok')
+          R.warnings.push('Without style/menubar and style/sidebar the game style\'s overlays are off.');
+        var core = items.filter(function (it) { return it.c === 'startup' && it.k && !/slots-art|custom-art|fame/.test(it.id); });
+        if (core.some(function (it) { return R.status.get(it.id).s !== 'ok'; }))
+          R.warnings.push('Some startup roles or fonts are missing: civ64 shows the classic intro, title menu and setup pages instead of Modern\'s own.');
+        return R;
+      });
+    });
+  }
+  return {validate: validate, zipFS: zipFS, listFS: listFS, safePath: safePath, norm: norm};
+})();
+if (typeof module !== 'undefined') module.exports = PKIT;
+</script>
+<script>
+(function () {
+  'use strict';
+  var C = window.PKIT_CATALOG, items = C.items, shown = 0, PAGE = 120, filtered = [], result = null;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+  function safe(id) { return id.replace(/\//g, '__'); }
+  function lab(c) { return (C.cats[c] || [c])[0]; }
+  function cdesc(c) { return (C.cats[c] || ['', ''])[1]; }
+  var cats = {}, secs = {};
+  items.forEach(function (it) { cats[it.c] = 1; secs[it.s] = 1; });
+  Object.keys(cats).sort(function (a, b) { return lab(a).localeCompare(lab(b)); }).forEach(function (c) {
+    var o = document.createElement('option'); o.value = c; o.textContent = lab(c); $('cat').appendChild(o);
+  });
+  Object.keys(secs).sort().forEach(function (s) { var o = document.createElement('option'); o.value = s; o.textContent = s; $('sec').appendChild(o); });
+  function status(it) { return result ? (result.status.get(it.id) || {s: 'missing'}).s : ''; }
+  function card(it) {
+    var st = status(it), b = '';
+    b += it.k ? '<span class="badge">used</span>' : '<span class="badge opt">optional</span>';
+    if (st) b += '<span class="badge ' + st + '">' + (st === 'ok' ? 'in pack' : st) + '</span>';
+    var refImg = it.ref ? '<img loading="lazy" src="ref/' + safe(it.id) + '.png" alt="" onerror="this.outerHTML=\'<span class=none>no Windows picture</span>\'">'
+                        : (it.rgb ? '<span class="none"><span class="swatch" style="background:rgb(' + it.rgb.join(',') + ')"></span> palette colour</span>'
+                                  : '<span class="none">drawn by Windows or by Modern itself</span>');
+    var ctxImg = '<img loading="lazy" src="ctx/' + safe(it.id) + '.png" alt="" onerror="this.outerHTML=\'<span class=none>no context yet</span>\'">';
+    var key = it.s === 'assets' ? '"pic": ' + it.pic + ', "x": ' + it.r[0] + ', "y": ' + it.r[1] + ', "w": ' + it.r[2] + ', "h": ' + it.r[3]
+            : it.s === 'terrain' && it.cell ? 'terrain sheet cell row ' + it.cell[0] + ', column ' + it.cell[1]
+            : it.f !== undefined ? JSON.stringify(it.f) : '';
+    return '<div class="card"><div class="pics"><div class="pic"><span class="lab">Windows</span>' + refImg + '</div>' +
+           '<div class="pic"><span class="lab">Context</span>' + ctxImg + '</div></div>' +
+           '<div class="name">' + esc(it.n) + '</div><div class="id">' + esc(it.id) + '</div><div>' + b + '</div>' +
+           '<div class="desc">' + esc(cdesc(it.c) + ' ' + it.d) + '</div>' +
+           '<div class="meta">Section <code>' + esc(it.s) + '</code>' + (key ? ', <code>' + esc(key) + '</code>' : '') +
+           '<br>File <code>' + esc(it.p || '') + '</code>' + (it.t ? ', recommended ' + it.t[0] + ' x ' + it.t[1] : '') +
+           (st && result.status.get(it.id).why ? '<br>' + esc(result.status.get(it.id).why) : '') + '</div></div>';
+  }
+  function apply() {
+    var q = $('q').value.trim().toLowerCase(), c = $('cat').value, s = $('sec').value, f = $('st').value;
+    filtered = items.filter(function (it) {
+      if (c && it.c !== c) return false;
+      if (s && it.s !== s) return false;
+      if (f === 'need' && !it.k) return false;
+      if (f === 'opt' && it.k) return false;
+      if (f === 'missing' && !(result && it.k && status(it) === 'missing')) return false;
+      if (f === 'ok' && status(it) !== 'ok') return false;
+      if (f === 'problem' && status(it) !== 'problem') return false;
+      return !q || (it.n + ' ' + it.id + ' ' + it.d).toLowerCase().indexOf(q) >= 0;
+    });
+    $('grid').innerHTML = ''; shown = 0; more();
+    var need = items.filter(function (it) { return it.k; }).length;
+    $('summary').textContent = filtered.length + ' of ' + items.length + ' items shown (' + need + ' used by the game, ' +
+      (items.length - need) + ' optional or unused).';
+  }
+  function more() {
+    var h = '';
+    filtered.slice(shown, shown + PAGE).forEach(function (it) { h += card(it); });
+    $('grid').insertAdjacentHTML('beforeend', h);
+    shown = Math.min(filtered.length, shown + PAGE);
+    $('more').hidden = shown >= filtered.length;
+  }
+  ['q', 'cat', 'sec', 'st'].forEach(function (id) { $(id).addEventListener(id === 'q' ? 'input' : 'change', apply); });
+  $('more').addEventListener('click', more);
+  $('grid').addEventListener('click', function (e) {
+    if (e.target.tagName === 'IMG') { $('zoom').querySelector('img').src = e.target.src; $('zoom').hidden = false; }
+  });
+  $('zoom').addEventListener('click', function () { $('zoom').hidden = true; });
+  function list(cls, title, l, open) {
+    if (!l.length) return '';
+    return '<details' + (open ? ' open' : '') + '><summary class="' + cls + '">' + title + ' (' + l.length + ')</summary><ul class="msgs">' +
+           l.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>';
+  }
+  function show(R, label) {
+    result = R;
+    var need = 0, ok = 0, rows = '';
+    Object.keys(R.cats).sort(function (a, b) { return lab(a).localeCompare(lab(b)); }).forEach(function (c) {
+      var v = R.cats[c]; need += v.need; ok += v.ok;
+      var pct = v.need ? Math.round(100 * v.ok / v.need) : 100;
+      rows += '<tr><td>' + esc(lab(c)) + '</td><td class="n">' + v.ok + ' / ' + v.need + '</td><td class="n">' +
+              (v.need - v.ok) + '</td><td class="n">' + v.optok + ' / ' + v.opt + '</td><td><div class="bar"><i style="width:' + pct + '%"></i></div></td></tr>';
+    });
+    $('status').textContent = 'Checked ' + label + ': ' + R.files + ' files' + (R.root ? ', the pack in ' + R.root : '') + '.';
+    $('result').innerHTML =
+      '<div class="counts"><span class="count e"><b>' + R.errors.length + '</b> errors</span><span class="count w"><b>' +
+      R.warnings.length + '</b> warnings</span><span class="count"><b>' + R.infos.length + '</b> notes</span><span class="count o"><b>' +
+      ok + ' / ' + need + '</b> used items supplied</span></div>' +
+      (R.errors.length ? '<p class="e">civ64 cannot use this pack until the errors are fixed.</p>'
+                       : '<p class="o">civ64 can use this pack. Missing items are drawn with their Windows originals.</p>') +
+      list('e', 'Errors', R.errors, true) + list('w', 'Warnings', R.warnings, true) + list('', 'Notes', R.infos, false) +
+      '<details><summary>Coverage by category</summary><table><tr><th>Category</th><th>Used items supplied</th><th>Missing</th>' +
+      '<th>Optional supplied</th><th></th></tr>' + rows + '</table></details>' +
+      '<p class="row"><button id="showmiss" class="ghost">Show the missing items in the catalog</button>' +
+      '<button id="report" class="ghost">Save the report</button></p>';
+    $('showmiss').onclick = function () { $('st').value = 'missing'; apply(); $('grid').scrollIntoView(); };
+    $('report').onclick = function () {
+      var t = 'civ64 Modern pack check: ' + label + '\n\nErrors:\n' + R.errors.join('\n') + '\n\nWarnings:\n' + R.warnings.join('\n') +
+              '\n\nNotes:\n' + R.infos.join('\n') + '\n\nMissing:\n' + items.filter(function (it) { return it.k && status(it) !== 'ok'; })
+              .map(function (it) { return it.id + '\t' + status(it); }).join('\n') + '\n';
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], {type: 'text/plain'}));
+      a.download = 'pack-check.txt'; a.click();
+    };
+    apply();
+  }
+  function run(fsp, label) {
+    $('status').textContent = 'Checking ' + label + '...'; $('result').innerHTML = '';
+    fsp.then(function (fs) { return PKIT.validate(fs, C); }).then(function (R) { show(R, label); })
+      .catch(function (e) { $('status').textContent = 'The check failed: ' + e.message; });
+  }
+  $('zipin').addEventListener('change', function () { var f = this.files[0]; if (f) run(PKIT.zipFS(f), f.name); });
+  $('dirin').addEventListener('change', function () {
+    var l = Array.from(this.files).map(function (f) { return {path: f.webkitRelativePath || f.name, size: f.size, slice: f.slice.bind(f)}; });
+    if (l.length) run(Promise.resolve(PKIT.listFS(l)), l[0].path.split('/')[0]);
+  });
+  var drop = $('drop');
+  drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', function () { drop.classList.remove('over'); });
+  drop.addEventListener('drop', function (e) {
+    e.preventDefault(); drop.classList.remove('over');
+    var it = e.dataTransfer.items && e.dataTransfer.items[0], en = it && it.webkitGetAsEntry ? it.webkitGetAsEntry() : null;
+    if (en && en.isDirectory) {
+      var out = [];
+      var walk = function (d) {
+        return new Promise(function (res) {
+          var r = d.createReader(), all = [];
+          (function next() { r.readEntries(function (es) { if (!es.length) res(all); else { all = all.concat(es); next(); } }, function () { res(all); }); })();
+        }).then(function (es) {
+          return Promise.all(es.map(function (x) {
+            return x.isDirectory ? walk(x) : new Promise(function (res) {
+              x.file(function (f) { out.push({path: x.fullPath.replace(/^\//, ''), size: f.size, slice: f.slice.bind(f)}); res(); }, function () { res(); });
+            });
+          }));
+        });
+      };
+      run(walk(en).then(function () { return PKIT.listFS(out); }), en.name);
+    } else if (e.dataTransfer.files[0]) run(PKIT.zipFS(e.dataTransfer.files[0]), e.dataTransfer.files[0].name);
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

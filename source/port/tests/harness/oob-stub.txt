@@ -1,0 +1,2 @@
+# out-of-range allowlist for the stub core's oob mode (test.cmd): its one record's marker
+1008:F0E0  test  StubWinMain

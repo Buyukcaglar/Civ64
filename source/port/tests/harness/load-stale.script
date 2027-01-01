@@ -1,0 +1,15 @@
+# Scenario S2c (phase 3b, prompt section 9): load back a save written over a longer file.  Run
+# with --seed-file <the S2b run>\CAE3540B.SAV=STALE.SAV --file-answer STALE.SAV --file-answer
+# RESAVE.SAV: the title menu's Load a Saved Game takes STALE.SAV (RLLDecode reads the whole file,
+# stale tail included, 10F8:009B/00D4), then Ctrl+S saves the loaded game as RESAVE.SAV.
+hwnd 2004
+at 22000 char 6C
+at 22500 char 0D
+# At about 23.2 s the map (0x2018), World Map and Status windows are open and the game waits for
+# orders.  Ctrl+S to the map window: ACCELERATOR 128 gives WM_COMMAND 101 (Save Game); the Save As
+# dialog is answered with the second --file-answer.
+hwnd 2018
+at 25000 keydown 11 1D
+at 25050 keydown 53 1F
+at 25100 keyup 53 1F
+at 25150 keyup 11 1D

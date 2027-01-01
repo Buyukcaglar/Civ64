@@ -1,5 +1,13 @@
 # Sid Meier's Civilization 64bit (civ64)
 
+**[Download](https://github.com/Buyukcaglar/Civ64/releases/latest)** ·
+**[User Guide](docs/USER-GUIDE.md)** ·
+**[Build it from source](BUILDING.md)**
+
+> **The source code is here.** Since 1 January 2027 this repository holds the source of civ64, with
+> **[full build instructions](BUILDING.md)** for Windows 10/11, Windows 7 and macOS. The original game's own code is not
+> included: scripts in the build make it from **your own copy** of the game.
+
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/Civ64-01-TitleMenu-Windows.png" alt="The title menu with the Windows graphics"></td>
@@ -253,6 +261,7 @@ original game loads civ64's saves.
   column is left out or doubled. The keys, the mouse wheel and the window menu work as before, one size at a time;
   your remembered zoom keeps its size. `--zoom` now takes `-7` to `+7`
   ([User Guide, section 8](docs/USER-GUIDE.md#8-the-map-zoom)).
+* **The source code is published** ([BUILDING.md](BUILDING.md)).
 * The macOS application stays at 1.3.5 for now, with the five earlier sizes.
 
 ### New in version 1.3.5
@@ -420,12 +429,15 @@ evidence and caveats: [docs/recovery-coverage.md](docs/recovery-coverage.md).
 
 | | |
 |---|---|
-| **Here now** | This README, the [User Guide](docs/USER-GUIDE.md) and the complete project documentation in [docs/](docs/README.md): the design, the fidelity register, the feature list, the DOS-profile tables, the phase and unit records, the reviews, the audits, the measured test results and the screenshots. Since 2026-11-26 also the files two launchers read ([Playing through a launcher](#playing-through-a-launcher)): `recomplauncher.json` for RecompLauncher, which every Windows release ZIP also holds, and `launcher/` and `.github/workflows/installer.yml` for sp00nznet's recomp-launcher. The program itself is attached to each release as `civ64.exe` (since v1.2.4 also `Civ64-Win7.exe`, the build for Windows 7), and since v1.2.2 also the macOS application (`Civ64-1.3.5-macOS.dmg` in v1.3.5, `Civ64-1.3.4-macOS.dmg` in v1.3.4, `Civ64-1.3.3-macOS.dmg` in v1.3.3, `Civ64-1.3.2-macOS.dmg` in v1.3.2, `Civ64-1.3.1-macOS.dmg` in v1.3.1, `Civ64-1.3-macOS.dmg` in v1.3, `Civ64-1.2.5-macOS.dmg` in v1.2.5, `Civ64-1.2.4-macOS.dmg` in v1.2.4, `Civ64-1.2.3-macOS.dmg` in v1.2.3, `Civ64-1.2.2-macOS.dmg` in v1.2.2): the [latest release](https://github.com/Buyukcaglar/Civ64/releases/latest) is [v1.3.5](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.5) (`Civ64-1.3.5-Windows.zip`, `Civ64-1.3.5-Win7.zip` and the macOS application 1.3.5); the earlier ones are [v1.3.4](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.4) (`Civ64-1.3.4-Windows.zip`, `Civ64-1.3.4-Win7.zip` and the macOS application 1.3.4), [v1.3.3](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.3) (`Civ64-1.3.3-Windows.zip`, `Civ64-1.3.3-Win7.zip` and the macOS application 1.3.3), [v1.3.2](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.2) (`Civ64-1.3.2-Windows.zip`, `Civ64-1.3.2-Win7.zip` and the macOS application 1.3.2), [v1.3.1](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.1) (from this version the Windows programs are in ZIP files, each with `units.ini` and `README-units.txt`; with the macOS application 1.3.1), [v1.3](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3) (with the macOS application 1.3), [v1.2.5](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.5) (with the macOS application 1.2.5), [v1.2.4](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.4) (with the macOS application 1.2.4), [v1.2.3](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.3) (with the macOS application 1.2.3), [v1.2.2](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.2) (with the macOS application), [v1.2.1](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.1), [v1.2](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2), [v1.1](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.1) and [v1.0](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.0). |
-| **Later** | The independently written code of civ64: the Windows 3.1 emulation layer and the Windows host, the run-time library replacement, the presentation (scaling, map zoom, the graphics profiles), the tests and the build scripts. It will be published here as the last task of the project. On its own it does not build a playable game. |
-| **Not published** | The recovered C of `civ.exe` and the game core translated from it, the disassembly listings, the original game's string inventory, every file of the original games, and any graphics mod or graphics pack. |
+| **Here now** | This README, the [User Guide](docs/USER-GUIDE.md) and the complete project documentation in [docs/](docs/README.md): the design, the fidelity register, the feature list, the DOS-profile tables, the phase and unit records, the reviews, the audits, the measured test results and the screenshots. Since 2026-11-26 also the files two launchers read ([Playing through a launcher](#playing-through-a-launcher)): `recomplauncher.json` for RecompLauncher, which every Windows release ZIP also holds, and `launcher/` and `.github/workflows/installer.yml` for sp00nznet's recomp-launcher. The program itself is attached to each release as `civ64.exe` (since v1.2.4 also `Civ64-Win7.exe`, the build for Windows 7), and since v1.2.2 also the macOS application (`Civ64-1.3.5-macOS.dmg` in v1.3.5, `Civ64-1.3.4-macOS.dmg` in v1.3.4, `Civ64-1.3.3-macOS.dmg` in v1.3.3, `Civ64-1.3.2-macOS.dmg` in v1.3.2, `Civ64-1.3.1-macOS.dmg` in v1.3.1, `Civ64-1.3-macOS.dmg` in v1.3, `Civ64-1.2.5-macOS.dmg` in v1.2.5, `Civ64-1.2.4-macOS.dmg` in v1.2.4, `Civ64-1.2.3-macOS.dmg` in v1.2.3, `Civ64-1.2.2-macOS.dmg` in v1.2.2): the [latest release](https://github.com/Buyukcaglar/Civ64/releases/latest) is [v1.3.6](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.6) (`Civ64-1.3.6-Windows.zip`, `Civ64-1.3.6-Win7.zip` and the macOS application 1.3.5); the earlier ones are [v1.3.5](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.5) (`Civ64-1.3.5-Windows.zip`, `Civ64-1.3.5-Win7.zip` and the macOS application 1.3.5), [v1.3.4](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.4) (`Civ64-1.3.4-Windows.zip`, `Civ64-1.3.4-Win7.zip` and the macOS application 1.3.4), [v1.3.3](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.3) (`Civ64-1.3.3-Windows.zip`, `Civ64-1.3.3-Win7.zip` and the macOS application 1.3.3), [v1.3.2](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.2) (`Civ64-1.3.2-Windows.zip`, `Civ64-1.3.2-Win7.zip` and the macOS application 1.3.2), [v1.3.1](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3.1) (from this version the Windows programs are in ZIP files, each with `units.ini` and `README-units.txt`; with the macOS application 1.3.1), [v1.3](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.3) (with the macOS application 1.3), [v1.2.5](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.5) (with the macOS application 1.2.5), [v1.2.4](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.4) (with the macOS application 1.2.4), [v1.2.3](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.3) (with the macOS application 1.2.3), [v1.2.2](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.2) (with the macOS application), [v1.2.1](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2.1), [v1.2](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.2), [v1.1](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.1) and [v1.0](https://github.com/Buyukcaglar/Civ64/releases/tag/v1.0). |
+| **The source code** | Since 2027-01-01, in [source/](source/): the Windows 3.1 emulation layer, the Windows and macOS hosts, the presentation (scaling, map zoom, the graphics styles), the sounds, the tests, the build scripts, and the recompiler that makes the game core from your own `civ.exe`. How to build it: [BUILDING.md](BUILDING.md). |
+| **Not published** | The recovered C of `civ.exe` and the game core translated from it, the C run-time library translated the same way, 33 presentation files that follow the code of the Windows, DOS, PC-98, Amiga or Atari ST program, the disassembly listings and the tools that read them, the original game's string inventory, every file of the original games, and any graphics mod or graphics pack. |
 
 The recovered C and the core translated from it are readings of the copyrighted original program,
-so they are not published. The released `civ64.exe` contains none of the original games' files or
+so they are not published. In their place the build has a recompiler
+([source/port/recomp](source/port/recomp)), which makes an equivalent core from the machine code of your own copy, and the 33 presentation files from your own
+copies of the editions they follow. The interface between the two is published: the names, addresses, parameters and stack frames of the game's functions and
+the layout of its data, which this project worked out. The released `civ64.exe` contains none of the original games' files or
 bytes (Windows, DOS, Amiga, Atari ST, PC-98 or SNES), no MT-32 ROM, no music and no graphics pack, and
 neither does `Civ64.app`: they read your own copies at run time (`civ64.exe` from the archives it copies
 into its `GameData` folder) and check the Windows and DOS files against the exact supported releases. The
@@ -434,13 +446,14 @@ condenses that passage into a description ([audit summary in docs/README.md](doc
 
 ## Documentation
 
+* [BUILDING.md](BUILDING.md): how to build civ64 from source.
 * [docs/USER-GUIDE.md](docs/USER-GUIDE.md): how to install, run and play civ64.
 * [docs/README.md](docs/README.md): the whole work from start to finish (phases, methodology,
   tests, findings and measured data) with an index of every document.
 
 ## Licence
 
-civ64's About box carries its licence: the MIT licence, Copyright (c) 2026 Onur BUYUKCAGLAR, for
+civ64's licence ([LICENSE](LICENSE), and its About box) is the MIT licence, Copyright (c) 2026 Onur BUYUKCAGLAR, for
 the port's own code. It does not cover Sid Meier's Civilization, its program or its data, which
 belong to their owners. Since 1.3 `civ64.exe` (and `Civ64.app`) also contains, unchanged, the MT-32 emulation library
 libmt32emu 2.8.3 of the [Munt](https://github.com/munt/munt) project (GNU LGPL 2.1 or later), and an
@@ -448,6 +461,6 @@ adaptation of the font "Chicago 12.1" by kamekku14, after "Chicago 12" by Damien
 Attribution-ShareAlike 3.0) for the Simulated Apple System 7 window style; the About box shows their
 notices and the LGPL's text.
 
-**Written offer (LGPL).** For at least three years from the release of version 1.3, anyone who has `civ64.exe`, `Civ64-Win7.exe` or `Civ64.app` (in `Civ64-1.3-macOS.dmg`) may ask for the complete source code of the libmt32emu 2.8.3 contained in them, together with the material needed to relink the program with a changed version of that library, as section 6 of the GNU LGPL 2.1 requires. It is given free of charge, apart from any cost of the medium. Ask by opening an issue in this repository: [github.com/Buyukcaglar/Civ64/issues](https://github.com/Buyukcaglar/Civ64/issues). The library's unchanged source is also available from the [Munt](https://github.com/munt/munt) project.
+**Written offer (LGPL).** For at least three years from the release of version 1.3, anyone who has `civ64.exe`, `Civ64-Win7.exe` or `Civ64.app` (in `Civ64-1.3-macOS.dmg`) may ask for the complete source code of the libmt32emu 2.8.3 contained in them, together with the material needed to relink the program with a changed version of that library, as section 6 of the GNU LGPL 2.1 requires. It is given free of charge, apart from any cost of the medium. Ask by opening an issue in this repository: [github.com/Buyukcaglar/Civ64/issues](https://github.com/Buyukcaglar/Civ64/issues). The library's unchanged source is in [source/port/third_party/mt32emu](source/port/third_party/mt32emu) and also available from the [Munt](https://github.com/munt/munt) project.
 
 <a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="40"></picture></a> <a href="https://recompstore.com/dev/buyukcaglar"><img alt="Verified developer on RecompStore" src="https://recompstore.com/assets/press/verified-dark.svg" height="40"></a> <a href="https://playported.com/ports/2622-sid-meiers-civilization/"><img alt="Listed on PlayPorted" src="https://playported.com/badge.svg" height="40"></a>

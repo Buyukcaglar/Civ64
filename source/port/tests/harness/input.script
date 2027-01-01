@@ -1,0 +1,15 @@
+# Scripted input for the stub core's input mode (phase-2 harness gate, test.cmd).
+# `at <virtual ms> <event>`; events are posted at the first API call at or after that time.
+# The two moves at 10 ms arrive together and coalesce into one WM_MOUSEMOVE, so the stub core
+# counts 3 input messages (move, 'A' down, 'A' up) before the 'Q' that ends it: exit code 3.
+# The moves name a window (2001, not a live handle) so that they are delivered as given: raw
+# `hwnd 0` mouse input over no window of the program is dropped (P4-1, user_wnd.c), as the raw
+# move at 20 ms is (the stub core creates no window): it is routed and dropped, not counted.
+hwnd 2001
+at 10 move 1 1
+at 10 move 2 2
+hwnd 0
+at 20 move 300 300
+at 50 keydown 41 1E
+at 60 keyup 41 1E
+at 100 keydown 51 10

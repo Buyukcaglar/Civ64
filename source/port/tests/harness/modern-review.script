@@ -1,0 +1,117 @@
+# MODERN-04: the review harness's scene list (tests/harness/modern_pack.py review).  The new-game scenario S3
+# (new-game.script, copied below unchanged) with `provdump` lines at the screens a headless run reaches: the title
+# menu, the setup dialogs, the leader's introduction, the map of turn 1, the founding animation, the city screen
+# and, on turn 5, the map at every zoom level, then zoom 0 with CRT scanlines, with 1:1 pixels, on the windowless
+# canvas and with the fit policy.  The commands change only the presentation (P0: run.log and events.log equal
+# with and without a pack).
+# Scenario S3 (phase 3b): at the title menu (MenuZ dialog 0x2004, about 21.2 s) take the
+# preselected first item "Start a New Game" with Enter.
+hwnd 2004
+at 22000 char 0D
+# BeginWorldCreation returns at about 23.8 s (GenerateWorldMap done); from then on any key skips
+# the Birth movie (keyboard to the focus window).  The key is pressed just after that point.  A
+# whole key press is a keydown carrying its character (posted by TranslateMessage when the game
+# translates the key down, queue.c) and a keyup.  `char` lines alone are a character message
+# without a key down (used for the dialogs below, whose loops act on WM_CHAR).
+hwnd 0
+at 24000 keydown 0D 1C 0D
+at 24050 keyup 0D 1C
+# RunNewGameSetup then runs dialog 144 (0x2018), MenuZ steps: Enter takes the preselected
+# Chieftain, Enter takes the preselected 7 Civilizations, 'r' selects the Romans (the next item
+# starting with r after Custom.) and Enter confirms.
+hwnd 2018
+at 26000 char 0D
+at 28000 char 0D
+at 30000 char 72
+at 30500 char 0D
+# The leader-name step (RunTextInputDialog: EDIT 450, focused, "Caesar" selected): typing
+# replaces the selection; Enter (WM_CHAR 0x0D, which the loop at 1220:18B6 turns into
+# WM_COMMAND 101) accepts.  Keyboard to the focus window, the EDIT control.
+hwnd 0
+at 32000 char 41
+at 32100 char 75
+at 32200 char 67
+at 32300 char 75
+at 32400 char 73
+at 32500 char 74
+at 32600 char 75
+at 32700 char 73
+at 33500 char 0D
+# Dialog 151 (about 33.5 s): the leader's introduction; WaitForKeyOrClick (1038:0C1D) returns on
+# the WM_CHAR of a key press.
+at 36000 keydown 0D 1C 0D
+at 36050 keyup 0D 1C
+# Turn 1 begins at about 36.0 s with the map windows and the Chieftain note (dialog 135): a key
+# press dismisses it.
+at 40000 keydown 0D 1C 0D
+at 40050 keyup 0D 1C
+# The Settlers wait for orders: 'b' founds the capital; the city-name dialog 137 (EDIT 103 with
+# the suggested name selected, STATIC 104) takes Enter.
+at 42000 keydown 42 30 62
+at 42050 keyup 42 30
+at 45000 keydown 0D 1C 0D
+at 45050 keyup 0D 1C
+# About 45.0 s: a key press continues; about 48.0 s: the 'Rome founded: 4000 BC.' animation
+# (wagons) runs until a key press.
+at 48000 keydown 0D 1C 0D
+at 48050 keyup 0D 1C
+at 52000 keydown 0D 1C 0D
+at 52050 keyup 0D 1C
+# About 52.2 s: Rome's city screen (dialog 148, owner-drawn Exit and scroll buttons); Enter is
+# Exit (key 0x0D at 1030:6847, or WM_CHAR to CityScreenWndProc 1030:9C69).
+at 55000 keydown 0D 1C 0D
+at 55050 keyup 0D 1C
+# The second Settlers: Space (no orders, case ' ' at 11F0:0EEA).  It is the last unit with
+# moves, so turn 1 ends with that one key press and turn 2 begins (1088:000F, about 58.0 s).
+# Turns 2..4: the Settlers again take Space each turn.
+at 58000 keydown 20 39 20
+at 58050 keyup 20 39
+at 61000 keydown 20 39 20
+at 61050 keyup 20 39
+at 64000 keydown 20 39 20
+at 64050 keyup 20 39
+at 67000 keydown 20 39 20
+at 67050 keyup 20 39
+# MODERN-04: the scenes
+at 21500 provdump title
+at 29000 provdump setup
+at 34500 provdump leader
+at 39000 provdump map39
+at 41500 provdump map41
+at 50000 provdump founded
+at 53500 provdump city
+at 57000 provdump map57
+at 70000 provdump zoom0
+at 70500 zoom -7
+at 71500 provdump zoom-2
+at 72000 zoom -3
+at 73000 provdump zoom-1
+at 73500 zoom +4
+at 74500 provdump zoom+1
+at 75000 zoom +7
+at 76000 provdump zoom+2
+at 76500 zoom 0
+at 77000 crt on
+at 78000 provdump crt
+at 78500 crt off
+at 79000 onetoone on
+at 80000 provdump one
+at 80500 onetoone off
+at 81000 windowless on
+at 83000 provdump windowless
+at 83500 windowless off
+at 84500 policy fit
+at 85500 provdump fit
+at 86000 policy integer
+# MODERN-16: Modern's startup screens (Civ1RE's Intro, title menu, Birth, setup pages and briefing): an Intro
+# credit; the Intro ended at its menu (the presentation alone, before the title dump); the Birth; the Difficulty
+# Level, Level of Competition and Pick your tribe pages; the portrait after 'r' selects the Romans; the leader's
+# name page before and after the typing; the briefing is the existing leader scene.
+at 5000 provdump intro
+at 20000 modernstartup skip
+at 23200 provdump birth
+at 25500 provdump difficulty
+at 27000 provdump competition
+at 30200 provdump tribe
+at 31500 provdump name
+at 33200 provdump name2
