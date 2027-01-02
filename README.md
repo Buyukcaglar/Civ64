@@ -196,7 +196,7 @@ and `civdata0.rsc`.
   Full screen, scaling, the filter, the picture shape and CRT scanlines are settings on the game's page; they
   are passed on the command line, so civ64's own saved settings are left alone unless you pick one. On
   Windows your saves are in the `Save` folder beside the program, which the page's Saves button opens.
-  On a Mac it installs `Civ64-1.3.5-macOS.zip` and starts `Civ64.app` the same way; there the game writes its
+  On a Mac it installs `Civ64-1.3.7-macOS.zip` and starts `Civ64.app` the same way; there the game writes its
   saved games (and the `States` folder of the Save States) into the game folder you picked, so pick a copy you
   can write to, not the CD. A scaling, filter or full screen choice made on the page stays in civ64's settings
   on the Mac.
@@ -211,22 +211,22 @@ The files of the DOS, Amiga and other editions are still added in the program it
 
 ### Quick start on macOS
 
-The macOS application `Civ64.app` is at version **1.3.5**; the Windows program 1.3.7 differs only in the finer map
-zoom and in the corrections of 1.3.7:
+The macOS application `Civ64.app` is at version **1.3.7**, like the Windows program, with the finer map zoom and the
+corrections of 1.3.7:
 the Options dialog, every graphics style, the editions' sounds, the window styles, the 1:1 popup sizes, the filters, Save States,
 `units.ini`, graphics mods and the mod kit, as on Windows. Only the **OS native** window style is not in it.
 
 **Requirements:** macOS 13 Ventura or later, Apple silicon or Intel; your own copy of Civilization for
 Windows (the same release as above) and, optionally, of the other editions.
 
-1. Download `Civ64-1.3.5-macOS.dmg` from the
+1. Download `Civ64-1.3.7-macOS.dmg` from the
    [latest release](https://github.com/Buyukcaglar/Civ64/releases/latest), open it and drag `Civ64.app`
    to Applications. civ64 is signed with the developer's Developer ID and notarized by Apple.
 2. Start it. At the first start it asks only for the Windows game (its folder, `civ.exe` or a ZIP) and copies
    the files it needs into `~/Library/Application Support/civ64/GameData`. Optionally add `vgasys.fon` from a
    Windows PC (`C:\Windows\Fonts`) to the game's folder for the exact Windows 3.1 font in the game's dialogs.
 3. Everything else is on **civ64 > Options…** (Command+,), copied into the same `GameData` folder.
-   Upgrading from 1.3, 1.3.1, 1.3.2, 1.3.3 or 1.3.4: drag the new `Civ64.app` over the old one; your settings, `GameData` and saves
+   Upgrading from 1.3 or a later version: drag the new `Civ64.app` over the old one; your settings, `GameData` and saves
    stay. Upgrading from 1.2.5: your settings stay, and the files 1.2.5 used are copied in at the first start.
 
 On a Mac, Option is Alt. civ64's commands are in the **civ64** menu of the macOS menu bar, the game's
@@ -269,11 +269,11 @@ compared with civ64's own, and in these places civ64's were wrong. The game itse
     in its own colour, and a long city name near the map's right edge has one pixel more.
 * **DOS graphics:** Escape on the Load and Save screens takes the selection bar away, as in the DOS game.
 * **The source code** in [source/](source/) is the code of this version.
-* The macOS application is at version 1.3.5.
+* **macOS:** the application is 1.3.7 as well since 2027-01-02, with these corrections and the finer map zoom of 1.3.6.
 
 ### New in version 1.3.6
 
-* **Finer map zoom (Windows):** fifteen sizes from half to double instead of five, in every graphics style. At the
+* **Finer map zoom** (on Windows first; on macOS since 1.3.7): fifteen sizes from half to double instead of five, in every graphics style. At the
   sizes between, the screen pixels on a map pixel's edge are mixed from the map pixels they cover, so no row or
   column is left out or doubled. The keys, the mouse wheel and the window menu work as before, one size at a time;
   your remembered zoom keeps its size. `--zoom` now takes `-7` to `+7`

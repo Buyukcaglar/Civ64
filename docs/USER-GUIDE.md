@@ -6,8 +6,8 @@ Windows (`Civ64-Win7.exe` on Windows 7). civ64 runs the original *Sid Meier's Ci
 can show the same running game with the graphics of *Civilization for DOS* and of the Amiga, Atari ST,
 PC-98 and SNES editions, and play their music and sound effects, at any moment.
 
-Sections 1 to 14 describe the Windows program 1.3.7. The macOS application `Civ64.app` is at version 1.3.5, with
-the same Options dialog, graphics styles, sounds, mods, filters, Save States, `units.ini`, numeric keypad and lower CPU
+Sections 1 to 14 describe the Windows program 1.3.7. The macOS application `Civ64.app` is at version 1.3.7 too, with
+the same map zoom, Options dialog, graphics styles, sounds, mods, filters, Save States, `units.ini`, numeric keypad and lower CPU
 use; **on a Mac, also read
 [section 15](#15-civ64-for-macos)**: it gives the Mac's download, folders, menus and keys, and its differences.
 
@@ -99,7 +99,7 @@ start. Everything the game writes goes to a `Save` folder next to `civ64.exe` (s
 `launcher\setup.ps1 -Game "<your folder>"` from a copy of the repository). You pick your folder of
 Civilization for Windows once (the one that holds `civ.exe` and `civdata0.rsc`), and the launcher starts
 `civ64.exe --data <your folder>` (section 12): the game is read where it is and not copied into `GameData`.
-On a Mac, RecompLauncher installs `Civ64-1.3.5-macOS.zip` and starts `Civ64.app --data <your folder>`; there
+On a Mac, RecompLauncher installs `Civ64-1.3.7-macOS.zip` and starts `Civ64.app --data <your folder>`; there
 the saved games and the Save States (`States`) are written into that folder, so it must be one you can write to.
 Neither launcher contains or downloads the game. The ZIP file's `recomplauncher.json` is the file
 RecompLauncher reads; civ64 itself does not use it, and you can delete it if you start civ64 yourself. The
@@ -529,8 +529,7 @@ The map zoom shows the main map window at one of fifteen sizes, from **half size
 5/8, 11/16, 3/4, 13/16, 29/32, 1, 35/32, 39/32, 43/32, 3/2, 53/32, 29/16 and 2 times the normal size. Where a
 map pixel is not a whole number of screen pixels, the screen pixels on its edges are mixed from the map pixels
 they cover, so nothing is left out or doubled (not with a Modern-style pack, whose pictures are scaled anyway,
-nor with Scale2x / Scale3x). The macOS application 1.3.5 still has the earlier five levels, -2 to +2: half,
-three quarters, normal, one and a half, double. Only the main map is zoomed; the small World Map, the Status window and the reports are not. The zoom only changes
+nor with Scale2x / Scale3x). The macOS application has these steps since 1.3.7. Only the main map is zoomed; the small World Map, the Status window and the reports are not. The zoom only changes
 what you see: the game's own view and input stay the same.
 
 | Way | What it does |
@@ -762,7 +761,7 @@ are shown unchanged.
 
 ## 15. civ64 for macOS
 
-`Civ64.app` (version 1.3) is the same program as `civ64.exe` 1.3: the same recovered game, the same Windows 3.1
+`Civ64.app` (version 1.3.7) is the same program as `civ64.exe` 1.3.7: the same recovered game, the same Windows 3.1
 environment, the **Options** dialog, the graphics styles (Windows, DOS VGA, DOS EGA, Amiga, Atari ST, PC-98, SNES and
 Custom), the editions' music and sound effects, the window styles, the 1:1 popup and tool-window sizes, graphics mods
 and the mod kit, on a native macOS back end. Sections 1 to 14 apply, with the differences below. It is signed with the
@@ -779,7 +778,7 @@ developer's Developer ID and notarized by Apple, and is distributed here, not in
 
 ### Installation
 
-1. Download `Civ64-1.3.5-macOS.dmg` from the [latest release](https://github.com/Buyukcaglar/Civ64/releases/latest)
+1. Download `Civ64-1.3.7-macOS.dmg` from the [latest release](https://github.com/Buyukcaglar/Civ64/releases/latest)
    and open it. It also holds `units.ini` and `README-units.txt` (below).
 2. Drag `Civ64.app` to the Applications folder (or any folder) and start it from there.
 3. At the first start civ64 asks one thing only: the game's folder, its `civ.exe` or a ZIP of the game. It checks
@@ -792,7 +791,7 @@ developer's Developer ID and notarized by Apple, and is distributed here, not in
 On a Mac, `GameData` is in `~/Library/Application Support/civ64`, not next to the application: macOS may run a
 downloaded application from a read-only place. The MT-32 ROMs are read from `GameData/MT32-ROMs.zip` there.
 
-**Upgrading from 1.3, 1.3.1, 1.3.2, 1.3.3 or 1.3.4.** Drag the new `Civ64.app` over the old one; your settings, `GameData` and saves
+**Upgrading from 1.3 or a later version.** Drag the new `Civ64.app` over the old one; your settings, `GameData` and saves
 stay.
 
 **Upgrading from 1.2.5.** Replace `Civ64.app`; your settings stay. At the first start of 1.3 civ64 copies, without a

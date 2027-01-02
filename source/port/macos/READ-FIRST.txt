@@ -1,4 +1,4 @@
-Sid Meier's Civilization 64bit (civ64) for macOS - version 1.3.5
+Sid Meier's Civilization 64bit (civ64) for macOS - version 1.3.7
 ==================================================================
 
 civ64 is a native 64-bit port of the 1991 Windows version of Sid Meier's Civilization.

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Info.plist - the macOS civ64 application (unit MAC1, docs/verify/BRIEF-mac.md): build-mac.sh copies it into
-     Civ64.app/Contents.  The version (1.2.2 since the macOS release, 1.2.3 since unit DV, 1.2.4 since unit ZS, 1.2.5 since unit ONE, 1.3 with the Windows 1.3, 1.3.1 with the Windows 1.3.1, 1.3.2 with the Windows 1.3.2, 1.3.3 with PERF-68 and KEYPAD-NAV, 1.3.4 with FB-134 and PARITY-WM, 1.3.5 with the spaceship fix F366; the user's requests of
-     2026-10-23, 2026-10-24, 2026-10-25, 2026-11-14, 2026-11-21, 2026-11-24, 2026-11-25 and 2026-12-04), which the About box reads from here (CFBundleShortVersionString); civ64.exe's is win64/civ64.rc. -->
+     Civ64.app/Contents.  The version (1.2.2 since the macOS release, 1.2.3 since unit DV, 1.2.4 since unit ZS, 1.2.5 since unit ONE, 1.3 with the Windows 1.3, 1.3.1 with the Windows 1.3.1, 1.3.2 with the Windows 1.3.2, 1.3.3 with PERF-68 and KEYPAD-NAV, 1.3.4 with FB-134 and PARITY-WM, 1.3.5 with the spaceship fix F366, 1.3.7 with the finer zoom (unit ZF) and the corrections of the Windows 1.3.7; the user's requests of
+     2026-10-23, 2026-10-24, 2026-10-25, 2026-11-14, 2026-11-21, 2026-11-24, 2026-11-25, 2026-12-04 and 2027-01-02), which the About box reads from here (CFBundleShortVersionString); civ64.exe's is win64/civ64.rc. -->
 <plist version="1.0">
 <dict>
     <key>CFBundleDevelopmentRegion</key>
@@ -22,9 +22,9 @@
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.3.5</string>
+    <string>1.3.7</string>
     <key>CFBundleVersion</key>
-    <string>1.3.5</string>
+    <string>1.3.7</string>
     <key>LSMinimumSystemVersion</key>
     <string>13.0</string>
     <key>LSApplicationCategoryType</key>
